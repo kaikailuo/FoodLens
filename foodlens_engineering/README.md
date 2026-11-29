@@ -2,6 +2,8 @@
 
 依据[课程要求](../docs/COURSE_REQUIREMENTS.md)和[第五章](../docs/report/sections/technical_plan.tex)，已接通 Caption A/B/B-global、Hybrid、Qwen3-VL LoRA、SCST 与 Judge 的代码入口。**截至 2026-11-24 的实际验证为 Windows/Python 3.12/CPU 合成工程测试，没有正式训练、真实数据效果或 GPU 性能结论。** 历史与本次记录分别见 [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md)，来源与许可见 [THIRD_PARTY.md](THIRD_PARTY.md)。Caption 修复、缓存开关与基准结果见 [CAPTION_CACHE_FIXES.md](CAPTION_CACHE_FIXES.md)。
 
+2026-11-25 本地 Linux/RTX 5090 验收补充：在 AutoDL 预装 PyTorch 2.8.0+cu128 / TorchVision 0.23.0+cu128 上，复用系统包的独立 venv 已完成真实数据 A/B/B-global/Hybrid V2、原始 Qwen 4B、BF16 LoRA 保存恢复及 SCST 小批 GPU 验收；Java METEOR 与四指标已实算。未运行正式 epoch 或全量验证，不能解释为模型效果。现场报告、环境快照和失败/重试日志保存在数据盘独立的 `experiments/deploy-20261125-1215/`，不随 Git 分发。CUDA 兼容修复保持严格确定性：Token CE 展平到二维；SCST 双策略保持 eval，通过关闭该段 cuDNN 使用可反传的原生 GRU 路径。回归入口：`python -m unittest discover -s tests -p test_cuda_losses.py -v`（无 CUDA 时跳过）。原正式配置、LoRA 和评价协议保持原样。
+
 ## 环境及无数据验收
 
 <a id="环境与复现"></a>

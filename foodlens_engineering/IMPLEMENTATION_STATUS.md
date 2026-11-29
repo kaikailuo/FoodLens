@@ -243,3 +243,8 @@ python -m compileall -q foodlens scripts tests
 本次报告/PDF 的暂存内容来自远程已有提交；用户自己的未提交报告改动保存在 `local-report-before-main-sync` stash，不混入合并提交。Linux/CUDA、真实数据/权重与服务等未验证范围保持不变。
 
 最终结果：全组 **76 项，71 通过、2 个缺数据错误、3 跳过**（17.460 秒，`tests-final.log`，退出码 1）。两项错误仍是旧 baseline 缺 `data/annotations/train.jsonl`；跳过为 CUDA 检查、Hybrid V2 和 Qwen 两项真实数据检查。没有代码断言失败，不能称全量通过。当前合成 CLI **21 条命令成功**（V2 只保留一条视觉迁移配置，历史 24 条记录不改写），见 `cli-acceptance.log` 和工程 `artifacts/main-merge-20261124/cli-acceptance/commands.json` / `acceptance.json`。配置、独立副本执行的配置生成器、32 条文档 CLI 参数和本地文件/锚点检查通过，见 `static-final.log`；compileall 与 pip check 通过。核心源码 SHA256 为 `8c9e12e3ad5edc66912452eec6904ccd660d31095b74bee3a578f337828c562d`，与 CLI 元数据一致。合并检查保留远程已有报告文件的原字节，不为消除其既有 CRLF/空白提示改写报告。
+
+
+## 2026-11-25 AutoDL 本地 GPU 验收
+
+在 main 基准 `31ecfc9153b7a51f64ce4160a3d2954deb4144e9` 的独立工作分支进行现场部署，无提交/推送。RTX 5090 32GB、Python 3.12.3、预装 CUDA 12.8 PyTorch/TorchVision 复用；Qwen/PEFT/Accelerate 仍用项目已验证版本。真实预训练 ResNet18 与本地固定 revision Qwen 4B 已加载，四项正式指标（含 Java METEOR）已运行。A/B/B-global/Hybrid V2/SCST 每项仅 4 次更新，Qwen 仅 2 次 Trainer 更新并恢复；不属于正式训练或结果对照。发现并修复二维 NLL 内核确定性及 SCST eval cuDNN RNN 反向兼容问题，保持原数学损失和双策略 eval 协议。详细实测、资源来源、限制和复现脚本在数据盘 `experiments/deploy-20261125-1215/`。历史 CPU 记录保留其原验证范围。

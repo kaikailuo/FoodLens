@@ -69,9 +69,13 @@ def scst_loss(model, images, sample_ids, reward, *, vocab, max_tokens=64, gru_ca
     # Disable dropout in both branches while retaining gradients in sampled branch.
     model.eval()
     try:
-        with torch.no_grad():
-            greedy, _ = generate_policy(model, images, max_tokens=max_tokens, sample=False, gru_cache_enabled=gru_cache_enabled)
-        sampled, logp = generate_policy(model, images, max_tokens=max_tokens, sample=True, gru_cache_enabled=gru_cache_enabled)
+        # cuDNN eval-mode RNN forward omits the reserve needed by backward.
+        # Keep both policies in eval mode (dropout off) and use native GRU ops
+        # so the sampled policy retains autograd on CUDA as it does on CPU.
+        with torch.backends.cudnn.flags(enabled=False):
+            with torch.no_grad():
+                greedy, _ = generate_policy(model, images, max_tokens=max_tokens, sample=False, gru_cache_enabled=gru_cache_enabled)
+            sampled, logp = generate_policy(model, images, max_tokens=max_tokens, sample=True, gru_cache_enabled=gru_cache_enabled)
         sampled_text = captions_from_tokens(sampled, vocab)
         greedy_text = captions_from_tokens(greedy, vocab)
         rewards = logp.new_tensor(reward(sample_ids, sampled_text))
