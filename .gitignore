@@ -53,6 +53,8 @@ runs/
 
 # Report compilation and figure-generation intermediates
 /docs/report/build/
+/docs/report/proposal/build/
+/docs/report/midterm/build/
 
 # Local configuration and OS files
 /.agents/
@@ -74,3 +76,7 @@ service-account*.json
 Thumbs.db
 desktop.ini
 ._*
+
+# Full archives stay local; curated evidence is versioned under docs/experiments.
+/reports/
+/docs/report/midterm/foodlens_midterm.pdf

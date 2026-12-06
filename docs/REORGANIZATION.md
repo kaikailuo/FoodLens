@@ -2,7 +2,7 @@
 
 整理日期：2026-11-02。本文用于追溯迁移，不描述当前 Git 提交、远程仓库或工作区状态，也不是复现入口。当前 agent 指引见根 [AGENTS.md](../AGENTS.md)。
 
-后续按用户确认清理并整理了 `docs/report/`：最终报告在 `docs/report/research_proposal.pdf`，正文在 `sections/`，文献在 `bibliography/`，图片在 `figures/`，绘图程序在 `tools/`。下文为首次迁移时的历史记录，旧报告版本、检查产物及旧路径已删除；当前结构以[项目根 README](../README.md)和[报告 README](report/README.md)为准。清理和路径映射清单分别保存在本地 `outputs/report-cleanup/plan.json`、`outputs/report-structure/moves.json`；这些被忽略的文件不随 Git 交付，也不是新成员的必需输入。
+后续按用户确认清理并整理了 `docs/report/`：最终报告在 `docs/report/proposal/research_proposal.pdf`，正文在 `proposal/sections/`，文献在 `bibliography/`，图片在 `figures/`，绘图程序在 `tools/`。下文为首次迁移时的历史记录，旧报告版本、检查产物及旧路径已删除；当前结构以[项目根 README](../README.md)和[报告 README](report/README.md)为准。清理和路径映射清单分别保存在本地 `outputs/report-cleanup/plan.json`、`outputs/report-structure/moves.json`；这些被忽略的文件不随 Git 交付，也不是新成员的必需输入。
 
 | 原路径 | 当前路径 |
 | --- | --- |
@@ -21,7 +21,7 @@
 
 `outputs/reorganization-before.json` 保存移动前 775 个文件的原路径、目标路径和 SHA-256，供本地核对；不进入版本管理。文本路径和构建脚本发生必要修改，原始材料、模型代码、报告正文及交付 PDF 保留。已有历史哈希记录仍用于核查原交付。
 
-早期绘图曾依赖本机字体、Sharp 或 PDF 渲染工具；第一轮候选图及旧 `build_trial.ps1` 等入口已随后续清理移除，不应再寻找或引用。当前绘图依赖和入口见[架构图资源说明](report/figures/architecture/README.md)。报告目录在 `.gitattributes` 中关闭自动换行转换，以免 Git 检出后历史哈希失效；新的工程文件使用统一换行规则。
+早期绘图曾依赖本机字体、Sharp 或 PDF 渲染工具；第一轮候选图及旧 `build_trial.ps1` 等入口已随后续清理移除，不应再寻找或引用。当前绘图依赖和入口见[架构图资源说明](report/proposal/figures/architecture/README.md)。报告目录在 `.gitattributes` 中关闭自动换行转换，以免 Git 检出后历史哈希失效；新的工程文件使用统一换行规则。
 
 自动 CI 后续按数据和运行平台约定配置，本轮没有引入会依赖私有数据而失败的工作流。
 

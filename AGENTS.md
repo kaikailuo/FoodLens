@@ -8,7 +8,7 @@
 2. [工程 README](foodlens_engineering/README.md)：环境、命令、产物和验收条件。
 3. [实现记录](foodlens_engineering/IMPLEMENTATION_STATUS.md)：已有验证的时间、范围和限制。
 4. [数据说明](data/README.md)及 [sources.json](data/sources.json)：获取方式、字段、版本和校验。
-5. [第五章技术方案](docs/report/sections/technical_plan.tex)：后续实现依据。
+5. [第五章技术方案](docs/report/proposal/sections/technical_plan.tex)：后续实现依据。
 6. [协作约定](CONTRIBUTING.md)：分支、验证与产物管理。
 
 ## 信息冲突如何处理

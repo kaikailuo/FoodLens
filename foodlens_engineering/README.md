@@ -1,6 +1,8 @@
 # FoodLens 工程入口
 
-依据[课程要求](../docs/COURSE_REQUIREMENTS.md)和[第五章](../docs/report/sections/technical_plan.tex)，已接通 Caption A/B/B-global、Hybrid、Qwen3-VL LoRA、SCST 与 Judge 的代码入口。**截至 2026-11-24 的实际验证为 Windows/Python 3.12/CPU 合成工程测试，没有正式训练、真实数据效果或 GPU 性能结论。** 历史与本次记录分别见 [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md)，来源与许可见 [THIRD_PARTY.md](THIRD_PARTY.md)。Caption 修复、缓存开关与基准结果见 [CAPTION_CACHE_FIXES.md](CAPTION_CACHE_FIXES.md)。
+依据[课程要求](../docs/COURSE_REQUIREMENTS.md)和[第五章](../docs/report/proposal/sections/technical_plan.tex)，已接通 Caption A/B/B-global、Hybrid、Qwen3-VL LoRA、SCST 与 Judge 的代码入口。**截至 2026-11-24 的实际验证为 Windows/Python 3.12/CPU 合成工程测试，没有正式训练、真实数据效果或 GPU 性能结论。** 历史与本次记录分别见 [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md)，来源与许可见 [THIRD_PARTY.md](THIRD_PARTY.md)。Caption 修复、缓存开关与基准结果见 [CAPTION_CACHE_FIXES.md](CAPTION_CACHE_FIXES.md)。
+
+后续归档已记录正式训练、历史 Test、六组开发 Validation 与 GPU 运行，见[中期实验依据](../docs/experiments/midterm-20261202/README.md)。上述 11 月 24 日说明保留历史范围；归档运行代码与当前 main 不保证相同。
 
 ## 环境及无数据验收
 

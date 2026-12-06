@@ -23,8 +23,8 @@
 在项目根目录运行：
 
 ```powershell
-python .\docs\report\tools\build_figures.py
-& .\docs\report\build.ps1
+python .\docs\report\proposal\tools\build_figures.py
+& .\docs\report\proposal\build.ps1
 ```
 
 Python 环境需要 reportlab、pypdf、pypdfium2、Pillow。公式生成还需要 TeX Live 的 latex、pdflatex 和 dvisvgm（通过 PATH 或 `TEX_BIN` 查找）。图形使用 Windows Arial 字体。

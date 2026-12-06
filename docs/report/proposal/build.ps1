@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 Push-Location -LiteralPath $PSScriptRoot
 try {
-    . (Join-Path $PSScriptRoot '../../scripts/tex-tools.ps1')
+    . (Join-Path $PSScriptRoot '../../../scripts/tex-tools.ps1')
     $texTools = @{ xelatex = (Get-FoodLensTexTool 'xelatex'); bibtex = (Get-FoodLensTexTool 'bibtex') }
     $buildDirectory = Join-Path $PSScriptRoot 'build/latex'
     New-Item -ItemType Directory -Path $buildDirectory -Force | Out-Null

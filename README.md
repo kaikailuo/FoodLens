@@ -2,7 +2,7 @@
 
 深度学习课程项目：食物图像描述生成，以及食材、重量与整餐营养信息的结构化预测。
 
-目前已接通 Caption A/B/B-global、Hybrid、Qwen3-VL LoRA、SCST 与 Judge 的训练/推理/评价入口，并完成 Windows CPU 合成工程验证；真实数据实验、正式训练及 Linux/GPU 验证尚未执行。合成样例和 tiny smoke 不能代表模型效果。2026-11-24 Qwen 已迁移到 HF Trainer，并统一完整 JSON 文本评价，见[第三轮整改记录](foodlens_engineering/QWEN_ROUND3.md)；真实 GPU/4B/QLoRA 仍待验。2026-11-23 自主任务二已切换为 [Hybrid V2 类别级 Transformer](foodlens_engineering/HYBRID_V2.md)，本轮验证范围与兼容性见[实现状态](foodlens_engineering/IMPLEMENTATION_STATUS.md)。
+目前已接通 Caption A/B/B-global、Hybrid、Qwen3-VL LoRA、SCST 与 Judge 的训练/推理/评价入口，并完成 Windows CPU 合成工程验证；11 月 24 日以前的验证范围为 CPU 工程测试；后续归档已有正式训练、历史 Test 和 GPU 运行记录，见[中期实验依据](docs/experiments/midterm-20261202/README.md)。合成样例和 tiny smoke 不能代表模型效果。2026-11-24 Qwen 已迁移到 HF Trainer，并统一完整 JSON 文本评价，见[第三轮整改记录](foodlens_engineering/QWEN_ROUND3.md)；后续 GPU 运行范围以中期实验依据为准。2026-11-23 自主任务二已切换为 [Hybrid V2 类别级 Transformer](foodlens_engineering/HYBRID_V2.md)，本轮验证范围与兼容性见[实现状态](foodlens_engineering/IMPLEMENTATION_STATUS.md)。
 
 **给同学和 agent：** 先读 [AGENTS.md](AGENTS.md)，再按[工程 README](foodlens_engineering/README.md)复现。统一 CLI 已提供 `train`、`predict`、`evaluate-caption`、`qwen-train`、`qwen-pair` 和 Judge/人评工具，保留旧 smoke。复现不需要原作者的虚拟环境、历史产物或本地 `.agents/` 技能。
 
@@ -13,8 +13,9 @@
 | [课程原始要求](docs/COURSE_REQUIREMENTS.md) | 用户提供的教师材料整理稿：任务、指标、分组、阶段交付及日期说明 |
 | [foodlens_engineering/](foodlens_engineering/README.md) | Python 代码、配置、测试、依赖及运行说明 |
 | [docs/report/](docs/report/README.md) | 最终报告源文件、必要图片及参考文献 |
-| [research_proposal.pdf](docs/report/research_proposal.pdf) | 完整开题报告（29 页，含封面、目录、第一至九部分及参考文献） |
-| [technical_plan.tex](docs/report/sections/technical_plan.tex) | 最终第五章技术方案，工程实施依据 |
+| [research_proposal.pdf](docs/report/proposal/research_proposal.pdf) | 完整开题报告（29 页，含封面、目录、第一至九部分及参考文献） |
+| [中期报告 V2](docs/report/midterm/foodlens_midterm_v2.pdf) | 书面中期报告完善稿；[LaTeX 工程](docs/report/midterm/README.md)与[绘图交接](docs/report/midterm/FIGURE_HANDOFF.md) |
+| [technical_plan.tex](docs/report/proposal/sections/technical_plan.tex) | 最终第五章技术方案，工程实施依据 |
 | [docs/research/](docs/research/) | 成员调研记录、原附件和调研建议 |
 | [docs/proposal/](docs/proposal/) | 原始开题材料 |
 | [notebooks/](notebooks/README.md) | 课程示例与探索笔记 |
@@ -34,7 +35,7 @@
 
 ## Python 环境与验证
 
-Python 基线为 3.12。跨平台 CPU 检查及资源到位后的命令见[工程 README](foodlens_engineering/README.md#环境及无数据验收)。训练代码支持 CUDA/混合精度，但本次未在 GPU 实测；CPU 锁定文件不能用于配置正式 CUDA 环境。
+Python 基线为 3.12。跨平台 CPU 检查及资源到位后的命令见[工程 README](foodlens_engineering/README.md#环境及无数据验收)。训练代码支持 CUDA/混合精度，历史 GPU 记录见中期实验依据；CPU 锁定文件不能用于配置正式 CUDA 环境。
 
 下面是已验证的 Windows PowerShell/CPU 小测试入口。先确认 `python --version` 为 3.12.x；如果系统有多个 Python，应改用正确的 3.12 解释器。命令从项目根目录开始，已有 `.venv` 时无需重复创建：
 
@@ -55,17 +56,19 @@ python -m venv .venv
 
 更多 smoke、预测和评价命令见 [工程 README](foodlens_engineering/README.md)，当前实现边界见 [IMPLEMENTATION_STATUS.md](foodlens_engineering/IMPLEMENTATION_STATUS.md)。
 
-Linux/CUDA 正式训练尚未验证。Python 工程复现不需要 TeX；报告字体与构建目前仍面向 Windows。
+Linux/CUDA 历史运行与未完成实验见中期实验依据，本次整理未重新验证。Python 工程复现不需要 TeX；报告字体与构建目前仍面向 Windows。
 
 ## 构建报告
 
 当前报告使用 Windows 字体集。在 Windows 上安装包含中文支持的 TeX Live，将 `xelatex` 和 `bibtex` 加入 PATH。在项目根目录执行（其他系统需先配置对应字体）：
 
 ```powershell
-& .\docs\report\build.ps1
+& .\docs\report\proposal\build.ps1
 ```
 
-也可设置 `$env:TEX_BIN` 为 TeX 可执行文件目录。最终 PDF 位于 `docs/report/research_proposal.pdf`；正文在 `sections/`，图件在 `figures/`，编译缓存统一写入被 Git 忽略的 `build/`。完整结构见报告目录 README。
+也可设置 `$env:TEX_BIN` 为 TeX 可执行文件目录。最终 PDF 位于 `docs/report/proposal/research_proposal.pdf`；正文在 `sections/`，图件在 `figures/`，编译缓存统一写入被 Git 忽略的 `build/`。完整结构见报告目录 README。
+
+中期报告独立构建：`& .\docs\report\midterm\build.ps1`，输出为 `docs/report/midterm/foodlens_midterm_v2.pdf`。各工程的章节、图片和编译缓存均在对应阶段目录内。
 
 ## 协作
 
