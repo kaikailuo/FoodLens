@@ -1,0 +1,38 @@
+{
+  "samples": 506,
+  "counts": {
+    "items_empty": 428,
+    "nonempty_items_all_weights_zero": 0,
+    "all_weights_zero_vacuous": 428,
+    "four_nutrients_zero": 428,
+    "all_five_totals_zero": 428,
+    "valid_json_empty_content": 428,
+    "raw_nonempty_parsed_empty": 0,
+    "parse_failed": 0,
+    "schema_failed": 0,
+    "inference_failed": 0,
+    "truncated": 0,
+    "raw_empty": 0,
+    "eos_present": 506
+  },
+  "percent": {
+    "items_empty": 84.58498023715416,
+    "nonempty_items_all_weights_zero": 0.0,
+    "all_weights_zero_vacuous": 84.58498023715416,
+    "four_nutrients_zero": 84.58498023715416,
+    "all_five_totals_zero": 84.58498023715416,
+    "valid_json_empty_content": 84.58498023715416,
+    "raw_nonempty_parsed_empty": 0.0,
+    "parse_failed": 0.0,
+    "schema_failed": 0.0,
+    "inference_failed": 0.0,
+    "truncated": 0.0,
+    "raw_empty": 0.0,
+    "eos_present": 100.0
+  },
+  "definitions": {
+    "four_nutrients_zero": "calories, protein, fat, carbohydrate; total_weight excluded",
+    "empty_content": "valid JSON; items=[] and all five scalar fields exactly zero",
+    "raw_nonempty_parsed_empty": "nonblank raw; strict parse fails or gives {} (not legitimate items=[] JSON)"
+  }
+}

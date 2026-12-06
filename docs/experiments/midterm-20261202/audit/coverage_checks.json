@@ -1,0 +1,37 @@
+{
+  "caption-a": {
+    "rows": 4938,
+    "unique": 4938,
+    "expected": 4938,
+    "missing": [],
+    "extra": []
+  },
+  "caption-b": {
+    "rows": 4938,
+    "unique": 4938,
+    "expected": 4938,
+    "missing": [],
+    "extra": []
+  },
+  "hybrid-transfer": {
+    "rows": 506,
+    "unique": 506,
+    "expected": 506,
+    "missing": [],
+    "extra": []
+  },
+  "qwen-lora": {
+    "rows": 506,
+    "unique": 506,
+    "expected": 506,
+    "missing": [],
+    "extra": []
+  },
+  "qwen-pair": {
+    "rows": 506,
+    "unique": 506,
+    "expected": 506,
+    "missing": [],
+    "extra": []
+  }
+}

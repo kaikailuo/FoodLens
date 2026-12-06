@@ -1,0 +1,46 @@
+{
+  "format": "foodlens.food500.freeze.v1",
+  "verified_on": "2026-11-24",
+  "manifest": "caption_manifest.jsonl",
+  "manifest_sha256": "9d85e824a84a87e3c790dec34e8df8064586d1d368b3dc6d8a0ffc7d8d417485",
+  "image_root": "caption_images",
+  "unique_images": 24675,
+  "image_bytes": 2989710653,
+  "checksums": "caption_sha256sums.txt",
+  "checksums_sha256": "2b8c73b586e586c2cf2c2b1a776dd044d2dc1727f1caa95a99956bbfc5d806bf",
+  "image_inventory_sha256": "03992c031ab5c81ac61ce856175fdfd2c9cc92ab3859463ee89a570e26c89a77",
+  "source_repository": "advancedcv/Food500Cap",
+  "source_revision": "1b2e0cb098ef3d58584f80bde015207c5a3d00c7",
+  "source_lock_sha256": "44db3d91638a805887ccdfdfaa32aeb99f1557a2117d4fa2763583d71626ccdf",
+  "splits": {
+    "test": {
+      "captions": 4938,
+      "duplicate_groups": 4938,
+      "images": 4938
+    },
+    "train": {
+      "captions": 17758,
+      "duplicate_groups": 17747,
+      "images": 17747
+    },
+    "val": {
+      "captions": 1993,
+      "duplicate_groups": 1990,
+      "images": 1990
+    }
+  },
+  "seed": 42,
+  "code_sha256": {
+    "build_food500_manifest.py": "5e38e3126ec8af9729fb086887d252eacd02bf8281dc0e9103877259f28eb440",
+    "verify_food500_manifest.py": "3d7a0bc570556f934b46d66f4342e4195b6ca25a4ecd4321fd7850d7a24cfb22",
+    "food500_source_lock.json": "44db3d91638a805887ccdfdfaa32aeb99f1557a2117d4fa2763583d71626ccdf"
+  },
+  "evidence_hashes": {
+    "build_summary.json": "64f846f4b1a9d0e958d9388d631c86a55d3f87e4bbed8521ef2bd5fce94b861e",
+    "mapping_evidence.jsonl": "8a12d02b5514cb5d2fb4f1a9ba575a42bbf3cdb42b0a093decd8c470543cfb56",
+    "exclusions.jsonl": "ed102a74112febede04b26f71dc902aa41d5dba671c4b9fb7841dcceda2816a9",
+    "duplicate_groups.json": "a96ef5755a3c9f399c7ccbf5b8e8dc2818a75f8a2878059138e1368c4bfe9b72",
+    "independent_audit.json": "bd72fa2c803bda73c5b8497415b91ad01279c4eedf4731f2ebcfb6951eb2758f",
+    "reproducibility.json": "9f8a026b08031ef718afa33da73da7848a97a073c46c09d91ba158e9cd7ae14e"
+  }
+}

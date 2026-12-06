@@ -1,0 +1,21 @@
+{
+  "samples": 4938,
+  "missing": 0,
+  "prediction_extras": [],
+  "scores": {
+    "BLEU-4": 0.046409781443755724,
+    "METEOR": 0.11292174820541495,
+    "ROUGE-L": 0.27535694626786095,
+    "CIDEr-D": 0.32329756965999207
+  },
+  "protocol": {
+    "tokenizer": "foodlens.word_v1: NFKC/lowercase/word-or-punctuation/whitespace-join",
+    "cider_source": "ruotianluo/cider@dbb3960165d86202ed3c417b412a000fc8e717f3",
+    "df": "evaluated reference corpus (offline); separate training-only cache for SCST",
+    "units": "BLEU-4/METEOR/ROUGE-L: raw 0..1; CIDEr-D: raw x10, no extra x100",
+    "cider_sigma": 6.0,
+    "pycocoevalcap": "1.2"
+  },
+  "failed": 0,
+  "truncated": 139
+}

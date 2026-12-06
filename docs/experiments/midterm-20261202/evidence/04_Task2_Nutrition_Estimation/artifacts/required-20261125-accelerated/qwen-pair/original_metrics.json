@@ -1,0 +1,149 @@
+{
+  "samples": 506,
+  "prediction_extras": [],
+  "missing_predictions": 0,
+  "prediction_coverage": 1.0,
+  "parse_failed": 0,
+  "schema_failed": 0,
+  "inference_failed": 0,
+  "name_micro_precision": 0.46153846153846156,
+  "name_micro_recall": 0.06795016987542468,
+  "name_micro_f1": 0.11846001974333663,
+  "name_macro_f1": 0.06885745619179703,
+  "tp": 120,
+  "fp": 140,
+  "fn": 1646,
+  "weight_matched": {
+    "mae": 31.254166666666666,
+    "mse": 1518.0222500000002,
+    "count": 120
+  },
+  "weight_union": {
+    "mae": 50.475288562434415,
+    "mse": 5327.231149003148,
+    "count": 1906
+  },
+  "matched_truth_coverage": 0.06795016987542468,
+  "totals": {
+    "total_weight_g": {
+      "mae": 172.12252964426878,
+      "mse": 51242.81027667984,
+      "count": 506
+    },
+    "total_calories_kcal": {
+      "mae": 221.28517786561267,
+      "mse": 89544.83567193676,
+      "count": 506
+    },
+    "protein_g": {
+      "mae": 15.04683794466403,
+      "mse": 556.1762648221344,
+      "count": 506
+    },
+    "fat_g": {
+      "mae": 11.224110671936758,
+      "mse": 302.44976284584976,
+      "count": 506
+    },
+    "carbohydrate_g": {
+      "mae": 20.59169960474308,
+      "mse": 808.9055335968379,
+      "count": 506
+    }
+  },
+  "json_valid_rate": 1.0,
+  "schema_valid_rate": 1.0,
+  "truncation_rate": 0.0,
+  "valid_subset_coverage": 1.0,
+  "protocol": {
+    "failure_totals": "unparseable/missing: zero vector; Schema failure: readable finite nonnegative fields retained, other fields zero",
+    "failure_items": "unparseable/missing: empty; readable names/weights retained; invalid names are FP",
+    "valid_subset": "Schema-valid JSON, including truncated but complete JSON; coverage uses all truth IDs",
+    "all_sample_mse": "end-to-end error including failure handling, not conditional numeric precision"
+  },
+  "valid_subset": {
+    "samples": 506,
+    "prediction_extras": [],
+    "missing_predictions": 0,
+    "prediction_coverage": 1.0,
+    "parse_failed": 0,
+    "schema_failed": 0,
+    "inference_failed": 0,
+    "name_micro_precision": 0.46153846153846156,
+    "name_micro_recall": 0.06795016987542468,
+    "name_micro_f1": 0.11846001974333663,
+    "name_macro_f1": 0.06885745619179703,
+    "tp": 120,
+    "fp": 140,
+    "fn": 1646,
+    "weight_matched": {
+      "mae": 31.254166666666666,
+      "mse": 1518.0222500000002,
+      "count": 120
+    },
+    "weight_union": {
+      "mae": 50.475288562434415,
+      "mse": 5327.231149003148,
+      "count": 1906
+    },
+    "matched_truth_coverage": 0.06795016987542468,
+    "totals": {
+      "total_weight_g": {
+        "mae": 172.12252964426878,
+        "mse": 51242.81027667984,
+        "count": 506
+      },
+      "total_calories_kcal": {
+        "mae": 221.28517786561267,
+        "mse": 89544.83567193676,
+        "count": 506
+      },
+      "protein_g": {
+        "mae": 15.04683794466403,
+        "mse": 556.1762648221344,
+        "count": 506
+      },
+      "fat_g": {
+        "mae": 11.224110671936758,
+        "mse": 302.44976284584976,
+        "count": 506
+      },
+      "carbohydrate_g": {
+        "mae": 20.59169960474308,
+        "mse": 808.9055335968379,
+        "count": 506
+      }
+    },
+    "json_valid_rate": 1.0,
+    "schema_valid_rate": 1.0,
+    "truncation_rate": 0.0,
+    "valid_subset_coverage": 1.0,
+    "protocol": {
+      "failure_totals": "unparseable/missing: zero vector; Schema failure: readable finite nonnegative fields retained, other fields zero",
+      "failure_items": "unparseable/missing: empty; readable names/weights retained; invalid names are FP",
+      "valid_subset": "Schema-valid JSON, including truncated but complete JSON; coverage uses all truth IDs",
+      "all_sample_mse": "end-to-end error including failure handling, not conditional numeric precision"
+    }
+  },
+  "text": {
+    "samples": 506,
+    "missing": 0,
+    "prediction_extras": [],
+    "scores": {
+      "BLEU-4": 0.24014156211228824,
+      "METEOR": 0.23851226175330092,
+      "ROUGE-L": 0.5656377552978795,
+      "CIDEr-D": 0.0774734661961409
+    },
+    "protocol": {
+      "tokenizer": "foodlens.word_v1: NFKC/lowercase/word-or-punctuation/whitespace-join",
+      "cider_source": "ruotianluo/cider@dbb3960165d86202ed3c417b412a000fc8e717f3",
+      "df": "evaluated reference corpus (offline); separate training-only cache for SCST",
+      "units": "BLEU-4/METEOR/ROUGE-L: raw 0..1; CIDEr-D: raw x10, no extra x100",
+      "cider_sigma": 6.0,
+      "pycocoevalcap": "1.2",
+      "task2_serialization": "foodlens.complete_json.v1: NFKC/lower/merged/sorted names; items then TOTAL_FIELDS; compact JSON; one decimal",
+      "invalid_prediction": "empty hypothesis, full reference denominator and DF retained"
+    }
+  }
+}
