@@ -1,0 +1,21 @@
+{
+  "sources_sha256": {
+    "docs/experiments/midterm-20261202/evidence/02_Datasets/FoodLens/data/caption_data_lock.json": "3d2c0721cd53f48c395e73c01169277088263a8a37d3e621e5fa7606c76d43ad",
+    "docs/experiments/midterm-20261202/evidence/03_Task1_Image_Captioning/artifacts/required-20261125-accelerated/caption-a/test_metrics.json": "fbf60fd6b4460ae8d1e7f0695ca9bdd59b79fe56934ce8b9403edf2b690a8b2e",
+    "docs/experiments/midterm-20261202/evidence/03_Task1_Image_Captioning/artifacts/required-20261125-accelerated/caption-b/test_metrics.json": "e1e13799c9e272294fcbcaabad55c24ac2019039850e604fd1d655010035bdc8",
+    "docs/experiments/midterm-20261202/evidence/04_Task2_Nutrition_Estimation/artifacts/required-20261125-accelerated/hybrid-transfer/test_metrics.json": "5480fe7c54990fd280c452d87b4257b204f43eaec1eb3fea1f8c48a1be71e69c",
+    "docs/experiments/midterm-20261202/evidence/04_Task2_Nutrition_Estimation/artifacts/required-20261125-accelerated/qwen-pair/original_metrics.json": "d8ef6de2a6fdad9bb9bcfe685e7e1574de80366bf88efc69b4f9b0e23e3b325f",
+    "docs/experiments/midterm-20261202/evidence/04_Task2_Nutrition_Estimation/artifacts/required-20261125-accelerated/qwen-lora/test_metrics.json": "1978522016ad22f57f3c550be247ae0ac2f37ef86362f6068555d954de79bcdb",
+    "docs/experiments/midterm-20261202/evidence/05_Prompt_LoRA_Experiments/artifacts/prompt-lora-stage4/run-20261201T173528Z/comparison414.csv": "731c0ee3341ef1359c935449e62d20aa09fe773dc4611066f383e5e09d5bbaeb",
+    "docs/experiments/midterm-20261202/evidence/05_Prompt_LoRA_Experiments/artifacts/prompt-lora-stage4/run-20261201T173528Z/bootstrap/paired_bootstrap.csv": "a34232fe17a3c47d2f03698bc283eba59e1ad69c6e9bd8f79b376e48d0660a40",
+    "docs/reviews/FOOD500_MANIFEST_FINAL_20261124.md": "02c111cf9a142c1e260c8b6ed4a454cf4ce7cab2dd0c1d04a426d6139c12a208",
+    "docs/experiments/midterm-20261202/evidence/02_Datasets/FoodLens/data/sources.json": "c0d27f9179ef18813f5b18d765cec47d1474476b8c7d273f37d1353c8b1af6ca"
+  },
+  "samples": {
+    "caption_test": 4938,
+    "nutrition_test": 506,
+    "validation": 414
+  },
+  "bootstrap": "Read saved percentile intervals; no new resampling",
+  "png_dpi": 350
+}

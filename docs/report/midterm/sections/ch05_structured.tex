@@ -1,0 +1,190 @@
+\section{结构化膳食记录生成与领域适配}\label{sec:structured}
+
+\subsection{从自然语言生成到多目标结构化预测}
+
+图像描述回答的是图中食物及其外观如何用语言表达，膳食记录则进一步要求明确食材身份、对应重量和整餐营养。二者共享视觉识别基础，却不能互相替代：正确的菜名不唯一确定配方，识别出食材也不意味着能够从单张图像恢复绝对质量。因此，本章将任务二分解为类别集合预测、逐项重量估计和整餐数值回归，并与生成完整 JSON 的预训练多模态模型比较。Nutrition5k 提供了研究视觉营养理解的基础\cite{thames2021nutrition}，本项目实际使用的是教学云的课程派生包，而非论文完整数据及多传感器条件。\evidref{5}
+
+自主模型采用 Hybrid V2，将任务一的视觉编码与自回归生成框架适配到结构化输出；对照模型采用 Qwen3-VL-4B-Instruct\cite{bai2025qwen}，通过 LoRA 学习课程数据中的目标表达。两条路线均直接读取 RGB 图像。Caption 生成的句子不作为 Hybrid 或 Qwen 的输入，因而不存在“先输出描述，再把该描述输入营养模型”的文本级级联。区别在于，自主模型显式规定类别空间及回归头，大模型则在语言 Token 空间中联合生成名称、数值和结构符号。
+
+\subsection{Hybrid V2：类别级生成与数值回归的联合架构}
+
+\subsubsection{视觉网格与类别序列}
+
+图\ref{fig:hybrid-v2}概括实际V2计算图。批量输入经ResNet-18得到$G\in\mathbb R^{b\times512\times7\times7}$。对第$i$张图定义$\operatorname{Flat}_{HW}$仅合并高、宽两轴，保持通道轴不变；随后转置为行Token排列：
+\begin{equation}
+ X_i=\bigl[\operatorname{Flat}_{HW}(G_i)\bigr]^{\mathsf T}\in\mathbb R^{49\times512},\qquad
+ M_i=X_iW_g^{\mathsf T}+\mathbf1_{49}b_g^{\mathsf T}+P_{2D}.
+ \label{eq:hybrid-memory}
+\end{equation}
+其中$G_i\in\mathbb R^{512\times7\times7}$，$\operatorname{Flat}_{HW}(G_i)\in\mathbb R^{512\times49}$，$W_g\in\mathbb R^{256\times512}$，$b_g\in\mathbb R^{256}$，$P_{2D},M_i\in\mathbb R^{49\times256}$。该写法对应源码的\texttt{flatten(2).transpose(1,2)}及带偏置的Linear层；批量记忆为$b\times49\times256$。全局分支同时产生$v_i\in\mathbb R^{512}$与$z_i=\tanh(W_zv_i+b_z)\in\mathbb R^{256}$，后续公式省略样本下标。与Caption B相比，V2将投影网格直接送入类别Decoder，不设置视觉Transformer Encoder。
+
+\figureplaceholder{fig:hybrid-v2}{Hybrid V2 类别级结构化膳食预测架构}{49个视觉网格直接进入类别 Transformer Decoder；已消费类别状态回归对应重量，独立整餐头输出五维数值。}
+
+训练集中的151个规范化完整食材名称构成类别集合；加上 PAD、BOS、EOS、UNK 后词表长度为155。名称采用 NFKC、小写和合并空白规范化，同名重量先求和，再按稳定类别 ID 升序组织。模型预测的是完整名称类别，不把多词食材拆成词级序列，也不使用旧方案的 SEP 边界。固定顺序将集合预测转成可监督的序列，消除了同一集合任意排列的训练歧义，但也引入顺序归纳偏置；当前尚未通过集合模型对照量化其影响。
+
+设一图含 $K$ 类食材，输入与目标分别为 $[\mathrm{BOS},c_1,\ldots,c_K]$ 和 $[c_1,\ldots,c_K,\mathrm{EOS}]$。类别 Decoder 为两层、隐藏维256、4头、FFN维1024、Dropout 0.1 的 Transformer Decoder，含因果自注意力、视觉交叉注意力、残差和 LayerNorm。令 $h_j$ 为消费输入位置 $j$ 后的状态，则
+\begin{equation}
+ p(c_{j+1}\mid c_{\leq j},I)=\operatorname{softmax}(W_oh_j+b_o).
+\end{equation}
+$h_0$ 根据 BOS 预测首类；$h_K$ 已消费最后一类并预测 EOS。推理时仅允许输出 EOS 或大于上一类别 ID 的食材，避免重复和乱序。EOS 可以在首步生成，故结构合法并不强制存在食材。达到128 Token或32项预算且未见EOS时记录为截断。
+
+\subsubsection{重量对齐、整餐头与联合损失}
+
+类别名称与重量必须保持同一语义对象。V2 不用“预测该类别之前”的状态估计其重量，而是将已消费 $c_j$ 的 $h_j$ 与全局条件拼接：
+\begin{align}
+ \widehat w_j&=\operatorname{Softplus}\!\left(W_{w2}\operatorname{ReLU}\!\left(W_{w1}[h_j;z]+b_{w1}\right)+b_{w2}\right),\\
+ \widehat{\boldsymbol q}&=\operatorname{Softplus}\!\left(W_{t2}\operatorname{ReLU}\!\left(W_{t1}[v;z]+b_{t1}\right)+b_{t2}\right).
+\end{align}
+重量头为 $512\rightarrow256\rightarrow1$，整餐头为 $768\rightarrow256\rightarrow5$；后者依次预测总重量、热量、蛋白质、脂肪和碳水化合物。整餐头直接依赖视觉特征，不把生成食材求和后硬写为整餐结果。由于原始标签中食材重量和与整餐重量常不相等，当前实现没有施加二者相等或营养守恒约束。
+
+记训练集食材重量标准差为 $s_w$、五字段标准差为 $s_k$。实际损失是类别交叉熵与标准化 Smooth L1 之和：
+\begin{align}
+ \mathcal L_{\mathrm{cls}}&=-\frac{1}{T}\sum_{j\in\mathcal V}\log p(y_j\mid y_{<j},I),\\
+ \mathcal L_w&=\frac{1}{K}\sum_{j=1}^{K}\rho\!\left(\frac{\widehat w_j-w_j}{s_w}\right),\quad
+ \mathcal L_t=\frac{1}{5}\sum_{k=1}^{5}\rho\!\left(\frac{\widehat q_k-q_k}{s_k}\right),\\
+ \mathcal L&=\mathcal L_{\mathrm{cls}}+\mathcal L_w+\mathcal L_t,
+ \qquad
+ \rho(u)=\begin{cases}u^2/2,&|u|<1,\\|u|-1/2,&|u|\geq1.\end{cases}
+\end{align}
+$\mathcal V$ 表示非 PAD 的目标位置，$T=|\mathcal V|$；重量损失仅覆盖有效食材位置，无食材时该项为零。实现分别标准化预测与真值，两者均值相减后抵消，故上式与代码一致。各标准差仅从 Train 拟合，回归输出偏置用训练均值初始化。Softplus 保证非负，程序按冻结映射组装 JSON，并将数值保留一位小数。因此，其结构控制主要由确定性接口实现，而Qwen还需要在文本空间生成合法结构。
+
+上述损失按单图书写；实际训练在批次内对全部非PAD Token、有效食材位置及整餐字段分别取均值。
+
+
+\subsection{训练条件与参数迁移的证据边界}
+
+正式 Hybrid 使用冻结的 ImageNet ResNet-18，seed42、BF16、batch16、学习率 $3\times10^{-4}$、权重衰减0.01、梯度裁剪1。StepLR 每5轮将学习率乘0.5；最多30轮、patience5。Validation 选模依次最大化名称 Micro F1、最小化 Union 重量 MAE、最小化训练标准差归一化的五维 MAE，再最大化 Schema 有效率，各级容差 $10^{-6}$。实际训练18轮，最佳为第13轮，最佳 Val Micro F1 为0.308309；末轮 \texttt{validation.json} 的0.299943不是最佳模型成绩。自由生成结果而非 Teacher Forcing 类别准确率用于选模，未见类别的真值仍计 FN。
+
+权重加载记录显示，V2从Caption A复制\texttt{visual.features.*}参数及buffer，\texttt{copied\_tokens=0}；投影、GRU、词嵌入、类别Decoder和回归头重新初始化。源A的CNN全程冻结且BatchNorm保持eval，按源码和配置推断，复制范围保留的是ImageNet表示，而不是经Caption更新的食物域表示。归档未包含用于逐Tensor比较的完整张量。
+
+这一区别将已完成的结构化适配与待检验的任务迁移区分开来。现有实验验证了权重加载及端到端训练链路；迁移收益的研究需要先选择确实经源任务更新的表征，再以同ImageNet初始化、同V2新头及同训练预算建立控制。
+
+
+\subsection{多模态预训练模型的领域适配}
+
+令未微调的 Qwen3-VL-4B-Instruct 为 $M_0$，使用原始固定指令 $P_0$ 训练的 LoRA 为 $L_0$。基座及 Processor 均固定到 revision \texttt{ebb281ec70b05090aa6165b016eac8ec08e71b17}。LoRA 冻结基座，用低秩增量更新线性映射\cite{hu2022lora}：
+\begin{equation}
+ W'=W+\frac{\alpha}{r}BA,\qquad r=8,\quad\alpha=16.
+\end{equation}
+本次只向语言模型自注意力 Q/K/V/O 投影注入 Adapter，144个目标模块合计5,898,240个可训练参数，Dropout 0.05，视觉塔冻结。实际精度为 BF16、\texttt{quantization=none}，本报告据此按非量化LoRA描述实验。
+
+训练采用 Hugging Face Trainer，2338图 Train、414图 Val，3轮共441次参数更新，最终选择 checkpoint441。batch1、梯度累积16、学习率 $2\times10^{-4}$，AdamW、constant 调度、weight decay0.01、梯度裁剪1，并启用 gradient checkpointing。图像像素范围3136--200704，序列上限4096；推理为贪心解码、最多512个新 Token。监督只覆盖 Assistant 答案，图像、指令与 Padding 位置屏蔽；移位交叉熵按整个梯度累积窗口的有效答案 Token 数归一化，避免重复除以累积步数。选模依次使用名称 Micro F1、训练标准差归一化的五维 MAE 和 Schema 有效率。训练内选模与后续独立推理上下文的分数分开报告，第\ref{sec:prompt}章进一步研究 Prompt 与 Adapter 的关系。
+
+
+图~\ref{fig:qwen-lora}概括该适配中的冻结与训练范围，训练监督和生成路径分别表示。
+\figureplaceholder{fig:qwen-lora}{Qwen3-VL与语言注意力LoRA的结构化任务适配}{冻结视觉编码器、视觉语言连接模块和语言基座；仅训练语言自注意力Q/K/V/O的LoRA。训练采用assistant-only监督，推理读取RGB与固定Prompt生成JSON。}
+
+\subsection{历史正式 Test：识别、数值与文本的联合对照}
+
+\subsubsection{食材识别与合法空内容}
+
+表\ref{tab:task2-names}和图\ref{fig:task2-name-profile}比较同一506张Test。Hybrid直接以RGB为输入，Qwen的$M_0$与$L_0$均采用原指令$P_0$；三方使用各自Validation所确定的权重、各自预处理和解码预算，再接受同一记录Schema与全样本评价。该设计比较两条完整系统路线，并未统一模型容量、预训练资源或生成方式。三组缺失与截断均为零，JSON及Schema合法率均为100\%。其中$M_0/P_0$的原始生成文本有428条合法空食材与五字段全零（84.585\%），Hybrid和$L_0$均无空记录；这一差异使Precision需要结合Recall一起解释。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/quantitative/task2_names.pdf}
+\caption{历史Test506的食材名称识别。Hybrid不接收Prompt；两组Qwen固定P0。图示全名精确匹配的Micro Precision、Recall和F1，三方遵循相同评价规则。}\label{fig:task2-name-profile}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{历史 Test506 的名称识别；百分比，Macro 为逐图 F1 平均}\label{tab:task2-names}
+\begin{tabular}{lrrrrr}
+\toprule
+模型 & Precision & Recall & Micro F1 & Sample Macro & TP/FP/FN\\
+\midrule
+Hybrid V2 &39.170&39.015&39.092&51.818&689/1070/1077\\
+$M_0/P_0$ &46.154&6.795&11.846&6.886&120/140/1646\\
+$L_0/P_0$ &59.626&54.190&56.778&66.122&957/648/809\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{历史 Test506 食材重量误差；Matched 仅覆盖命中项，Union 包含漏检与多检}\label{tab:task2-itemweight}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ &\multicolumn{3}{c}{Matched}&\multicolumn{3}{c}{Union}&覆盖率\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+模型&MAE(g)&MSE(g$^2$)&项数&MAE(g)&MSE(g$^2$)&项数&\%\\
+\midrule
+Hybrid V2&24.675&1343.935&689&38.278&3309.763&2836&39.015\\
+$M_0/P_0$&31.254&1518.022&120&50.475&5327.231&1906&6.795\\
+$L_0/P_0$&19.713&880.618&957&27.992&2197.056&2414&54.190\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+$L_0$ 的 Micro F1 比 Hybrid 高17.686个百分点，Matched 与 Union 重量误差也更低。表\ref{tab:task2-itemweight}同时给出分母及覆盖率，因为只报告命中项误差会掩盖漏检：$M_0$ 的 Matched 结果仅来自120次命中，并不代表全部1766个真值食材。Union 对两侧名称并集计算误差，未匹配侧置零，其项数随模型预测集合变化，不是506图的另一种写法。
+
+\subsubsection{整餐数值与完整 JSON 文本}
+
+\begin{table}[htbp]
+\centering\small
+\caption{历史 Test506 的五维整餐误差；每格为 MAE / MSE，各字段分母均为506}\label{tab:task2-totals}
+\begin{tabular}{lrrr}
+\toprule
+字段（MAE单位；MSE单位）&Hybrid V2&$M_0/P_0$&$L_0/P_0$\\
+\midrule
+总重量（g；g$^2$）&60.091 / 7843.376&172.123 / 51242.810&49.239 / 6926.113\\
+热量（kcal；kcal$^2$）&92.444 / 19555.621&221.285 / 89544.836&88.650 / 18189.910\\
+蛋白质（g；g$^2$）&8.455 / 164.451&15.047 / 556.176&6.217 / 128.698\\
+脂肪（g；g$^2$）&6.327 / 107.342&11.224 / 302.450&5.891 / 94.788\\
+碳水（g；g$^2$）&7.985 / 131.533&20.592 / 808.906&6.411 / 106.051\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表\ref{tab:task2-totals}保留课程要求的全部 MSE。$L_0$ 在此次五项 MAE/MSE 均低于 Hybrid，但名称 F1 的较大提升没有等比例转化为热量精度，热量 MAE 仅下降约3.795kcal。这说明食材命中、份量和营养之间仍有不同误差来源，不能将结构化生成约化为名称识别。各字段保持原单位，不把 g 与 kcal 的误差直接相加作总排名。
+
+\begin{table}[htbp]
+\centering\small
+\caption{历史 Test506 的规范化完整 JSON 文本评价}\label{tab:task2-text}
+\begin{tabular}{lrrrr}
+\toprule
+模型&BLEU-4&METEOR&ROUGE-L&CIDEr-D\\
+\midrule
+Hybrid V2&0.604259&0.419122&0.761833&0.623627\\
+$M_0/P_0$&0.240142&0.238512&0.565638&0.077473\\
+$L_0/P_0$&0.649227&0.445869&0.812349&1.025307\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+完整JSON文本评分与名称、数值评价提供互补信息。公共键和格式也贡献词面重合，因而大量空零的$M_0$仍得到0.565638的ROUGE-L。$L_0$的两处归档预测为同一文件的复用；本节所有表图均来自一次历史Test评价，未将复用计为重复实验。
+
+
+
+\subsection{定性对照与研究讨论}
+
+图~\ref{fig:structured-cases}和图~\ref{fig:structured-case-negative}将两例的原图、参考、三条路线输出及名称F1并列，所有数值保持原始预测。第一例观察名称正确时的数值偏差，第二例保留自主模型优于LoRA的反例。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.23\linewidth,height=3.2cm,keepaspectratio]{figures/cases/dish_1556575327.png}
+\par\smallskip{\footnotesize 历史Test ID：\path{dish_1556575327}；目的选样。}\par\smallskip
+\small\begin{tabularx}{\linewidth}{@{}P{1.3cm}YP{4.3cm}P{1.2cm}@{}}\toprule
+条件 & 食材及单项重量（g） & 整餐输出：W/E；P/F/C & 名称F1\\\midrule
+参考 & brussels sprouts 64; olives 62; celery 28 & 152/103.3；\newline 2.9/6.9/10.6 & ---\\\addlinespace
+Hybrid & brussels sprouts 53.5; celery 35.4; olives 54.5 & 106.9/95.7；\newline 0/0.8/16 & 1.00\\\addlinespace
+M0/P0 & $\varnothing$ & 0/0；\newline 0/0/0 & 0.00\\\addlinespace
+L0/P0 & brussels sprouts 52; olives 49; celery 28 & 129/60；\newline 2.4/2/8.9 & 1.00\\\addlinespace
+\bottomrule\end{tabularx}\par\smallskip\begin{minipage}{.97\linewidth}\small Hybrid与L0均命中全部名称，但总重与热量仍有偏差。参考单项重量和为154g、总重为152g；Hybrid对应为143.4g与106.9g，体现标签定义及独立回归头的差异。\end{minipage}
+\caption{历史Test案例：名称命中与数值偏差并存。W为总重（g）、E为热量（kcal），P/F/C为蛋白质、脂肪、碳水（g）。Hybrid不接收Prompt。}\label{fig:structured-cases}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.23\linewidth,height=3.2cm,keepaspectratio]{figures/cases/dish_1562790775.png}
+\par\smallskip{\footnotesize 历史Test ID：\path{dish_1562790775}；目的选样。}\par\smallskip
+\small\begin{tabularx}{\linewidth}{@{}P{1.3cm}YP{4.3cm}P{1.2cm}@{}}\toprule
+条件 & 食材及单项重量（g） & 整餐输出：W/E；P/F/C & 名称F1\\\midrule
+参考 & bell peppers 9.7; cucumbers 9.7; radishes 7.8 & 40/75.7；\newline 0.4/7.8/1.5 & ---\\\addlinespace
+Hybrid & bell peppers 16.5; cucumbers 14.4; radishes 12 & 61.7/57.1；\newline 0.4/2/1.2 & 1.00\\\addlinespace
+M0/P0 & $\varnothing$ & 0/0；\newline 0/0/0 & 0.00\\\addlinespace
+L0/P0 & \textbf{spinach (raw) 28} & 28/10.8；\newline 0.8/0.2/1.7 & 0.00\\\addlinespace
+\bottomrule\end{tabularx}\par\smallskip\begin{minipage}{.97\linewidth}\small Hybrid识别三种蔬菜，L0却输出spinach (raw)。历史整体排序与单图胜负由此形成互补视角，数值偏差也与名称误差同时保留。\end{minipage}
+\caption{历史Test案例：自主模型优于LoRA的局部反例。W为总重（g）、E为热量（kcal），P/F/C为蛋白质、脂肪、碳水（g）。Hybrid不接收Prompt。}\label{fig:structured-case-negative}
+\end{figure}
+
+长尾份量还带来更大误差：\texttt{dish\_1558375886}的almonds、sausage、grapes均被两模型识别，参考热量1050.5kcal，Hybrid与$L_0$分别给出376.7和700kcal。名称命中因而只是结构化理解的一部分，份量和营养需要单独检验。
+
+本章的阶段性发现是，自主类别级架构已实现从 RGB 到食材和数值的完整路径，领域 LoRA 在历史条件下改善了结构化任务的主要指标；同时，合法空输出、逐图反例和长尾营养误差提示，格式遵循、内容完成和视觉估计应分别诊断。下一章由基座的合法空零现象出发，研究 Prompt 干预是否仅修复任务完成行为，以及固定修正 Prompt 后参数适配是否仍有收益。

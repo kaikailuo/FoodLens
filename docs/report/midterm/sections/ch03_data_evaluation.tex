@@ -1,0 +1,64 @@
+\section{数据工程与实验评价体系}\label{sec:data}
+\subsection{研究对象、冻结划分与数据来源}
+稳定的图像身份、标注对应关系与划分是可比实验的基础。FoodLens的任务一采用Food-500 Cap冻结派生清单，任务二采用教学云提供的Nutrition5k课程派生包：前者监督细粒度自然语言描述，后者监督食材及营养目标，分别构成两条模型路线的数据基础。\evidref{3}
+
+Food-500 Cap 标注固定在官方仓库版本 \texttt{a32dfe9}，图片固定在社区 \path{advancedcv/Food500Cap} 的 \texttt{1b2e0cb} 版本。官方实际 JSON 为训练19\,880条、测试4\,940条，与部分介绍文字的计数不同。本项目依据固定文件及样本身份建立映射：先使用原划分、完整文件标识、类别和完整 Caption 唯一匹配，再对779条异常使用固定 Unidecode 转写后的完整等价匹配确认。该流程没有按行号拼接，也没有使用语义相似度猜配图片。\evidref{3}
+
+在官方24\,820条标注中，有5条无法确认图片；确定性哈希检查发现126个跨原 Train/Test 重复组，处理时保留测试侧、排除训练侧。派生清单因此保留24\,689条，计数闭合为 $24\,820=24\,689+126+5$。原始标注不改写。训练侧同图多 Caption 被保留，划分时以图片重复组为单位、按类别及 seed42 生成约10\% Validation，避免同一图片落入训练与验证。清洗与冻结流程见图~\ref{fig:food500-freeze}，表~\ref{tab:data-splits}列出最终规模。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/quantitative/food500_freeze.pdf}
+\caption{Food500从官方标注到冻结派生清单的流程。计数单位为Caption行；图像数单独标注。排除仅作用于派生清单，跨原Train/Test冲突保留Test。}\label{fig:food500-freeze}
+\end{figure}
+
+\begin{table}[!htbp]\centering\small
+\caption{本项目实际使用的冻结数据划分}\label{tab:data-splits}
+\begin{tabularx}{\linewidth}{@{}YrrrY@{}}\toprule
+数据与计数对象 & Train & Validation & Test & 说明\\\midrule
+Food500 Caption 行 & 17\,758 & 1\,993 & 4\,938 & 每行一条描述\\
+Food500 唯一图像 & 17\,747 & 1\,990 & 4\,938 & 合法多参考保留\\
+课程营养记录 & 2\,338 & 414 & 506 & 保持原始划分\\\bottomrule
+\end{tabularx}
+\end{table}
+
+任务二每条标注保留\texttt{dish\_id/split/image/target}，目标为食材及单项重量和五项整餐数值，质量单位为g、热量为kcal。实验对象是3258条课程派生记录，输入限于单张RGB；完整Nutrition5k的多传感器采集条件\cite{thames2021nutrition}提供研究背景，而本项目规模与输入以表~\ref{tab:data-splits}为准。
+
+\subsection{训练统计、长尾类别与分布差异}
+Caption 词表仅由17\,758条训练描述拟合，含特殊符号共4210项。训练长度上限64 Token（含 EOS），4条训练描述超限，原始最长74；验证、测试参考最长分别63、64。未见词不借助验证或测试扩表。任务二同样仅在 Train 建立全名类别映射和数值统计：实际食材151类，加4个特殊符号后词表155项。Validation 有5个训练未见类别、涉及32图；Test 有3个、涉及9图。闭集模型不能生成这些新类，但评价仍保留它们作为漏检，不能为了符合模型词表删除真值。
+
+任务二的划分在复杂度和份量上存在差异。Train、Validation、Test 的单食材样本分别为770、78、175条，占32.93\%、18.84\%、34.58\%；整餐重量中位数分别为172、215、161g。验证集的多食材组合更多，因此不能把同一模型在 Validation 和 Test 的分数差直接解释为模型变化。超过0.1g的食材重量和与整餐总重差异分别出现1214、296、260条。报告保留原始标签，不施加两者严格相等的约束；否则会把数据定义差异混入模型误差。
+
+历史图像审计未发现任务二跨划分相同字节或相同RGB像素图像，另保留536对dHash近重复候选、涉及348个ID。确定性重复检查与感知近重复判断处于不同层次，餐次关系和人工裁定的剩余缺口在第\ref{sec:reliability}章讨论。
+
+
+\subsection{统一符号与结构化目标}
+记 RGB 图像为 $I$，Caption 为 $y_{1:T}$，食材类别序列为 $c_{1:m}$，单项重量为 $w_{1:m}$；整餐向量定义为
+\begin{equation}
+\mathbf q=(q_W,q_E,q_P,q_F,q_C)^{\mathsf T},
+\end{equation}
+依次表示总重、热量、蛋白质、脂肪和碳水。$v\in\mathbb R^{512}$ 表示全局视觉特征，$z\in\mathbb R^{256}$ 为投影后的全局条件，$M\in\mathbb R^{49\times256}$ 为投影后的网格特征。批次维度在公式中省略；$h_t$ 表示解码隐状态，$\hat{\cdot}$ 表示预测。两个任务分别学习 $p(y\mid I)$ 和结构化映射 $I\mapsto(\{c_j,w_j\},\mathbf q)$，不存在将生成 Caption 文本作为 Hybrid 输入的级联。
+
+\subsection{文本、食材与数值指标的分工}
+任务一使用单参考的BLEU-4\cite{papineni2002bleu}、METEOR\cite{banerjee2005meteor}、ROUGE-L\cite{lin2004rouge}和CIDEr-D\cite{vedantam2015cider}。实际 tokenizer 为 \texttt{foodlens.word\_v1}：NFKC、小写及固定词/标点切分。BLEU-4 是语料分数，不是逐图 BLEU 的均值。前三项保留原始0--1尺度；CIDEr-D 使用 scorer 的原始 $\times10$ 尺度，不另乘100。后端为 pycocoevalcap 1.2、Java METEOR 和固定提交的 CIDEr-D，$\sigma=6$。离线 CIDEr-D 的文档频率来自当次评价参考语料；未来 SCST 奖励使用训练集固定缓存，前者描述评价参考语料中的词组区分性，后者保持训练奖励统计固定，因此跨划分CIDEr数值需结合各自参考语料解释。
+
+任务二的四文本指标以完整规范化 JSON 为对象：名称合并并排序、字段固定、数值保留一位小数、紧凑序列化。这个分数同时受到字段名、数字格式和内容重合影响，不能与自然语言 Caption 分数跨任务排名，也不能替代食材与数值指标。
+
+规范化完整食材名称精确匹配产生全语料 $TP,FP,FN$，据此定义
+\begin{equation}
+P=\frac{TP}{TP+FP},\qquad R=\frac{TP}{TP+FN},\qquad
+F_{1,\mathrm{micro}}=\frac{2TP}{2TP+FP+FN}.
+\end{equation}
+实现中的 \texttt{name\_macro\_f1} 是每张图 F1 的平均，本文称“逐图平均F1”，并非按食材类别平均。名称仅按既定 Unicode、大小写和空白规则规范化，不使用测试集增补同义词。由此，复合名称和原子食材、同义改写都可能被精确匹配判为不一致。$FP/(TP+FP)$ 仅称名称不匹配比例，不能直接解释为视觉幻觉率。
+
+对第 $k$ 个整餐字段，所有 $n$ 个样本的误差为
+\begin{equation}
+\operatorname{MAE}_k=\frac1n\sum_{i=1}^{n}|\hat q_{ik}-q_{ik}|,\qquad
+\operatorname{MSE}_k=\frac1n\sum_{i=1}^{n}(\hat q_{ik}-q_{ik})^2.
+\end{equation}
+热量的单位为kcal及kcal$^2$，其余为g及g$^2$。不直接平均不同量纲的原始误差。食材重量同时报告 Matched 与 Union：前者只在名称命中交集计算，必须同时给出真值覆盖率；后者对两侧名称并集计算，缺失侧重量置零，并保留非法项误差。它们的分母是食材事件，随预测集合而变化；Matched 较低不能单独证明端到端重量预测更准。
+
+\subsection{全样本失败处理与证据等级}
+所有评价按冻结ID全集对齐。无法解析或缺失预测按空食材、整餐零向量计入结构化评价；可解析但 Schema 失败时，保留可读、有限、非负字段，其余依既定规则置零。任务二文本评价则将无效输出记为空候选。截断保留在分母，同时另报截断计数。JSON 可解析率、Schema 合法率、合法空记录率和合法非空率分别报告，避免把格式合法误当内容正确。
+
+实验按用途分为正式Test、选模与Prompt开发Validation、目的抽样诊断和工程smoke四层。配对Bootstrap描述固定预测的图片采样差异，训练随机性与开发选择的影响在第\ref{sec:reliability}章集中讨论。历史Test的四文本指标均有保存值；六组独立Validation的四文本产物仍待补齐，后文按其实际覆盖报告结构与数值结果。
+

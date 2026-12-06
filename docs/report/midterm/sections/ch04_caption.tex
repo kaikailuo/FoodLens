@@ -1,0 +1,166 @@
+\section{自主食物图像描述模型设计与实验}\label{sec:caption}
+
+\subsection{研究问题与结构对照}
+
+食物图像描述既需要识别主体菜品，也需要组织食材、烹饪形态和容器等细节。全局视觉向量有利于形成紧凑条件，但池化会压缩不同位置的差异；保留视觉网格可以为文本生成提供局部线索，却需要更复杂的图文交互。由此，本项目自主实现两条描述路线：模型A以整图表示持续条件化GRU，模型B以视觉网格的Transformer编码与文本Transformer解码生成描述。两者分别对应课程指定的整体表示加GRU、网格表示加Transformer编码器与解码器结构。\evidref{4}
+
+全局条件生成延续了编码器--解码器描述模型的基本思想\cite{vinyals2015show}；局部视觉信息及注意力机制为细节描述提供了另一条路径\cite{xu2015attend,cornia2020meshed}。本项目不以复现文献最优成绩为目标，而是在相同食物数据与评价口径下，建立能够完整训练、选模和测试的自主模型。A/B同时改变视觉表示、位置编码、视觉编码器和文本解码器，因此本章回答的是\textbf{两条整体架构路线的表现有何差异}，而非空间信息的单因素因果效应。图\ref{fig:caption-architectures}预留两条计算图的并列展示。
+
+\figureplaceholder{fig:caption-architectures}{自主描述模型A与B的视觉条件及文本生成路径}{A：全局平均池化、条件投影与单层GRU；B：49个网格Token、二维位置编码、视觉Encoder与因果Decoder。}
+
+\subsection{模型A：持续视觉条件化的GRU描述器}
+
+设输入图像为 $I\in\mathbb{R}^{3\times224\times224}$。两模型均采用ImageNet预训练ResNet18\cite{he2016resnet}的卷积特征，不使用分类头。其输出为 $F=f_{\mathrm{cnn}}(I)\in\mathbb{R}^{512\times7\times7}$。模型A将其全局平均池化并投影：
+\begin{equation}
+ v=\frac{1}{49}\sum_{r=1}^{7}\sum_{c=1}^{7}F_{:,r,c}\in\mathbb{R}^{512},\qquad
+ z=\tanh(W_zv+b_z)\in\mathbb{R}^{256}.
+ \label{eq:caption-a-visual}
+\end{equation}
+其中，$v$是固定骨干形成的全局表征，$W_z,b_z$由描述任务学习。对前一词 $y_{t-1}$，词嵌入 $e_{t-1}\in\mathbb{R}^{256}$ 经概率0.1的Dropout后，与同一视觉条件 $z$拼接。单层GRU\cite{cho2014gru}的隐藏维数为256，初始状态也由 $z$给出：
+\begin{align}
+ h_0&=z,\\
+ h_t&=\operatorname{GRU}\bigl([\operatorname{Dropout}(e_{t-1});z],h_{t-1}\bigr),\\
+ p_A(y_t\mid y_{<t},I)&=\operatorname{softmax}(W_oh_t+b_o).
+ \label{eq:caption-a-decode}
+\end{align}
+视觉条件同时初始化隐状态并持续参与每步输入。GRU输入因此为512维，输出层映射到4210项训练词表。该结构不显式选择图像局部区域，细节信息必须经由式\eqref{eq:caption-a-visual}中的全局条件保留。它构成具有持续视觉约束、计算路径清晰的自主基线。
+
+\subsection{模型B：视觉网格编码与跨模态注意力解码}
+
+模型B保留全部 $7\times7$特征网格，展平为49个512维视觉Token，独立线性投影至 $d=256$维。二维正弦位置编码将行、列分别编码到128维后拼接，以区分不同空间位置。对位置 $j=(r,c)$，有
+\begin{equation}
+ X_j=W_gF_{:,r,c}+b_g+[P_r^{\mathrm{row}};P_c^{\mathrm{col}}],\qquad
+ M=\operatorname{Encoder}_{2}(X)\in\mathbb{R}^{49\times256}.
+ \label{eq:caption-b-memory}
+\end{equation}
+视觉Encoder包含两层Transformer\cite{vaswani2017attention}，各层使用4头自注意力、1024维前馈网络和0.1 Dropout。这里先让视觉位置间交换信息，再把结果作为文本Decoder的memory。模型B直接调用骨干的网格提取接口，不经模型A的全局 $\tanh$条件投影。
+
+文本输入采用256维词嵌入、$\sqrt{256}$缩放和一维正弦位置编码。两层Decoder先以因果掩码进行文本自注意力，再对视觉memory执行交叉注意力；Padding位置在注意力中屏蔽。注意力的基本形式为
+\begin{equation}
+ \operatorname{Attn}(Q,K,V)
+ =\operatorname{softmax}\!\left(\frac{QK^{\mathsf T}}{\sqrt{d_k}}+A\right)V,
+ \label{eq:caption-attention}
+\end{equation}
+其中 $A$表示掩码；文本自注意力禁止访问未来词，视觉交叉注意力的键和值来自49个memory Token。Decoder输出经线性层与Softmax得到下一词分布。源码对堆叠Transformer层的矩阵参数分别执行Xavier初始化，避免深拷贝层沿用完全相同的初值。
+
+该路线使不同文本位置能够从视觉memory取得不同的加权信息。B-global则将视觉网格平均为单个全局Token，再沿用B的Transformer路线，用于后续区分视觉输入形式与生成架构的贡献；当前该分支已完成4次GPU smoke更新，正式收敛与Test比较仍待开展。
+
+A的各生成位置共享同一个$z$，时序变化主要来自文本前缀和递归状态；B的查询随文本位置变化，对同一memory形成不同加权组合。这里的49个Token是冻结CNN的规则网格，不带额外食材区域或目标框监督。这一设计差异构成整体路线比较的动机。\evidref{4}
+
+
+
+\subsection{监督目标、实验条件与模型选择}
+
+两模型均以训练集描述进行teacher forcing。令参考序列为 $y_{1:T}^{*}$，包含终止符EOS，监督目标为非Padding位置的交叉熵：
+\begin{equation}
+ \mathcal{L}_{\mathrm{CE}}=-\frac{1}{\sum_t m_t}\sum_{t=1}^{T}
+ m_t\log p_\theta(y_t^*\mid y_{<t}^*,I),\qquad
+ m_t=\mathbb{I}[y_t^*\ne\mathrm{PAD}].
+ \label{eq:caption-ce}
+\end{equation}
+训练时输入真实前缀，测试时输入自身已生成的前缀，二者之间的偏移可能导致错误累积和重复。正式结果使用贪心解码，达到EOS即停止，最多生成64个Token；不存在束搜索或测试时重排序。训练长度上限包含EOS，训练集仅4条描述超过上限；词表的4210项仅由Train拟合，不利用验证或测试描述扩词。
+
+正式实验在Linux、Python 3.12.3、PyTorch 2.8.0+cu128及RTX 5090上运行，采用CUDA BF16。输入预处理为短边Resize至256、CenterCrop至224和ImageNet归一化，训练额外使用随机水平翻转。两模型的ResNet18均冻结权重，且保持骨干BatchNorm为eval，避免训练批次更新运行统计。可学习部分为投影及文本生成模块。表\ref{tab:caption-settings}列出比较所用设置。
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{A/B正式训练与选模设置}\label{tab:caption-settings}
+ \begin{tabularx}{\textwidth}{@{}lX@{}}
+ \toprule
+ 项目 & 实际设置\\\midrule
+ 数据 & Train 17758条；Val 1993条；Test 4938条，使用冻结清单\\
+ 优化 & AdamW，学习率 $3\times10^{-4}$，weight decay 0.01，梯度裁剪1.0\\
+ 批量与调度 & batch 16，累积1；StepLR每5轮乘0.5，最多30轮\\
+ 随机性与选模 & seed 42；Val CIDEr-D最大化；容差 $10^{-6}$，patience 5\\
+ 生成 & greedy，64 Token；GRU状态缓存与Transformer KV缓存均关闭\\
+ A停止/最佳轮 & 第29轮停止；第24轮最佳Val CIDEr-D为0.243791\\
+ B停止/最佳轮 & 第26轮停止；第21轮最佳Val CIDEr-D为0.324313\\
+ \bottomrule
+ \end{tabularx}
+\end{table}
+
+选模采用逐轮自由生成的Validation CIDEr-D。A最佳为第24轮、B为第21轮；末轮日志对应第29/26轮，其分数分别为0.237092/0.322297。A在第12轮后保留模型和优化器状态，将加载器从0 worker调整为4 worker并启用pinning，后续增强随机轨迹相应改变；曲线中保留这一工程切换标记。
+
+冻结骨干将实验聚焦于既定视觉表示之上的条件生成。可学习投影和生成模块接受训练集监督，Validation用于选择checkpoint，固定后的模型再进行Test评价；端到端视觉适配留作后续对照。
+
+图\ref{fig:caption-validation-curves}按逐轮日志绘制Validation轨迹，并分别标注最佳轮和训练终点。B在大部分训练阶段取得较高CIDEr-D，后期两模型均有波动；早停与生成指标选模共同确定了实际用于Test的权重。
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\textwidth]{figures/caption_validation.pdf}
+ \caption{A/B逐轮Validation CIDEr-D与最佳轮。使用后端原始乘10尺度；虚线表示A在第12轮后由0切换至4个worker，最佳轮分别为24和21。}
+ \label{fig:caption-validation-curves}
+\end{figure}
+
+
+
+
+
+\subsection{正式Test结果与解释}
+
+表\ref{tab:caption-test}列出4938张冻结Test的完整结果，图\ref{fig:caption-test-profile}展示四项指标与截断的联合表现。两组均无缺失、推理失败或空描述；图中指标保留第\ref{sec:data}章定义的原始尺度，截断比例以全部4938张为分母。
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Food500正式Test上的自主描述模型结果（4938张）}\label{tab:caption-test}
+ \begin{tabular}{@{}lrrrrr@{}}
+ \toprule
+ 模型 & BLEU-4 & METEOR & ROUGE-L & CIDEr-D & 截断数\\\midrule
+ A & 0.040045 & 0.104044 & 0.265459 & 0.244736 & 57\\
+ B & \textbf{0.046410} & \textbf{0.112922} & \textbf{0.275357} & \textbf{0.323298} & 139\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+B的四项文本指标均高于A，CIDEr-D绝对差为0.078562、相对提高约32.10\%。与此同时，B的截断为139/4938（2.815\%），高于A的57/4938（1.154\%）。整体路线的平均匹配改善与更频繁达到长度上限并存，这一权衡将在真实案例中进一步展开。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/quantitative/caption_test.pdf}
+\caption{Caption A/B在4938张Test上的文本指标与截断行为。各面板使用独立纵轴，前三文本指标为0--1原值，CIDEr-D为scorer原始尺度；截断分别为57和139条。}\label{fig:caption-test-profile}
+\end{figure}
+
+A/B同时改变视觉表示、位置编码、视觉编码与文本解码，现阶段结果支持网格Transformer整体路线的排序。空间输入的贡献需要由正式B-global对照进一步识别，单seed及参考文本评价的限制统一见第\ref{sec:reliability}章。
+
+四项指标分别从短语连续重合、词匹配、序列保留和词组区分性观察描述。它们在本次实验中同向变化，但共享单参考这一信息来源；因此下面通过一正一反的样本检视关键食材、重复生成和局部退化。
+
+
+
+
+\subsection{真实案例：细节改善、明显退化与指标分歧}
+
+图~\ref{fig:caption-case-positive}与图~\ref{fig:caption-case-negative}以统一形式展示原图、参考、两模型完整输出及单图CIDEr-D。两例分别取B相对A的最大正差和负差，用于检视细节改善与局部退化；抽样性质随图保留。
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[c]{.24\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/cases/food500_test_6807c5ff2e46b693a9e9ba75.jpg}
+\end{minipage}\hfill\begin{minipage}[c]{.73\linewidth}\small
+\begin{tabularx}{\linewidth}{@{}P{.7cm}Y@{}}\toprule
+参考 & A bowl of colcannon with mashed \textbf{potatoes}, chopped \textbf{kale}, and a piece of \textbf{butter} in the center.\\\addlinespace
+A & a bowl of colcannon with a large piece of \textbf{white fish} and some chopped \textbf{green onions} on the surface, a slice of \textbf{lemon} and some chopped \textbf{green onions}.\\\addlinespace
+B & a black bowl of colcannon made with mashed \textbf{potatoes}, and chopped \textbf{kale}, with a piece of \textbf{butter} on top.\\\addlinespace
+分数 & CIDEr-D：A：0.448470\quad B：4.303425（单图分数）\\\bottomrule
+\end{tabularx}\end{minipage}
+\par\smallskip{\footnotesize Test ID：\path{food500_test_6807c5ff2e46b693a9e9ba75}；按单图CIDEr-D正/负差目的选样。}
+\par\smallskip\begin{minipage}{.97\linewidth}\small B恢复了参考中的potatoes、kale与butter；A额外写出white fish与lemon，并重复green onions。\end{minipage}
+\caption{Caption Test案例：关键食材细节改善。原图与输出按同一ID对齐，文字加粗仅用于阅读。}\label{fig:caption-case-positive}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[c]{.24\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/cases/food500_test_600d49c80c672791cd187e7c.jpg}
+\end{minipage}\hfill\begin{minipage}[c]{.73\linewidth}\small
+\begin{tabularx}{\linewidth}{@{}P{.7cm}Y@{}}\toprule
+参考 & A bowl of Bún riêu with minced pork and sliced tomatoes in the thick soup\\\addlinespace
+A & a bowl of \textbf{bún riêu} with noodles, \textbf{tomato slices}, and chopped green onion.\\\addlinespace
+B & a plate of \textbf{çiğ köfte} made with \textbf{tomato slices}, \textbf{tomato slices}, lettuce, and \textbf{tomato slices}, served with \textbf{tomato slices}, and a saucer of tomato sauce.\\\addlinespace
+分数 & CIDEr-D：A：3.716329\quad B：0.000111（单图分数）\\\bottomrule
+\end{tabularx}\end{minipage}
+\par\smallskip{\footnotesize Test ID：\path{food500_test_600d49c80c672791cd187e7c}；按单图CIDEr-D正/负差目的选样。}
+\par\smallskip\begin{minipage}{.97\linewidth}\small A保留Bún riêu及汤面语境；B错写çiğ köfte，并多次重复tomato slices。\end{minipage}
+\caption{Caption Test案例：菜名错判与重复生成。原图与输出按同一ID对齐，文字加粗仅用于阅读。}\label{fig:caption-case-negative}
+\end{figure}
+
+还存在指标与关键语义判断不一致的情况。样本\path{food500_test_0d28d9f2deba9e2ef41c99fc}的参考核心为raw crabs；A写为pork belly，B写为crabs，但A的CIDEr-D为0.610703，仍略高于B的0.515417，METEOR则是B更高。该例不否定标准文本指标的价值，而是说明整句词面重合可能掩盖关键食材错误。后续应将传统指标与图像事实、食材覆盖、重复及终止行为共同分析，避免从单一指标推导完整可靠性结论。
+
+
+

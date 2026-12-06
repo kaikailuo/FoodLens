@@ -1,0 +1,59 @@
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[margin=2.35cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,needspace,longtable}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{fancyhdr,setspace}
+\input{styles/figure_style.tex}
+\setstretch{1.17}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000 \widowpenalty=10000
+\ctexset{section={name={第,章},number=\arabic{section},format=\Large\bfseries\color{FLBlue},beforeskip=1ex,afterskip=1.3ex},subsection={format=\large\bfseries\color{FLBlue},beforeskip=2ex,afterskip=1ex},subsubsection={format=\normalsize\bfseries,beforeskip=1.3ex,afterskip=.7ex}}
+\AddToHook{cmd/subsection/before}{\Needspace{7\baselineskip}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{FLMid} FoodLens 中期报告}
+\fancyhead[R]{\small\color{FLMid} 自主模型与可靠性研究}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.95}\renewcommand{\bottomfraction}{.85}\renewcommand{\textfraction}{.05}
+\setcounter{topnumber}{3}
+\urlstyle{same}
+\hypersetup{pdftitle={FoodLens：从视觉描述到结构化膳食理解——自主模型设计、领域适配与可靠性研究},pdfauthor={FoodLens}}
+\newcommand{\evidref}[1]{\textsuperscript{\hyperref[ev:#1]{[E#1]}}}
+\newcommand{\figureplaceholder}[3]{\begin{figure}[!htbp]\centering\fcolorbox{FLLine}{FLLight}{\parbox[c][3.3cm][c]{.91\linewidth}{\centering\color{FLBlue}\bfseries 架构图待替换\par\medskip\normalfont\small #3\par\medskip\footnotesize 标识：\texttt{\detokenize{#1}}}}\caption{#2}\label{#1}\end{figure}}
+\begin{document}
+\begin{titlepage}\centering
+\vspace*{.2cm}\includegraphics[width=11.5cm]{figures/branding/bupt_logo.png}\par
+\vspace{1cm}{\Large\color{FLMid}《神经网络与深度学习》课程设计\par}
+\vspace{1.4cm}{\Huge\bfseries\color{FLBlue} 中期报告\par}
+\vspace{.6cm}{\color{FLLine}\rule{.8\textwidth}{.8pt}\par}
+\vspace{1.1cm}{\fontsize{32}{40}\selectfont\bfseries\color{FLBlue} FoodLens\par}
+\vspace{.55cm}{\LARGE\bfseries 从视觉描述到结构化膳食理解\par}
+\vspace{.55cm}{\Large 自主模型设计、领域适配与可靠性研究\par}
+\vfill{\large 组员：罗开炜\quad 郝天乐\quad 张嘉荣\par}
+\vspace{.6cm}{\large 2026年12月2日\quad V2 完善稿\par}\vspace{.4cm}
+\end{titlepage}
+\pagenumbering{Roman}
+\input{sections/abstract.tex}
+\clearpage\setcounter{tocdepth}{2}\tableofcontents
+\clearpage\pagenumbering{arabic}
+\input{sections/ch01_background.tex}\clearpage
+\input{sections/ch02_system.tex}\clearpage
+\input{sections/ch03_data_evaluation.tex}\clearpage
+\input{sections/ch04_caption.tex}\clearpage
+\input{sections/ch05_structured.tex}\clearpage
+\input{sections/ch06_prompt.tex}\clearpage
+\input{sections/ch07_reliability.tex}\clearpage
+\input{sections/ch08_progress.tex}\clearpage
+\phantomsection\addcontentsline{toc}{section}{参考文献}
+\begingroup\setstretch{1.03}\small\setlength{\bibsep}{4pt}
+\renewcommand{\refname}{参考文献}
+\bibliographystyle{bibliography/foodlens-unsrtnat}\bibliography{bibliography/references}
+\endgroup\clearpage
+\input{sections/appendix.tex}
+\end{document}
