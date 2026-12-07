@@ -1,12 +1,17 @@
-\section{自主食物图像描述模型设计与实验}\label{sec:caption}
+\section{自主食物图像描述模型}\label{sec:caption}
 
 \subsection{研究问题与结构对照}
 
-食物图像描述既需要识别主体菜品，也需要组织食材、烹饪形态和容器等细节。全局视觉向量有利于形成紧凑条件，但池化会压缩不同位置的差异；保留视觉网格可以为文本生成提供局部线索，却需要更复杂的图文交互。由此，本项目自主实现两条描述路线：模型A以整图表示持续条件化GRU，模型B以视觉网格的Transformer编码与文本Transformer解码生成描述。两者分别对应课程指定的整体表示加GRU、网格表示加Transformer编码器与解码器结构。\evidref{4}
+食物图像描述既需要识别主体菜品，也需要组织食材、烹饪形态和容器等细节。全局视觉向量有利于形成紧凑条件，但池化会压缩不同位置的差异；保留视觉网格可以为文本生成提供局部线索，却需要更复杂的图文交互。由此，本项目自主实现两条描述路线：模型A以整图表示持续条件化GRU，模型B以视觉网格的Transformer编码与文本Transformer解码生成描述。两者分别对应课程指定的整体表示加GRU、网格表示加Transformer编码器与解码器结构。
 
-全局条件生成延续了编码器--解码器描述模型的基本思想\cite{vinyals2015show}；局部视觉信息及注意力机制为细节描述提供了另一条路径\cite{xu2015attend,cornia2020meshed}。本项目不以复现文献最优成绩为目标，而是在相同食物数据与评价口径下，建立能够完整训练、选模和测试的自主模型。A/B同时改变视觉表示、位置编码、视觉编码器和文本解码器，因此本章回答的是\textbf{两条整体架构路线的表现有何差异}，而非空间信息的单因素因果效应。图\ref{fig:caption-architectures}预留两条计算图的并列展示。
+全局条件生成延续了编码器--解码器描述模型的基本思想\cite{vinyals2015show}；局部视觉信息及注意力机制为细节描述提供了另一条路径\cite{xu2015attend,cornia2020meshed}。本章在统一数据与评价口径下比较\textbf{两条整体架构路线}，图\ref{fig:caption-architectures}并列展示其计算图。
 
-\figureplaceholder{fig:caption-architectures}{自主描述模型A与B的视觉条件及文本生成路径}{A：全局平均池化、条件投影与单层GRU；B：49个网格Token、二维位置编码、视觉Encoder与因果Decoder。}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,clip]{figures/architecture/caption_ab.pdf}
+\caption{自主描述模型A与B的视觉条件及文本生成路径}
+\label{fig:caption-architectures}
+\end{figure}
 
 \subsection{模型A：持续视觉条件化的GRU描述器}
 
@@ -45,7 +50,7 @@
 
 该路线使不同文本位置能够从视觉memory取得不同的加权信息。B-global则将视觉网格平均为单个全局Token，再沿用B的Transformer路线，用于后续区分视觉输入形式与生成架构的贡献；当前该分支已完成4次GPU smoke更新，正式收敛与Test比较仍待开展。
 
-A的各生成位置共享同一个$z$，时序变化主要来自文本前缀和递归状态；B的查询随文本位置变化，对同一memory形成不同加权组合。这里的49个Token是冻结CNN的规则网格，不带额外食材区域或目标框监督。这一设计差异构成整体路线比较的动机。\evidref{4}
+A的各生成位置共享同一个$z$，时序变化主要来自文本前缀和递归状态；B的查询随文本位置变化，对同一memory形成不同加权组合。这里的49个Token是冻结CNN的规则网格，不带额外食材区域或目标框监督。这一设计差异构成整体路线比较的动机。
 
 
 
@@ -58,9 +63,9 @@ A的各生成位置共享同一个$z$，时序变化主要来自文本前缀和�
  m_t=\mathbb{I}[y_t^*\ne\mathrm{PAD}].
  \label{eq:caption-ce}
 \end{equation}
-训练时输入真实前缀，测试时输入自身已生成的前缀，二者之间的偏移可能导致错误累积和重复。正式结果使用贪心解码，达到EOS即停止，最多生成64个Token；不存在束搜索或测试时重排序。训练长度上限包含EOS，训练集仅4条描述超过上限；词表的4210项仅由Train拟合，不利用验证或测试描述扩词。
+训练使用真实前缀，测试使用自身生成的前缀，可能产生错误累积和重复。正式结果采用贪心解码，达到EOS或64 Token上限时停止，不使用束搜索或重排序；词表及参考长度统计见第~\ref{subsec:train-statistics}节。
 
-正式实验在Linux、Python 3.12.3、PyTorch 2.8.0+cu128及RTX 5090上运行，采用CUDA BF16。输入预处理为短边Resize至256、CenterCrop至224和ImageNet归一化，训练额外使用随机水平翻转。两模型的ResNet18均冻结权重，且保持骨干BatchNorm为eval，避免训练批次更新运行统计。可学习部分为投影及文本生成模块。表\ref{tab:caption-settings}列出比较所用设置。
+正式实验采用第\ref{sec:system}章所述Linux/GPU环境及BF16。输入预处理为短边Resize至256、CenterCrop至224和ImageNet归一化，训练额外使用随机水平翻转。两模型的ResNet18均冻结权重，且保持骨干BatchNorm为eval，避免训练批次更新运行统计。可学习部分为投影及文本生成模块。表\ref{tab:caption-settings}列出比较所用设置。
 
 \begin{table}[htbp]
  \centering\small
@@ -81,7 +86,7 @@ A的各生成位置共享同一个$z$，时序变化主要来自文本前缀和�
 
 选模采用逐轮自由生成的Validation CIDEr-D。A最佳为第24轮、B为第21轮；末轮日志对应第29/26轮，其分数分别为0.237092/0.322297。A在第12轮后保留模型和优化器状态，将加载器从0 worker调整为4 worker并启用pinning，后续增强随机轨迹相应改变；曲线中保留这一工程切换标记。
 
-冻结骨干将实验聚焦于既定视觉表示之上的条件生成。可学习投影和生成模块接受训练集监督，Validation用于选择checkpoint，固定后的模型再进行Test评价；端到端视觉适配留作后续对照。
+本次训练可学习投影与生成模块，端到端视觉适配留作后续对照。
 
 图\ref{fig:caption-validation-curves}按逐轮日志绘制Validation轨迹，并分别标注最佳轮和训练终点。B在大部分训练阶段取得较高CIDEr-D，后期两模型均有波动；早停与生成指标选模共同确定了实际用于Test的权重。
 
@@ -119,7 +124,7 @@ B的四项文本指标均高于A，CIDEr-D绝对差为0.078562、相对提高约
 \caption{Caption A/B在4938张Test上的文本指标与截断行为。各面板使用独立纵轴，前三文本指标为0--1原值，CIDEr-D为scorer原始尺度；截断分别为57和139条。}\label{fig:caption-test-profile}
 \end{figure}
 
-A/B同时改变视觉表示、位置编码、视觉编码与文本解码，现阶段结果支持网格Transformer整体路线的排序。空间输入的贡献需要由正式B-global对照进一步识别，单seed及参考文本评价的限制统一见第\ref{sec:reliability}章。
+A/B同时改变视觉表示、位置编码、视觉编码与文本解码，因此当前结果仅支持整体路线排序；空间输入的贡献待正式B-global对照识别，其他限制见第\ref{sec:reliability}章。
 
 四项指标分别从短语连续重合、词匹配、序列保留和词组区分性观察描述。它们在本次实验中同向变化，但共享单参考这一信息来源；因此下面通过一正一反的样本检视关键食材、重复生成和局部退化。
 
@@ -160,7 +165,7 @@ B & a plate of \textbf{çiğ köfte} made with \textbf{tomato slices}, \textbf{t
 \caption{Caption Test案例：菜名错判与重复生成。原图与输出按同一ID对齐，文字加粗仅用于阅读。}\label{fig:caption-case-negative}
 \end{figure}
 
-还存在指标与关键语义判断不一致的情况。样本\path{food500_test_0d28d9f2deba9e2ef41c99fc}的参考核心为raw crabs；A写为pork belly，B写为crabs，但A的CIDEr-D为0.610703，仍略高于B的0.515417，METEOR则是B更高。该例不否定标准文本指标的价值，而是说明整句词面重合可能掩盖关键食材错误。后续应将传统指标与图像事实、食材覆盖、重复及终止行为共同分析，避免从单一指标推导完整可靠性结论。
+还存在指标与关键语义判断不一致的情况。样本\path{food500_test_0d28d9f2deba9e2ef41c99fc}的参考核心为raw crabs；A写为pork belly，B写为crabs，但A的CIDEr-D为0.610703，仍略高于B的0.515417，METEOR则是B更高。这说明整句词面重合可能掩盖关键食材错误。
 
 
 

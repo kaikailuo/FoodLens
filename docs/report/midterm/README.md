@@ -1,6 +1,15 @@
 # FoodLens 书面中期报告
 
-阅读：[V2 完善稿 PDF](foodlens_midterm_v2.pdf)。主文件：[foodlens_midterm.tex](foodlens_midterm.tex)；正文：[sections/](sections/)；绘图交接：[FIGURE_HANDOFF.md](FIGURE_HANDOFF.md)。V2保留八章主线，集中讨论研究限制，将原始证据合并为附录索引，修正Hybrid矩阵维度和比较条件，补入基础文献与六类定量图。5张手绘复杂图（含新增Qwen+LoRA）保持占位，成员贡献仍待实际记录确认。
+阅读：[V2 完善稿 PDF](foodlens_midterm_v2.pdf)。主文件：[foodlens_midterm.tex](foodlens_midterm.tex)；正文：[sections/](sections/)；绘图交接：[FIGURE_HANDOFF.md](FIGURE_HANDOFF.md)。2026-12-08将原系统设计与数据评价两章合并，将原可靠性与阶段计划两章合并，形成下面的六章结构。公共输入、统计及评价协议集中说明；Prompt研究按四节展开，报告附录已删除。保留正文图表、公式与实验数值，不重新训练、推理或计算指标。2026-12-06接入的三张PDF架构图及两张原生LaTeX/TikZ流程图保持使用，见[图件来源](figures/architecture/README.md)及[流程图源码](figures/flowcharts/README.md)。成员贡献仍待实际记录确认。
+
+| 章 | 内容 | 源文件 |
+| --- | --- | --- |
+| 1 | 研究背景与项目目标 | [ch01_background.tex](sections/ch01_background.tex) |
+| 2 | 系统设计与实验设置 | [ch02_system_experiments.tex](sections/ch02_system_experiments.tex) |
+| 3 | 自主食物图像描述模型 | [ch03_caption.tex](sections/ch03_caption.tex) |
+| 4 | 结构化膳食记录生成与领域适配 | [ch04_structured.tex](sections/ch04_structured.tex) |
+| 5 | Prompt与LoRA实验研究 | [ch05_prompt.tex](sections/ch05_prompt.tex) |
+| 6 | 阶段总结、研究限制与后续计划 | [ch06_summary.tex](sections/ch06_summary.tex) |
 
 从项目根运行：
 
@@ -16,8 +25,8 @@
 python -X utf8 docs/report/midterm/tools/plot_v2_results.py
 ```
 
-脚本仅用Python标准库、TeX Live的PGFPlots/TikZ与Poppler，读取仓库内精简证据的冻结数据摘要、历史Test指标、六组CSV与已有Bootstrap区间。输入SHA-256记录在[source_manifest.json](figures/quantitative/source_manifest.json)，不重新训练、推理、评分或抽样。不同文本指标使用独立纵轴，名称识别为百分比，配对差为百分点。正文完整矩阵和配对数表保留于附录。
+脚本仅用Python标准库、TeX Live的PGFPlots/TikZ与Poppler，读取仓库内精简证据的冻结数据摘要、历史Test指标、六组CSV与已有Bootstrap区间。输入SHA-256记录在[source_manifest.json](figures/quantitative/source_manifest.json)，不重新训练、推理、评分或抽样。不同文本指标使用独立纵轴，名称识别为百分比，配对差为百分点。完整六组矩阵及配对统计保存在[中期实验依据](../../experiments/midterm-20261202/README.md)对应的CSV中。
 
 如需重绘已提供的Caption Validation曲线，从项目根运行 `python docs/report/midterm/tools/plot_caption_curves.py`；需要仓库内精简实验依据、PGFPlots、XeLaTeX与Poppler。日常编译直接使用已提供图件，无需重新生成。该脚本只读取已有日志。
 
-正式结果、开发Validation、目的抽样诊断及smoke分开呈现。成员实际贡献占位待成员填写；教师最新日程以通知为准。完整权重及数据不在报告工程内，原始证据目录由附录展开。
+正式结果、开发Validation、目的抽样诊断及smoke分开呈现。成员实际贡献占位待成员填写；教师最新日程以通知为准。完整权重及数据不在报告工程内，汇总证据、来源映射及完整归档的领取边界见[中期实验依据](../../experiments/midterm-20261202/README.md)。

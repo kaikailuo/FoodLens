@@ -1,0 +1,73 @@
+% Evidence-design figure, not a funnel of disjoint or independent samples.
+\begin{figure}[!htbp]
+\centering
+\begingroup
+\setstretch{1}
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  stage/.style={flnode,text width=3.30cm,minimum height=1.90cm,
+    font=\fontsize{9}{11}\selectfont,line width=.65pt},
+  flow/.style={flarrow,draw=FLText},
+  note/.style={flnote,font=\fontsize{8.5}{10.5}\selectfont},
+  future/.style={stage,dashed,draw=FLAmber,fill=FLAmber!5}
+]
+\node[stage,fill=FLAmber!8,draw=FLAmber] (failure) at (1.82,6.65)
+  {\textbf{1\quad 历史异常发现}\\[3pt]
+   原始Qwen / P0\\Test：506图\\428例合法空零记录};
+\node[stage,fill=FLAmber!5] (diagnosis) at (5.88,6.65)
+  {\textbf{2\quad 受控诊断：12图}\\[3pt]
+   历史Test目的选样\\指令干预＋6组换图\\复现并诊断空零输出};
+\node[stage,fill=FLLight,draw=FLBlue] (screening) at (9.94,6.65)
+  {\textbf{3\quad 指令筛选：48图}\\[3pt]
+   固定Validation：P0--P4\\按预设门槛筛选\\P2 / P3通过，选P2};
+\node[stage,fill=FLTeal!7,draw=FLTeal] (freeze) at (14.00,6.65)
+  {\textbf{4\quad 冻结P2并扩展}\\[3pt]
+   原模型 / P2已有48例\\追加366例，共414例\\仍属开发Validation};
+\draw[flow] (failure) -- (diagnosis);
+\draw[flow] (diagnosis) -- (screening);
+\draw[flow] (screening) -- (freeze);
+
+\node[note,text width=4.65cm,align=left] at (2.45,5.10)
+  {保留负面开发记录：\\P1在414例Validation上退化。};
+
+\node[flnode,fill=FLLight,draw=FLBlue,line width=.8pt,
+  text width=10.12cm,minimum height=3.80cm,
+  font=\fontsize{9.5}{12}\selectfont] (matrix) at (5.23,2.15) {
+  \textbf{同一414张Validation：3个模型 $\times$ 2个推理Prompt}\\[5pt]
+  {\renewcommand{\arraystretch}{1.20}\setlength{\tabcolsep}{9pt}%
+   \begin{tabular}{@{}p{4.40cm}cc@{}}
+   \toprule
+   模型（训练指令） & P0推理 & P2推理\\\midrule
+   $M_0$：未微调基座 & \textbf{A} & \textbf{B}\\
+   $L_0$：P0训练的LoRA & \textbf{C} & \textbf{D}\\
+   $L_1$：P2训练的LoRA & \textbf{E} & \textbf{F}\\\bottomrule
+   \end{tabular}}\\[5pt]
+  \footnotesize 同一基座分别训练$L_0$（P0）与$L_1$（P2），非续训；\\
+  \footnotesize Train：2338图；两者均以P0生成Validation输出选模。
+};
+\draw[flow] (freeze.south) -- (14.00,5.10)
+  -- (5.23,5.10) -- (matrix.north);
+\node[note,fill=white,inner sep=2pt] at (10.15,5.10)
+  {同一开发集，48张筛选图包含在414张中};
+
+\node[stage,text width=4.30cm,minimum height=1.80cm,
+  fill=FLTeal!7,draw=FLTeal] (analysis) at (13.45,2.60)
+  {\textbf{图片级配对分析}\\[3pt]
+   六组共用图片ID及重采样索引\\Bootstrap：10000次，seed42\\比较Prompt、LoRA及交互差值};
+\draw[flow] (matrix.east) -- (10.85,2.15)
+  |- (analysis.west);
+
+\node[future,text width=4.30cm,minimum height=1.30cm] (test) at (13.45,.10)
+  {\textbf{新六组Test：尚未完成}\\准备已完成，预测未齐\\A/C可复用历史结果；B/D/E/F待补};
+\draw[flarrow,dashed,draw=FLAmber] (analysis.south) -- (test.north);
+
+\node[note,align=left,text width=10.05cm] at (5.23,-.80)
+  {主要比较：B$-$A（原模型换指令）；D$-$B（固定P2的LoRA差）；\\
+   F$-$D（固定P2更换训练指令）；F$-$C（完整新旧方案）。};
+\node[note,text width=15.30cm] at (7.90,-1.85)
+  {箭头表示研究推进而非逐级抽样；366张仍属开发Validation。12张历史Test已用于诊断，后续Test保留接触史限制。};
+\end{tikzpicture}
+\endgroup
+\caption{异常诊断、指令筛选与模型--指令交叉研究的证据层次。48张筛选样本包含于414张开发Validation；六组表示推理条件，并非六次独立训练。虚线阶段为截至报告日期尚未完成的新六组Test。}
+\label{fig:prompt-study}
+\end{figure}

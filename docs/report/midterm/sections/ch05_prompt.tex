@@ -1,0 +1,138 @@
+\section{Prompt与LoRA实验研究}\label{sec:prompt}
+
+\subsection{异常诊断与指令选择}
+
+本章由历史Test的合法空输出出发，研究Prompt能否改善任务完成行为、固定修正Prompt后LoRA是否仍有收益，以及更换训练Prompt能否进一步改善。结构化生成记为
+
+\begin{equation}
+ \hat{y}(I,p,\theta)=\operatorname{Greedy}_{512}\!\left[p_\theta(y\mid I,p)\right],
+\end{equation}
+其中 $I$ 为RGB图像，$p$ 为固定指令，$\theta$ 为基座或加入Adapter后的参数。比较沿用既有全名精确匹配与失败处理规则；“额外适配收益”指固定Prompt后的系统差值，包含训练、Adapter及开发选模的共同作用。
+
+目的选取的12张历史Test中，P0复现9例空记录、3例非空记录；改为自然语言任务后均有非空描述，一般结构化改写仍全部为空，而组合式完成指令E3b使12例均输出合法非空JSON。固定E3b替换6组RGB后，输出主体随图变化。这表明基座在受测条件下能够响应图像并完成Schema，但不证明数值准确；这12张的Test接触限制见第\ref{sec:reliability}章。
+
+表~\ref{tab:prompt-wording}列出主要指令差异。
+
+\begin{table}[!htbp]\centering\small
+\caption{P0、P1、P2的实际关键指令差异（英文原文节选）。三者保留相同JSON字段约束。}\label{tab:prompt-wording}
+\begin{tabularx}{\linewidth}{@{}P{.7cm}YP{4.2cm}@{}}\toprule
+指令 & 关键原文片段 & 干预重点\\\midrule
+P0 & \emph{Return no extra fields.} & 给出Schema、单位及非负要求，未额外强调不确定时完成。\\\addlinespace
+P1 & \emph{supported by the visual evidence}; \emph{Do not invent hidden ingredients or ingredients unsupported by the image.} & 同时增加尽力完成、避免空输出和严格证据约束。\\\addlinespace
+P2 & \emph{Do not return an empty items array or an all-zero record merely because the exact food names, weights, or nutrition values are uncertain.} & 强调不确定时作尽力估计，仅无法合理识别食物时允许空。\\\bottomrule
+\end{tabularx}
+\end{table}
+
+P1同时增加完成要求与严格视觉证据约束，在414张Validation上反而使Micro-F1由11.302\%降至3.755\%，合法空率由78.986\%升至91.304\%；配对F1差为$-7.547$个百分点，95\%区间$[-10.065,-5.201]$。由于多句同时改变，不能将退化归因于单句约束。
+
+随后在固定48张Validation比较P0--P4（表~\ref{tab:prompt-screen}）。P2强调不确定时尽力完成，P3在P1基础上允许有依据的宽类别，P4沿用E3b组合模板。
+
+\begin{table}[htbp]
+\centering\small
+\caption{固定48张 Validation 的指令筛选。F1、Schema 与合法空率单位为\%。}\label{tab:prompt-screen}
+\begin{tabular}{lrrrrrr}
+\toprule
+指令 & Micro-F1 & 逐图F1 & Schema & 合法空率 & 总重MAE/g & 热量MAE/kcal\\
+\midrule
+P0 &11.429&10.000&100.000&79.167&196.250&230.340\\
+P1-Core-v1 &2.083&2.083&97.917&91.667&212.583&254.310\\
+P2-Completion &26.148&27.900&95.833&22.917&83.667&137.194\\
+P3-Granularity &19.008&16.979&97.917&58.333&149.688&209.506\\
+P4-E3b &25.574&30.142&64.583&0.000&76.771&142.477\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+预设门槛为合法空率下降至少20个百分点、Micro-F1增加至少5个百分点、逐图F1不降、Schema合法率至少95\%，重量与热量MAE不超过P0的110\%。P2、P3通过，按Micro-F1优先选P2；P4虽无合法空记录，却有17/48例Schema失败。冻结P2后追加366例，完整414例Micro-F1为23.988\%；追加部分为23.737\%，对应P0为11.288\%，仍属于同一开发集。
+
+\subsection{模型与指令的六组交叉设计}
+
+未微调基座$M_0$、P0训练的LoRA $L_0$、P2训练的LoRA $L_1$分别在P0/P2下推理，形成A/B、C/D、E/F六组条件。$L_0$和$L_1$从同一基座分别初始化，沿用上一章的训练与生成配置，均为3轮441次更新；训练Prompt是明确改动。
+
+两种训练均以P0生成Val输出选模，损失使用各自训练指令。P2序列最大589/585 Token，低于4096上限，答案及EOS监督未截断。本章统一采用独立推理矩阵，避免混用Trainer与独立PEFT上下文的分数；A--D复用既有预测，E/F补充生成，不是六次独立训练。研究流程及条件见图~\ref{fig:prompt-study}。
+\input{figures/flowcharts/prompt_study.tex}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/quantitative/prompt_interaction.pdf}
+\caption{同一414张Validation上的模型与推理Prompt交互。M0、L0、L1分别固定参数连接P0/P2；线段表示离散条件配对，并非连续响应函数。图内为点估计，含48张Prompt开发样本。}\label{fig:prompt-interaction}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/quantitative/prompt_states.pdf}
+\caption{六组Validation输出状态：每组414例，按Schema合法空、合法非空和无效分解。横轴第二行依次列出合法空/合法非空/无效例数；非空本身不代表内容正确。}\label{fig:prompt-states}
+\end{figure}
+
+六组均无缺失，每组状态计数合计414例。$M_0$/P2的合法空率降至25.845\%，但有13例无效；四个LoRA条件均无合法空记录，仍存在截断和解析失败（图~\ref{fig:prompt-states}）。
+
+\subsection{Prompt与LoRA的收益及代价}
+
+表~\ref{tab:prompt-mae}和表~\ref{tab:prompt-mse}保留六组五项全样本数值误差。主要比较围绕原模型更换Prompt（B$-$A）、固定P2的LoRA收益（D$-$B）及完整新旧方案（F$-$C）展开。
+
+\begin{table}[htbp]
+\centering\small
+\caption{六组 Validation 五项整餐 MAE，每字段分母均为414。}\label{tab:prompt-mae}
+\begin{tabular}{lrrrrrr}
+\toprule
+字段/单位 & A & B & C & D & E & F\\
+\midrule
+总重/g &208.432&107.684&61.019&65.246&62.321&61.529\\
+热量/kcal &264.031&169.436&106.079&109.837&100.944&104.755\\
+蛋白质/g &20.065&12.622&7.752&8.005&7.644&7.358\\
+脂肪/g &13.783&11.475&7.219&7.282&7.030&7.023\\
+碳水/g &22.178&24.561&7.089&7.470&6.991&6.972\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{六组 Validation 五项整餐 MSE。组别与图\ref{fig:prompt-interaction}一致，每字段均保留414例。}\label{tab:prompt-mse}
+\begin{tabular}{lrrrrrr}
+\toprule
+字段/单位 & A & B & C & D & E & F\\
+\midrule
+总重/g$^2$ &70947.471&25162.447&8093.870&10166.681&8794.210&8289.244\\
+热量/kcal$^2$ &111895.789&52155.292&24689.523&26356.255&22088.355&23868.792\\
+蛋白质/g$^2$ &803.135&358.113&176.288&176.915&234.963&149.127\\
+脂肪/g$^2$ &336.195&314.999&121.812&122.649&118.499&116.507\\
+碳水/g$^2$ &900.591&1075.002&118.457&130.329&116.298&121.434\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+配对Bootstrap按图片ID有放回重采样10000次（seed42），六组共用$10000\times414$索引，每次从TP/FP/FN重算Micro-F1并取差值的2.5\%和97.5\%分位数。图~\ref{fig:prompt-contrasts}读取已有区间，不重新抽样。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/quantitative/prompt_contrasts.pdf}
+\caption{414张Validation主要Micro-F1差值及95\%图片级配对Bootstrap区间（10000次，seed42）。区间读取既有统计；零线用于观察差值方向，不覆盖训练或开发选择不确定性。}\label{fig:prompt-contrasts}
+\end{figure}
+
+\textbf{Prompt改善伴随代价。}B$-$A的Micro-F1增加12.686个百分点，95\%区间$[10.398,15.096]$；Precision下降9.930个百分点，区间$[-15.999,-4.185]$。总重与热量误差下降，碳水MAE却增加2.383\,g，区间$[0.478,4.285]$。食材重量Matched MAE由38.437降至34.822\,g、命中项由115增至326，但Union MAE由52.095变为52.374\,g，说明覆盖增加并非全面质量改善。
+
+\textbf{固定P2后LoRA仍有收益。}D$-$B的Micro-F1高25.861个百分点，95\%区间$[22.933,28.787]$；五项MAE差值区间均低于零，总重及热量分别减少42.437\,g、59.599\,kcal。这支持当前开发条件下仍有额外适配收益。
+
+设 $s(M,p)$ 为固定图片总体上的 Micro-F1，则模型与推理指令交互为
+\begin{equation}
+ \Delta_{\mathrm{int}}=
+ [s(L_0,\mathrm{P2})-s(L_0,\mathrm{P0})]
+ -[s(M_0,\mathrm{P2})-s(M_0,\mathrm{P0})].
+\end{equation}
+该交互为$-13.225$个百分点，95\%区间$[-16.250,-10.341]$：P2在原模型上的收益未在已有LoRA上重复出现；已有$L_0$改用P2后，五项MAE点估计反而均恶化。
+
+\textbf{新Prompt重训的额外主指标收益尚未确证。}F$-$D的Micro-F1差为1.046个百分点，区间$[-0.573,2.696]$；逐图F1增加1.716个百分点，区间$[0.177,3.323]$。完整新方案F$-$C仅增加0.507个百分点，区间$[-1.127,2.131]$，五项MAE差值区间也均跨零。训练与推理指令的交互$(F-E)-(D-C)$区间同样跨零，目前仅有局部指标趋势，不支持强匹配依赖或等价结论。
+
+\subsection{案例分析}
+
+表~\ref{tab:prompt-case}保留一个Validation主案例：P0/P1输出合法空零，P2命中名称，但仍低估重量、高估碳水。
+\begin{table}[!htbp]\centering\small
+\caption{Validation样本\texttt{dish\_1566934085}的实际输出对照；目的选样，M0固定参数。}\label{tab:prompt-case}
+\begin{tabularx}{\linewidth}{@{}P{1.1cm}Yrrrr@{}}\toprule
+条件 & 名称 & 总重/g & 热量/kcal & 碳水/g & 名称F1\\\midrule
+参考 & bok choy; cauliflower &259&82.6&7.4&---\\
+P0 & $\varnothing$ &0&0&0&0\\
+P1 & $\varnothing$ &0&0&0&0\\
+P2 & bok choy; cauliflower &150&100&20&1\\\bottomrule
+\end{tabularx}
+\end{table}
+
+其余反例包括同图P4泛化名称导致漏匹配、\texttt{dish\_1566934366}的pizza与参考cheese pizza全名不匹配，以及\texttt{dish\_1561577731}因P4增加额外字段而违反Schema。

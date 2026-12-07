@@ -1,0 +1,90 @@
+% Native TikZ figure; compiled as part of foodlens_midterm.tex.
+\begin{figure}[!htbp]
+\centering
+\begingroup
+\setstretch{1}
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  box/.style={flnode,font=\fontsize{9}{11}\selectfont,
+    minimum height=1.05cm,line width=.65pt},
+  method/.style={box,fill=FLLight,draw=FLBlue,text width=2.65cm},
+  result/.style={box,fill=FLTeal!7,draw=FLTeal,text width=2.45cm},
+  evaluation/.style={box,fill=FLGray,text width=2.55cm},
+  note/.style={flnote,font=\fontsize{8.5}{10.5}\selectfont},
+  pending/.style={box,dashed,draw=FLAmber,fill=FLAmber!5},
+  init/.style={flarrow,densely dotted,draw=FLBlue},
+  flow/.style={flarrow,draw=FLText}
+]
+\node[fllabel] at (1.05,6.80) {推理输入};
+\node[fllabel] at (4.40,6.80) {并行方法};
+\node[fllabel] at (8.05,6.80) {输出形成};
+\node[fllabel] at (13.10,6.80) {离线评价};
+
+\node[box,fill=FLLight,text width=1.65cm] (rgb) at (1.05,3.40)
+  {\textbf{RGB图像}\\ID / 路径};
+\node[method] (caption) at (4.40,5.70)
+  {\textbf{Caption A / B}\\Food500\\Test：4938图};
+\node[method] (hybrid) at (4.40,3.40)
+  {\textbf{Hybrid V2}\\食材类别＋数值回归};
+\node[method] (qwen) at (4.40,1.10)
+  {\textbf{Qwen3-VL}\\原始 / LoRA适配};
+\node[box,minimum height=.65cm,text width=2.65cm] (prompt) at (4.40,-.45)
+  {固定任务指令\\仅Qwen使用};
+
+\coordinate (rgbbus) at (2.43,3.40);
+\draw[draw=FLText,line width=.65pt] (rgb.east) -- (rgbbus);
+\draw[flow] (rgbbus) |- (caption.west);
+\draw[flow] (rgbbus) -- (hybrid.west);
+\draw[flow] (rgbbus) |- (qwen.west);
+\draw[flow] (prompt.north) -- (qwen.south);
+
+\draw[init] (caption.south) -- (hybrid.north);
+\node[note,anchor=west,align=left,text width=3.15cm] at (4.61,4.55)
+  {仅A的CNN初始化\\源冻结，收益待对照};
+
+\node[result] (text) at (8.05,5.70)
+  {\textbf{自然语言描述}\\Caption};
+\node[result] (assembly) at (8.05,3.40)
+  {\textbf{程序组装JSON}\\名称、重量、整餐值};
+\node[result] (parse) at (8.05,1.10)
+  {\textbf{生成JSON文本}\\解析 / Schema检查};
+\draw[flow] (caption) -- (text);
+\draw[flow] (hybrid) -- (assembly);
+\draw[flow] (qwen) -- (parse);
+
+\node[result,text width=1.35cm] (record) at (11.05,2.25)
+  {\textbf{结构化}\\\textbf{膳食记录}};
+\coordinate (recordbus) at (9.80,2.25);
+\draw[draw=FLText,line width=.65pt] (assembly.east) -| (recordbus);
+\draw[draw=FLText,line width=.65pt] (parse.east) -| (recordbus);
+\draw[flow] (recordbus) -- (record.west);
+
+\node[evaluation,text width=4.35cm] (captioneval) at (13.10,5.70)
+  {\textbf{描述评价}\\BLEU-4、METEOR\\ROUGE-L、CIDEr-D};
+\node[evaluation] (recordeval) at (14.10,2.25)
+  {\textbf{统一记录评价}\\JSON四文本指标\\食材F1、数值误差\\JSON / Schema有效率};
+\draw[flow] (text) -- (captioneval);
+\draw[flow] (record) -- (recordeval);
+
+\node[box,minimum height=.70cm,text width=2.55cm] (truth) at (14.10,-.45)
+  {评价真值\\固定全集，按ID对齐};
+\draw[flsupervision] (truth.north) -- (recordeval.south);
+\draw[flsupervision] (truth.east) -- (15.72,-.45)
+  |- (captioneval.east);
+
+\node[box,minimum height=1.35cm,text width=9.25cm,align=left] at (5.00,-2.05)
+  {\textbf{训练侧（与推理隔离）}\\
+   Train标签 $\dashrightarrow$ Caption CE / Hybrid联合损失 / Qwen答案CE；\\
+   词表与数值统计仅由Train拟合，标签不进入上方推理输入。};
+\node[pending,minimum height=1.35cm,text width=4.80cm,align=left] at (13.10,-2.05)
+  {\textbf{已有入口，待正式实验}\\
+   SCST：Caption训练优化\\
+   Judge / 人评：图像＋候选描述};
+
+\node[note,text width=15.35cm] at (7.85,-3.45)
+  {任务二采用课程营养数据；Hybrid与历史Qwen对照Test为506图。实线：推理数据流；虚线：评价真值；点线：初始化复制。};
+\end{tikzpicture}
+\endgroup
+\caption{FoodLens 两任务总体架构与阶段完成状态。各分支直接读取RGB，任务间CNN加载仅发生于初始化；训练监督和离线评价真值与推理输入隔离。阶段状态按本中期报告截止日期表述。}
+\label{fig:system-overview}
+\end{figure}
