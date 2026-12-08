@@ -58,11 +58,11 @@
   |- (analysis.west);
 
 \node[future,text width=4.30cm,minimum height=1.30cm] (test) at (13.45,.10)
-  {\textbf{新六组Test：尚未完成}\\准备已完成，预测未齐\\A/C可复用历史结果；B/D/E/F待补};
+  {\textbf{新六组Test：尚未完成}\\已完成准备，预测待补充\\A/C可复用历史结果；B/D/E/F待补充};
 \draw[flarrow,dashed,draw=FLAmber] (analysis.south) -- (test.north);
 
 \node[note,align=left,text width=10.05cm] at (5.23,-.80)
-  {主要比较：B$-$A（原模型换指令）；D$-$B（固定P2的LoRA差）；\\
+  {主要比较：B$-$A（原模型指令调整）；D$-$B（固定P2的LoRA差）；\\
    F$-$D（固定P2更换训练指令）；F$-$C（完整新旧方案）。};
 \node[note,text width=15.30cm] at (7.90,-1.85)
   {箭头表示研究推进而非逐级抽样；366张仍属开发Validation。12张历史Test已用于诊断，后续Test保留接触史限制。};
