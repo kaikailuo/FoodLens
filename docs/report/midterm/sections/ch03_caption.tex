@@ -131,6 +131,52 @@ A/B同时改变视觉表示、位置编码、视觉编码与文本解码，因�
 
 
 
+\subsection{SCST混合训练与等更新预算对照}\label{subsec:scst-experiment}
+
+\subsubsection{研究动机与实验过程}
+交叉熵优化参考Token的条件概率，而实际评价依赖自由生成的完整描述，因此本项目尝试以CIDEr-D奖励直接优化序列。SCST以同一模型的贪心输出作为采样描述的奖励基线\cite{rennie2017scst}。记采样和贪心序列为$y^s,y^g$，训练参考下的奖励为$r$，则本次目标为
+\begin{equation}
+ \begin{aligned}
+ \mathcal L_{\rm mix}&=(1-\eta)\mathcal L_{\rm CE}+\eta\mathcal L_{\rm SCST},\qquad \eta=0.5,\\
+ \mathcal L_{\rm SCST}&=-\operatorname{stopgrad}[r(y^s)-r(y^g)]
+ \sum_t m_t\log p_\theta(y_t^s\mid y_{<t}^s,I).
+ \end{aligned}
+ \label{eq:scst-mix}
+\end{equation}
+上式对样本取平均，EOS参与概率和，EOS后的PAD排除；采样与贪心均关闭Dropout，只有采样分支保留梯度。该实验是CE与SCST混合训练，不是纯策略梯度训练。
+
+探索过程依次为GPU反传与指标后端检查、冻结初始权重及奖励统计、两组续训、三组统一Test评价，最后核对日志与逐样本结果。三组为原始CE、继续CE和混合SCST；后两组从同一A模型第24轮验证最优权重开始，各新增1000次参数更新，用以比较额外训练与奖励优化的影响。
+
+数据沿用17758/1993/4938条Train/Val/Test。奖励DF固定于Train，未使用Val或Test参考拟合。两续训组均采用seed42、batch16、AdamW、初始学习率$10^{-5}$、BF16、梯度裁剪1.0和冻结视觉骨干；每100步验证一次，StepLR每500步乘0.5，按Val CIDEr-D选模。10个记录周期各100步，总计16000次样本呈现，约相当于Train的0.90遍；每周期重新打乱后取前100批，不能称为完整训练10轮。SCST实际覆盖10822个不同训练ID。
+
+继续CE与SCST的最佳权重分别在新增第200和700步。等预算指各完成1000步训练，所选权重所在步数不同。两组均只继承模型权重，优化器和调度器重新创建；选模未将初始第0步纳入候选。三组Test统一使用FP32贪心解码、64 Token上限和关闭GRU缓存，推理清单仅包含ID与图片路径。正式环境为Linux、Python3.12.3、Torch2.8.0+cu128与RTX5090。
+
+\subsubsection{完整测试结果与生成行为}
+\begin{table}[!htbp]\centering\small
+\caption{SCST首轮三组对照：4938条Test，缺失与失败均为0}\label{tab:scst-test}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+模型 & BLEU-4 & METEOR & ROUGE-L & CIDEr-D & 截断数\\\midrule
+原始CE & \textbf{0.040045} & 0.104044 & \textbf{0.265459} & \textbf{0.244736} & \textbf{57}\\
+继续CE & 0.038957 & 0.103900 & 0.264882 & 0.241176 & 68\\
+CE+SCST（$\eta=0.5$） & 0.038804 & \textbf{0.104485} & 0.264952 & 0.240691 & 89\\\bottomrule
+\end{tabular}
+\end{table}
+
+四指标保持第\ref{subsec:metrics}节原始尺度与分词协议。SCST相对原始CE的CIDEr-D下降约1.65\%，相对继续CE下降约0.20\%；METEOR分别相对提高约0.42\%和0.56\%。截断率由原始CE的1.15\%增至SCST的1.80\%，增加32条。该配置未取得优化目标的收益，同时出现更频繁达到生成上限的现象。继续CE同样低于原始CE，说明不能将全部下降单独归因于SCST。
+
+固定测试语料DF下，按图像配对Bootstrap共5000次、抽样seed为20261205，SCST减原始CE的CIDEr-D差值95\%区间为$[-0.009232,0.001435]$，减继续CE为$[-0.006215,0.005535]$。两区间均包含0，当前点估计未改善，也不足以断言显著退化。该区间不含训练随机性，亦未随重采样重新计算DF。
+
+\subsubsection{日志诊断、初步解释与证据边界}
+继续CE的Val CIDEr-D在第100、200、300、800和1000步分别为0.235584、0.243216、0.233649、0.241716和0.239005，存在恢复与回落，并非单调恶化。SCST新增阶段最佳为第700步的0.241026。原始CE保存的历史Val最优为0.243791；由于原训练与续训源码摘要不同，且未在续训开始前用统一实现重评原始权重，该历史值不能直接代替本次第0步基线。
+
+继续CE前后100步的平均训练loss仅由2.443702降至2.442883，验证loss在约2.89008--2.89083间波动；不同训练批次的难度也会影响均值。目前缺少固定训练样本上的统一评价曲线，尚不能确认典型过拟合。优化器重置、学习率及生成概率排序变化是待检验解释，不能作为已证实原因。
+
+SCST的16000条奖励诊断均来自Train，奖励与梯度均有限；梯度范数范围为1.121--22.309，两续训组全部更新均触发裁剪1.0。这不等价于梯度爆炸。前后100步采样奖励均值约为0.109887和0.107644，但对应图片不同，不能将其视作固定样本学习曲线；策略loss为负也不表示符号错误。CE按有效Token平均，SCST按序列概率和后再按样本平均，因此$\eta=0.5$不代表两部分贡献相同梯度，后续需独立记录其梯度尺度。
+
+逐图CIDEr-D比较中，SCST相对原始CE有1204条改善、1357条下降、2377条持平，2358条描述文本相同。文本案例同时包含细节改善与菜名退化：\path{Butter_pie_0097.jpg}对应输出补充chocolate chips，更接近参考中的chopped chocolates，单图CIDEr-D增加2.899；\path{Sauteed_mushrooms_0087.jpg}则由sauteed mushrooms改写为brown stew chicken，减少2.484。这些是按指标差异选出的文本诊断，尚未独立核验原图，不用于估计整体幻觉率。
+
+两续训命令均含10次验证，SCST约20分14秒、继续CE约8分45秒；训练阶段最大CUDA allocated显存分别为2.743和0.200GiB，不等同于设备总占用。该单次测量仅描述当前配置。可追溯配置、逐周期日志、指标及核验摘要见\path{docs/experiments/scst-20261203/}；优化器、学习率与融合系数消融尚未执行，后续计划见第\ref{sec:progress}章。
+
 \subsection{真实案例：细节改善、明显退化与指标分歧}
 
 图~\ref{fig:caption-case-positive}与图~\ref{fig:caption-case-negative}以统一形式展示原图、参考、两模型完整输出及单图CIDEr-D。两例分别取B相对A的最大正差和负差，用于检视细节改善与局部退化；抽样性质随图保留。

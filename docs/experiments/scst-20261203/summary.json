@@ -1,0 +1,302 @@
+{
+  "completed_at": "2026-12-03T00:51:38+08:00",
+  "verified_on": "2026-12-05",
+  "git_revision": "eb614ed6c93f5c5c9ac99b70d7ac5d41f694f2ff",
+  "source_sha256": "bbd3f29aab52924371aad612cf902f95cc10853a043049271d96fc5920ae31aa",
+  "manifest_sha256": "9d85e824a84a87e3c790dec34e8df8064586d1d368b3dc6d8a0ffc7d8d417485",
+  "df_sha256": "9e7474eb2a8a7d6f8238d5c350495c16735b0597f21a2d1609cea4a67e2a571d",
+  "splits": {
+    "train": 17758,
+    "val": 1993,
+    "test": 4938
+  },
+  "models": [
+    {
+      "model": "ce-original",
+      "samples": 4938,
+      "scores": {
+        "BLEU-4": 0.040044687291256584,
+        "METEOR": 0.10404442658905734,
+        "ROUGE-L": 0.2654590932329213,
+        "CIDEr-D": 0.2447358715850616
+      },
+      "missing": 0,
+      "failed": 0,
+      "truncated": 57,
+      "checkpoint_sha256": "bcad02a99c9548c47cf65156f1d0e5edd91c9d61780b23198b4ef26003241839",
+      "prediction_sha256": "f5863ea676f5e94a89f9f336263055470d21a4910e8c3fe099729d34132fe380",
+      "training": null,
+      "generation": {
+        "mean_generated_tokens": 22.045767517213445,
+        "median_generated_tokens": 21.0,
+        "truncated": 57,
+        "eos": 4881
+      },
+      "checkpoint": {
+        "format_version": 2,
+        "step": 26640,
+        "progress": {
+          "epoch": 24,
+          "step": 26640,
+          "best": 0.243791084850813,
+          "bad_epochs": 0
+        },
+        "role": "best",
+        "method": "ce",
+        "environment": {
+          "foodlens": "0.2.0",
+          "python": "3.12.3",
+          "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+          "python_source_sha256": "8a965d01fe348537005335f1d5df2058f13bac7e6680cd599e11c1b22ca88db9",
+          "torch": "2.8.0+cu128",
+          "torchvision": "0.23.0+cu128",
+          "numpy": "2.3.2",
+          "pillow": "11.3.0",
+          "pycocoevalcap": "1.2",
+          "transformers": "4.57.1",
+          "peft": "0.17.1",
+          "accelerate": "1.10.1",
+          "scipy": "1.15.3",
+          "git_revision": "31ecfc9153b7a51f64ce4160a3d2954deb4144e9",
+          "tracked_diff_sha256": "f0d42615c7b82b85fde53e4c400002e4dd7dbbd1a4e6c4d27582a2a43949c299",
+          "cuda_available": true,
+          "gpu": "NVIDIA GeForce RTX 5090"
+        }
+      }
+    },
+    {
+      "model": "ce-continue",
+      "samples": 4938,
+      "scores": {
+        "BLEU-4": 0.03895704701869265,
+        "METEOR": 0.10389978649781247,
+        "ROUGE-L": 0.26488183547152633,
+        "CIDEr-D": 0.24117571628971893
+      },
+      "missing": 0,
+      "failed": 0,
+      "truncated": 68,
+      "checkpoint_sha256": "f4975ceb34bea4a7dc925b4c1cf5e19684c343cec6a715bafdaeaec3009f43ba",
+      "prediction_sha256": "62b8db56e94926b66ec194f0b1193b3fcc78e69a03a1e782a6688d3599b1fe10",
+      "training": {
+        "updates": 1000,
+        "update_min": 1,
+        "update_max": 1000,
+        "update_contiguous": true,
+        "best_epoch_record": {
+          "epoch": 2,
+          "update": 200,
+          "selection": 0.24321575367134615,
+          "improved": true,
+          "val_loss": 2.8901239218535655,
+          "seconds": 52.791099646128714,
+          "validation_seconds": 33.447636117227376,
+          "effective_caption_cache": {
+            "gru_cache_enabled": false,
+            "transformer_kv_cache_enabled": false
+          },
+          "cuda_train_peak_bytes": 215237632,
+          "cuda_validation_peak_bytes": 278656000,
+          "cuda_peak_bytes": 278656000
+        },
+        "epoch_seconds_sum": 519.8404620429501,
+        "validation_seconds_sum": 328.0244055604562,
+        "train_peak_gib": 0.2004556655883789,
+        "gradient_min": 1.0406200885772705,
+        "gradient_max": 1.4870030879974365,
+        "gradient_nonfinite": 0,
+        "clipped_updates": 1000,
+        "loss_first_100": {
+          "ce": 2.4437019205093384
+        },
+        "loss_last_100": {
+          "ce": 2.4428829407691954
+        },
+        "input_hashes": {
+          "manifest": "9d85e824a84a87e3c790dec34e8df8064586d1d368b3dc6d8a0ffc7d8d417485",
+          "initial_checkpoint": "bcad02a99c9548c47cf65156f1d0e5edd91c9d61780b23198b4ef26003241839"
+        }
+      },
+      "generation": {
+        "mean_generated_tokens": 22.102673147023086,
+        "median_generated_tokens": 21.0,
+        "truncated": 68,
+        "eos": 4870
+      },
+      "checkpoint": {
+        "format_version": 2,
+        "step": 200,
+        "progress": {
+          "epoch": 2,
+          "step": 200,
+          "best": 0.24321575367134615,
+          "bad_epochs": 0
+        },
+        "role": "best",
+        "method": "ce_continue",
+        "environment": {
+          "foodlens": "0.2.0",
+          "python": "3.12.3",
+          "platform": "Linux-5.15.0-94-generic-x86_64-with-glibc2.35",
+          "python_source_sha256": "bbd3f29aab52924371aad612cf902f95cc10853a043049271d96fc5920ae31aa",
+          "torch": "2.8.0+cu128",
+          "torchvision": "0.23.0+cu128",
+          "numpy": "2.3.2",
+          "pillow": "11.3.0",
+          "pycocoevalcap": "1.2",
+          "transformers": "4.57.1",
+          "peft": "0.17.1",
+          "accelerate": "1.10.1",
+          "scipy": "1.15.3",
+          "git_revision": "eb614ed6c93f5c5c9ac99b70d7ac5d41f694f2ff",
+          "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "cuda_available": true,
+          "gpu": "NVIDIA GeForce RTX 5090"
+        }
+      }
+    },
+    {
+      "model": "scst",
+      "samples": 4938,
+      "scores": {
+        "BLEU-4": 0.03880418526702696,
+        "METEOR": 0.1044848719479127,
+        "ROUGE-L": 0.2649524849751711,
+        "CIDEr-D": 0.24069121276656402
+      },
+      "missing": 0,
+      "failed": 0,
+      "truncated": 89,
+      "checkpoint_sha256": "fa2ea5452fb64b86c3af0b18d439fd6a1a10bf6f9d3e423b655316d27d7f58bd",
+      "prediction_sha256": "323a002a53512dbb2bc42b164545b63e4f96312721d4cbf0a26729373e16308c",
+      "training": {
+        "updates": 1000,
+        "update_min": 1,
+        "update_max": 1000,
+        "update_contiguous": true,
+        "best_epoch_record": {
+          "epoch": 7,
+          "update": 700,
+          "selection": 0.24102622336737914,
+          "improved": true,
+          "val_loss": 2.8901756618276853,
+          "seconds": 122.51512200478464,
+          "validation_seconds": 32.94073432311416,
+          "effective_caption_cache": {
+            "gru_cache_enabled": false,
+            "transformer_kv_cache_enabled": false
+          },
+          "cuda_train_peak_bytes": 2305500672,
+          "cuda_validation_peak_bytes": 278855680,
+          "cuda_peak_bytes": 2305500672
+        },
+        "epoch_seconds_sum": 1207.9713624631986,
+        "validation_seconds_sum": 328.6245845379308,
+        "train_peak_gib": 2.7426705360412598,
+        "gradient_min": 1.1212109327316284,
+        "gradient_max": 22.309236526489258,
+        "gradient_nonfinite": 0,
+        "clipped_updates": 1000,
+        "loss_first_100": {
+          "ce": 2.444295144081116,
+          "scst": -11.723084075450897
+        },
+        "loss_last_100": {
+          "ce": 2.4448395681381228,
+          "scst": -11.341257421970367
+        },
+        "input_hashes": {
+          "manifest": "9d85e824a84a87e3c790dec34e8df8064586d1d368b3dc6d8a0ffc7d8d417485",
+          "initial_checkpoint": "bcad02a99c9548c47cf65156f1d0e5edd91c9d61780b23198b4ef26003241839"
+        },
+        "rewards": {
+          "samples": 16000,
+          "unique_train_ids": 10822,
+          "all_ids_train": true,
+          "all_numeric_finite": true,
+          "advantage_positive_rate": 0.325375,
+          "sample_eos_rate": 0.9998125,
+          "first100": {
+            "reward": 0.10988688017228715,
+            "baseline_reward": 0.2872142303529674,
+            "advantage": -0.17732735018283477,
+            "sample_length": 22.303125
+          },
+          "last100": {
+            "reward": 0.10764396621266208,
+            "baseline_reward": 0.28134786199683576,
+            "advantage": -0.17370389589078714,
+            "sample_length": 21.910625
+          }
+        }
+      },
+      "generation": {
+        "mean_generated_tokens": 22.445929526123937,
+        "median_generated_tokens": 21.0,
+        "truncated": 89,
+        "eos": 4849
+      },
+      "checkpoint": {
+        "format_version": 2,
+        "step": 700,
+        "progress": {
+          "epoch": 7,
+          "step": 700,
+          "best": 0.24102622336737914,
+          "bad_epochs": 0
+        },
+        "role": "best",
+        "method": "scst",
+        "environment": {
+          "foodlens": "0.2.0",
+          "python": "3.12.3",
+          "platform": "Linux-5.15.0-94-generic-x86_64-with-glibc2.35",
+          "python_source_sha256": "bbd3f29aab52924371aad612cf902f95cc10853a043049271d96fc5920ae31aa",
+          "torch": "2.8.0+cu128",
+          "torchvision": "0.23.0+cu128",
+          "numpy": "2.3.2",
+          "pillow": "11.3.0",
+          "pycocoevalcap": "1.2",
+          "transformers": "4.57.1",
+          "peft": "0.17.1",
+          "accelerate": "1.10.1",
+          "scipy": "1.15.3",
+          "git_revision": "eb614ed6c93f5c5c9ac99b70d7ac5d41f694f2ff",
+          "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "cuda_available": true,
+          "gpu": "NVIDIA GeForce RTX 5090"
+        }
+      }
+    }
+  ],
+  "paired_bootstrap": {
+    "ce-original": {
+      "unchanged_texts": 2358,
+      "cider_delta": -0.004044658818497553,
+      "cider_delta_bootstrap_95ci_fixed_df": [
+        -0.0092320099797899,
+        0.0014347471228242997
+      ],
+      "bootstrap_seed": 20261205,
+      "bootstrap_replicates": 5000
+    },
+    "ce-continue": {
+      "unchanged_texts": 2146,
+      "cider_delta": -0.00048450352315485386,
+      "cider_delta_bootstrap_95ci_fixed_df": [
+        -0.00621513668808231,
+        0.005534899523690614
+      ],
+      "bootstrap_seed": 20261205,
+      "bootstrap_replicates": 5000
+    }
+  },
+  "protocol": {
+    "tokenizer": "foodlens.word_v1: NFKC/lowercase/word-or-punctuation/whitespace-join",
+    "cider_source": "ruotianluo/cider@dbb3960165d86202ed3c417b412a000fc8e717f3",
+    "df": "evaluated reference corpus (offline); separate training-only cache for SCST",
+    "units": "BLEU-4/METEOR/ROUGE-L: raw 0..1; CIDEr-D: raw x10, no extra x100",
+    "cider_sigma": 6.0,
+    "pycocoevalcap": "1.2"
+  }
+}

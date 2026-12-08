@@ -77,14 +77,14 @@
    Train标签 $\dashrightarrow$ Caption CE / Hybrid联合损失 / Qwen答案CE；\\
    词表与数值统计仅由Train拟合，标签不进入上方推理输入。};
 \node[pending,minimum height=1.35cm,text width=4.80cm,align=left] at (13.10,-2.05)
-  {\textbf{已有入口，待正式实验}\\
-   SCST：Caption训练优化\\
-   Judge / 人评：图像＋候选描述};
+  {\textbf{优化与独立评价}\\
+   SCST：首轮对照完成，收益未确证\\
+   Judge / 人评：待正式评价};
 
 \node[note,text width=15.35cm] at (7.85,-3.45)
   {任务二采用课程营养数据；Hybrid与历史Qwen对照Test为506图。实线：推理数据流；虚线：评价真值；点线：初始化复制。};
 \end{tikzpicture}
 \endgroup
-\caption{FoodLens 两任务总体架构与阶段完成状态。各分支直接读取RGB，任务间CNN加载仅发生于初始化；训练监督和离线评价真值与推理输入隔离。阶段状态按本中期报告截止日期表述。}
+\caption{FoodLens 两任务总体架构与阶段完成状态。各分支直接读取RGB，任务间CNN加载仅发生于初始化；训练监督和离线评价真值与推理输入隔离。}
 \label{fig:system-overview}
 \end{figure}

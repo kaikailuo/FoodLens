@@ -9,9 +9,9 @@ V2原有5个图件占位，2026-12-06已全部替换；提供的PDF及SHA-256见
 - **正文位置与标识：** 第2章，`fig:system-overview`。
 - **正式图题：** FoodLens 两任务总体架构与阶段完成状态。
 - **设计目的：** 说明自主Caption是起点，结构化理解是任务扩展；两任务共享视觉问题、数据契约及评价机制，明确完成与计划。
-- **模块及连接：** RGB输入分别连到Caption A/B（Food500监督）与Hybrid V2、Qwen M0/L0（课程营养监督）；Caption输出连四文本评价，record输出连规范化JSON文本、名称、重量及五维营养评价。训练标签虚线接训练目标，禁止进入推理支路。Caption A到Hybrid只画初始化权重加载箭头，标记`visual.features.*`及“源骨干冻结，收益待对照”。SCST从正式CE模型分出，Judge/人评接图像与候选，均标“已有代码，未有正式研究结果”。
+- **模块及连接：** RGB输入分别连到Caption A/B（Food500监督）与Hybrid V2、Qwen M0/L0（课程营养监督）；Caption输出连四文本评价，record输出连规范化JSON文本、名称、重量及五维营养评价。训练标签虚线接训练目标，禁止进入推理支路。Caption A到Hybrid只画初始化权重加载箭头，标记`visual.features.*`及“源骨干冻结，收益待对照”。SCST从正式CE模型分出，Judge/人评接图像与候选，分别标注“SCST首轮对照完成，收益未确证”和“Judge/人评待正式评价”。
 - **维度：** 自主输入`b×3×224×224`；Caption为可变长Token序列，4210词表；Hybrid为类别序列155词表项（151真实食材＋4特殊符号）、每项1个重量、整餐5维。Qwen使用Processor像素预算，不画成与自主模型统一224输入。
-- **禁止：** Caption文本→Hybrid的级联；把食物图像与营养标签同时输入推理；复制GRU/投影/词表的迁移箭头；将SCST/Judge画为已得效果；将正式LoRA标QLoRA。
+- **禁止：** Caption文本→Hybrid的级联；把食物图像与营养标签同时输入推理；复制GRU/投影/词表的迁移箭头；将SCST画为已确证收益、将Judge画为已完成正式评价；将正式LoRA标QLoRA。
 - **依据：** 原实验归档中的模型/CLI及任务二运行记录，定位见[中期实验依据与来源映射](../../experiments/midterm-20261202/README.md)，对应正文第2、3、4、6章。报告附录已删除；下文K、C、N等简称仍指原归档内路径。旧开题`figure06_system`只能作为版式参考，不能原样复用。
 
 ## 2. 自主Caption A/B并列架构

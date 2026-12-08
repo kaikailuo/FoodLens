@@ -2,7 +2,7 @@
 \subsection{总体架构与任务分支}
 FoodLens输入单张RGB，任务一由A/B生成Caption；任务二由Hybrid V2预测食材及数值，或由Qwen结合固定指令、LoRA生成同一Schema的文本。两任务联系在视觉表示与模型设计层面，不构成Caption文本到Hybrid的级联。
 
-图~\ref{fig:system-overview}区分训练、推理与评价：训练端读取监督标签和Train统计，推理只接收RGB、ID/路径及固定指令，评价以ID连接真值。视觉权重加载属于初始化；SCST用于后续Caption优化，Judge与人评独立评价，均已有入口、尚缺正式结果。
+图~\ref{fig:system-overview}区分训练、推理与评价：训练端读取监督标签和Train统计，推理只接收RGB、ID/路径及固定指令，评价以ID连接真值。视觉权重加载属于初始化；SCST已完成一轮Caption混合训练与等预算CE对照，尚未观察到指标收益；Judge与人评独立评价，已有入口、尚缺正式结果。
 \input{figures/flowcharts/system_overview.tex}
 
 \subsection{模块接口与原型实现}
@@ -71,7 +71,7 @@ Caption 词表仅由17\,758条训练描述拟合，含特殊符号共4210项。�
 依次表示总重、热量、蛋白质、脂肪和碳水。两个任务分别学习 $p(y\mid I)$ 和结构化映射 $I\mapsto(\{c_j,w_j\},\mathbf q)$；$\hat{\cdot}$ 表示预测，模型内部视觉与隐状态符号在相应章节定义。
 
 \subsubsection{文本、食材与数值指标}\label{subsec:metrics}
-任务一使用单参考的BLEU-4\cite{papineni2002bleu}、METEOR\cite{banerjee2005meteor}、ROUGE-L\cite{lin2004rouge}和CIDEr-D\cite{vedantam2015cider}。实际 tokenizer 为 \texttt{foodlens.word\_v1}：NFKC、小写及固定词/标点切分。BLEU-4 是语料分数，不是逐图 BLEU 的均值。前三项保留原始0--1尺度；CIDEr-D 使用 scorer 的原始 $\times10$ 尺度，不另乘100。后端为 pycocoevalcap 1.2、Java METEOR 和固定提交的 CIDEr-D，$\sigma=6$。离线 CIDEr-D 的文档频率来自当次评价参考语料；未来 SCST 奖励使用训练集固定缓存，前者描述评价参考语料中的词组区分性，后者保持训练奖励统计固定，因此跨划分CIDEr数值需结合各自参考语料解释。
+任务一使用单参考的BLEU-4\cite{papineni2002bleu}、METEOR\cite{banerjee2005meteor}、ROUGE-L\cite{lin2004rouge}和CIDEr-D\cite{vedantam2015cider}。实际 tokenizer 为 \texttt{foodlens.word\_v1}：NFKC、小写及固定词/标点切分。BLEU-4 是语料分数，不是逐图 BLEU 的均值。前三项保留原始0--1尺度；CIDEr-D 使用 scorer 的原始 $\times10$ 尺度，不另乘100。后端为 pycocoevalcap 1.2、Java METEOR 和固定提交的 CIDEr-D，$\sigma=6$。离线 CIDEr-D 的文档频率来自当次评价参考语料；SCST 奖励使用训练集固定缓存，前者描述评价参考语料中的词组区分性，后者保持训练奖励统计固定，因此跨划分CIDEr数值需结合各自参考语料解释。
 
 任务二的四文本指标以完整规范化 JSON 为对象：名称合并并排序、字段固定、数值保留一位小数、紧凑序列化。这个分数同时受到字段名、数字格式和内容重合影响，不能与自然语言 Caption 分数跨任务排名，也不能替代食材与数值指标。
 
