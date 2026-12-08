@@ -1,5 +1,7 @@
 # FoodLens 书面中期报告
 
+正文已清理命令清单、内部变量与指标键名、配置表达式及版本哈希，相关方法改用学术表述；精确版本与实现信息沿用实验归档记录。实验数值、公式和引用保持不变。
+
 2026-12-08 补充 LaTeX 文本：第三章加入12月3日完成、12月5日核验的SCST三组对照、日志诊断及统计限制；第六章改为续训机制与融合系数研究计划，并同步摘要和架构图的阶段状态。其余实验仍沿用12月2日证据截止时间。[SCST精简依据](../../experiments/scst-20261203/README.md)随仓库交接。正式PDF已与当前LaTeX源码同步，并完成仅限文风与表达口径的修订；原始实验数据、公式与引用保持不变；随后按要求删除第6.5节“时间安排与成员分工”及其表格。
 
 阅读：[V2 完善稿 PDF](foodlens_midterm_v2.pdf)。主文件：[foodlens_midterm.tex](foodlens_midterm.tex)；正文：[sections/](sections/)；绘图交接：[FIGURE_HANDOFF.md](FIGURE_HANDOFF.md)。2026-12-08将原系统设计与数据评价两章合并，将原可靠性与阶段计划两章合并，形成下面的六章结构。公共输入、统计及评价协议集中说明；Prompt研究按四节展开，报告附录已删除。保留正文图表、公式与实验数值，不重新训练、推理或计算指标。2026-12-06接入的三张PDF架构图及两张原生LaTeX/TikZ流程图保持使用，见[图件来源](figures/architecture/README.md)及[流程图源码](figures/flowcharts/README.md)。

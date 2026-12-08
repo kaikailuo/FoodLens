@@ -6,37 +6,37 @@ FoodLens输入单张RGB，任务一由A/B生成Caption；任务二由Hybrid V2�
 \input{figures/flowcharts/system_overview.tex}
 
 \subsection{模块接口与原型实现}
-系统六类模块及接口见表~\ref{tab:module-contracts}，模块间以稳定ID、清单和JSONL产物衔接。
+系统六类模块及接口见表~\ref{tab:module-contracts}，各模块通过统一样本标识与结构化记录连接。
 \begin{table}[!htbp]\centering\small
 \caption{原型模块、输入输出与接口约束}\label{tab:module-contracts}
 \begin{tabularx}{\linewidth}{@{}P{2.1cm}YY@{}}\toprule
 模块 & 输入与输出 & 关键约束\\\midrule
 数据与清单 & 图像、标注、来源锁$\to$稳定ID、划分、哈希 & 分组划分；训练统计仅Train\\
-自主训练 & 配置、训练数据$\to$checkpoint、epoch日志 & 可恢复；Validation生成选模\\
-自主推理 & RGB清单、checkpoint$\to$Caption或record & 不读取target、target\_text及答案metadata\\
-Qwen适配 & RGB、固定指令$\to$raw文本及解析record & 模型/Processor revision固定；保留失败\\
-统一评价 & 预测JSONL、真值$\to$指标与逐样本诊断 & 全样本ID对齐；单位与失败协议固化\\
+自主训练 & 配置、训练数据$\to$模型检查点、逐轮训练记录 & 可恢复；Validation生成选模\\
+自主推理 & 图像清单、模型参数$\to$描述或膳食记录 & 监督标签及含答案的元数据不参与推理\\
+Qwen适配 & RGB、固定指令$\to$生成文本及解析记录 & 模型与预处理器版本固定；保留失败\\
+统一评价 & 预测记录、真值$\to$指标与逐样本诊断 & 全样本ID对齐；单位与失败协议固化\\
 Judge/人评 & 匿名图文对$\to$评分与一致性分析 & 独立评价；当前无正式评分结果\\\bottomrule
 \end{tabularx}
 \end{table}
 
-任务二输出包含\texttt{items}，每项含名称与\texttt{weight\_g}。整餐字段为\path{total_weight_g}、\path{total_calories_kcal}、\path{protein_g}、\path{fat_g}、\path{carbohydrate_g}。Hybrid由程序组装JSON，Qwen保留生成文本再作Schema解析；两者接受相同记录评价，合法率对应的能力来源有所不同。
+任务二输出食材列表及整餐营养记录，食材列表包含名称与重量，整餐记录包含总重量、总热量、蛋白质、脂肪和碳水化合物。Hybrid由程序组装JSON，Qwen保留生成文本再作Schema解析；两者接受相同记录评价，合法率对应的能力来源有所不同。
 
-原型采用Python CLI，已实现\texttt{train}、\texttt{predict}、\texttt{evaluate-caption}、\texttt{evaluate}、\texttt{qwen-train}、\texttt{qwen-pair}及Judge、人评工具。训练按配置保存模型和优化器状态，预测保存ID、原始输出、解析记录及失败或截断信息；模块通过JSONL产物衔接，评价协议在本章末统一定义。
+原型支持自主模型与多模态模型的训练、推理及统一评价，并提供Judge与人工评价功能。训练按配置保存模型和优化器状态，预测保存ID、原始输出、解析记录及失败或截断信息；各模块采用统一的预测记录，评价协议在本章末定义。
 
 记录配置、随机种子、数据哈希、环境、预测协议及代码版本差异，复现限制见第\ref{sec:reliability}章。
 
 \subsection{运行环境与验证层次}
-早期工程测试采用Windows、Python3.12、CPU及tiny骨干，检验输入隔离、损失、保存恢复和失败处理。正式训练及生成采用Linux、Python3.12.3、RTX5090和PyTorch2.8.0+cu128；Qwen使用transformers4.57.1、peft0.17.1、BF16，无量化。
+早期工程测试采用Windows、Python3.12、CPU及小规模骨干网络，检验输入隔离、损失、保存恢复和失败处理。正式训练及生成采用Linux、Python3.12.3、RTX5090和PyTorch2.8.0+cu128；Qwen使用transformers4.57.1、peft0.17.1、BF16，无量化。
 
 数据加载与并发优化已开展短时吞吐测试，精度比较采用固定配置与统一协议。
 
 \subsection{数据来源、冻结划分与统计}\label{subsec:data-splits}
 任务一采用Food-500 Cap冻结派生清单，任务二采用教学云的Nutrition5k课程派生包，分别监督描述与食材、营养目标。
 
-Food-500 Cap 标注固定在官方仓库版本 \texttt{a32dfe9}，图片固定在社区 \path{advancedcv/Food500Cap} 的 \texttt{1b2e0cb} 版本。固定版本JSON包含训练标注19\,880条、测试标注4\,940条，其计数与部分公开介绍存在差异。本项目依据固定文件及样本身份建立映射：先使用原划分、完整文件标识、类别和完整 Caption 唯一匹配，再对779条异常使用固定 Unidecode 转写后的完整等价匹配确认。映射依据样本身份与完整文本的确定性等价关系建立，与行序及语义相似度无关。
+Food-500 Cap采用固定版本的官方标注与社区图像副本。固定版本JSON包含训练标注19\,880条、测试标注4\,940条，其计数与部分公开介绍存在差异。本项目依据固定文件及样本身份建立映射：先使用原划分、完整文件标识、类别和完整 Caption 唯一匹配，再对779条异常使用固定 Unidecode 转写后的完整等价匹配确认。映射依据样本身份与完整文本的确定性等价关系建立，与行序及语义相似度无关。
 
-在官方24\,820条标注中，有5条无法确认图片；确定性哈希检查发现126个跨原 Train/Test 重复组，处理时保留测试侧、排除训练侧。派生清单因此保留24\,689条，计数闭合为 $24\,820=24\,689+126+5$。原始标注不改写。训练侧同图多 Caption 被保留，划分时以图片重复组为单位、按类别及 seed42 生成约10\% Validation，避免同一图片落入训练与验证。清洗与冻结流程见图~\ref{fig:food500-freeze}，表~\ref{tab:data-splits}列出最终规模。
+在官方24\,820条标注中，有5条无法确认图片；确定性哈希检查发现126个跨原 Train/Test 重复组，处理时保留测试侧、排除训练侧。派生清单因此保留24\,689条，计数闭合为 $24\,820=24\,689+126+5$。原始标注不改写。训练侧同图多 Caption 被保留，划分时以图片重复组为单位、按类别及 随机种子42 生成约10\% Validation，避免同一图片落入训练与验证。清洗与冻结流程见图~\ref{fig:food500-freeze}，表~\ref{tab:data-splits}列出最终规模。
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=\linewidth]{figures/quantitative/food500_freeze.pdf}
@@ -53,7 +53,7 @@ Food500 唯一图像 & 17\,747 & 1\,990 & 4\,938 & 合法多参考保留\\
 \end{tabularx}
 \end{table}
 
-任务二每条标注保留\texttt{dish\_id/split/image/target}，目标为食材及单项重量和五项整餐数值，质量单位为g、热量为kcal。实验对象是3258条课程派生记录，输入限于单张RGB；完整Nutrition5k的多传感器采集条件\cite{thames2021nutrition}提供研究背景，而本项目规模与输入以表~\ref{tab:data-splits}为准。
+任务二标注包含样本标识、数据划分、图像位置与监督目标，预测目标为食材、单项重量和五项整餐数值，质量单位为g、热量为kcal。实验对象是3258条课程派生记录，输入限于单张RGB；完整Nutrition5k的多传感器采集条件\cite{thames2021nutrition}提供研究背景，而本项目规模与输入以表~\ref{tab:data-splits}为准。
 
 \subsubsection{训练统计与分布差异}\label{subsec:train-statistics}
 Caption 词表仅由17\,758条训练描述拟合，含特殊符号共4210项。训练长度上限64 Token（含 EOS），4条训练描述超限，原始最长74；验证、测试参考最长分别63、64。词表保持训练集拟合结果，验证集与测试集不参与扩展。任务二同样仅在 Train 建立全名类别映射和数值统计：实际食材151类，加4个特殊符号后词表155项。Validation 有5个训练未见类别、涉及32图；Test 有3个、涉及9图。这些未见类别超出闭集模型的输出范围，评价时仍纳入真值全集并计为漏检。
@@ -71,7 +71,7 @@ Caption 词表仅由17\,758条训练描述拟合，含特殊符号共4210项。�
 依次表示总重、热量、蛋白质、脂肪和碳水。两个任务分别学习 $p(y\mid I)$ 和结构化映射 $I\mapsto(\{c_j,w_j\},\mathbf q)$；$\hat{\cdot}$ 表示预测，模型内部视觉与隐状态符号在相应章节定义。
 
 \subsubsection{文本、食材与数值指标}\label{subsec:metrics}
-任务一使用单参考的BLEU-4\cite{papineni2002bleu}、METEOR\cite{banerjee2005meteor}、ROUGE-L\cite{lin2004rouge}和CIDEr-D\cite{vedantam2015cider}。实际 tokenizer 为 \texttt{foodlens.word\_v1}：NFKC、小写及固定词/标点切分。BLEU-4 是语料分数，不是逐图 BLEU 的均值。前三项保留原始0--1尺度；CIDEr-D 使用 scorer 的原始 $\times10$ 尺度，不另乘100。后端为 pycocoevalcap 1.2、Java METEOR 和固定提交的 CIDEr-D，$\sigma=6$。离线 CIDEr-D 的文档频率来自当次评价参考语料；SCST 奖励使用训练集固定缓存，前者描述评价参考语料中的词组区分性，后者保持训练奖励统计固定，因此跨划分CIDEr数值需结合各自参考语料解释。
+任务一使用单参考的BLEU-4\cite{papineni2002bleu}、METEOR\cite{banerjee2005meteor}、ROUGE-L\cite{lin2004rouge}和CIDEr-D\cite{vedantam2015cider}。文本预处理依次采用NFKC规范化、小写转换及固定的词与标点切分规则。BLEU-4 是语料分数，不是逐图 BLEU 的均值。前三项保留原始0--1尺度；CIDEr-D采用评价方法的原始$\times10$尺度，不另乘100。后端为 pycocoevalcap 1.2、Java METEOR 和固定提交的 CIDEr-D，$\sigma=6$。离线 CIDEr-D 的文档频率来自当次评价参考语料；SCST 奖励使用训练集固定缓存，前者描述评价参考语料中的词组区分性，后者保持训练奖励统计固定，因此跨划分CIDEr数值需结合各自参考语料解释。
 
 任务二的四文本指标以完整规范化 JSON 为对象：名称合并并排序、字段固定、数值保留一位小数、紧凑序列化。该分数受字段名、数字格式与内容重合度影响，仅用于同一结构化任务内比较，并结合食材识别及数值误差解释。
 
@@ -80,7 +80,7 @@ Caption 词表仅由17\,758条训练描述拟合，含特殊符号共4210项。�
 P=\frac{TP}{TP+FP},\qquad R=\frac{TP}{TP+FN},\qquad
 F_{1,\mathrm{micro}}=\frac{2TP}{2TP+FP+FN}.
 \end{equation}
-实现中的 \texttt{name\_macro\_f1} 是每张图 F1 的平均，本文称“逐图平均F1”，并非按食材类别平均。名称仅按既定 Unicode、大小写和空白规则规范化，不使用测试集增补同义词。由此，复合名称和原子食材、同义改写都可能被精确匹配判为不一致。$FP/(TP+FP)$ 仅称名称不匹配比例，不能直接解释为视觉幻觉率。
+逐图平均F1定义为每张图像F1的平均值，区别于按食材类别计算的宏平均。名称仅按既定 Unicode、大小写和空白规则规范化，不使用测试集增补同义词。由此，复合名称和原子食材、同义改写都可能被精确匹配判为不一致。$FP/(TP+FP)$ 仅称名称不匹配比例，不能直接解释为视觉幻觉率。
 
 对第 $k$ 个整餐字段，所有 $n$ 个样本的误差为
 \begin{equation}

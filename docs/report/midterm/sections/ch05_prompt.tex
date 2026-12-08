@@ -49,7 +49,7 @@ P4-E3b &25.574&30.142&64.583&0.000&76.771&142.477\\
 
 未微调基座$M_0$、P0训练的LoRA $L_0$、P2训练的LoRA $L_1$分别在P0/P2下推理，形成A/B、C/D、E/F六组条件。$L_0$和$L_1$从同一基座分别初始化，沿用上一章的训练与生成配置，均为3轮441次更新；训练Prompt为本次比较的干预因素。
 
-两种训练均以P0生成Val输出选模，损失使用各自训练指令。P2序列最大589/585 Token，低于4096上限，答案及EOS监督未截断。本章统一报告独立推理矩阵，将其与Trainer上下文的评价结果区分；A--D采用已有预测，E/F另行生成，六组条件对应推理组合而非独立训练次数。研究流程及条件见图~\ref{fig:prompt-study}。
+两种训练均以P0生成Val输出选模，损失使用各自训练指令。P2序列最大589/585 Token，低于4096上限，答案及EOS监督未截断。本章统一报告独立推理矩阵，将其与训练过程中的评价结果区分；A--D采用已有预测，E/F另行生成，六组条件对应推理组合而非独立训练次数。研究流程及条件见图~\ref{fig:prompt-study}。
 \input{figures/flowcharts/prompt_study.tex}
 
 \begin{figure}[!htbp]\centering
@@ -100,11 +100,11 @@ P4-E3b &25.574&30.142&64.583&0.000&76.771&142.477\\
 \end{tabular}
 \end{table}
 
-配对Bootstrap按图片ID有放回重采样10000次（seed42），六组共用$10000\times414$索引，每次从TP/FP/FN重算Micro-F1并取差值的2.5\%和97.5\%分位数。图~\ref{fig:prompt-contrasts}采用上述配对Bootstrap区间。
+配对Bootstrap按图片ID有放回重采样10000次（随机种子42），六组共用$10000\times414$索引，每次从TP/FP/FN重算Micro-F1并取差值的2.5\%和97.5\%分位数。图~\ref{fig:prompt-contrasts}采用上述配对Bootstrap区间。
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=\linewidth]{figures/quantitative/prompt_contrasts.pdf}
-\caption{414张Validation主要Micro-F1差值及95\%图片级配对Bootstrap区间（10000次，seed42）。区间依据配对统计计算，零线用于判断差值方向；训练与开发选择的不确定性未包含于该区间。}\label{fig:prompt-contrasts}
+\caption{414张Validation主要Micro-F1差值及95\%图片级配对Bootstrap区间（10000次，随机种子42）。区间依据配对统计计算，零线用于判断差值方向；训练与开发选择的不确定性未包含于该区间。}\label{fig:prompt-contrasts}
 \end{figure}
 
 \textbf{Prompt改善伴随代价。}B$-$A的Micro-F1增加12.686个百分点，95\%区间$[10.398,15.096]$；Precision下降9.930个百分点，区间$[-15.999,-4.185]$。总重与热量误差下降，碳水MAE增加2.383\,g，区间$[0.478,4.285]$。食材重量Matched MAE由38.437降至34.822\,g、命中项由115增至326，但Union MAE由52.095变为52.374\,g，表明覆盖率与预测质量的变化需分别分析。

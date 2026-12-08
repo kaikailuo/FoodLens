@@ -14,7 +14,7 @@ Hybrid显式规定类别空间与回归头，再由程序组装JSON；Qwen在语
  M_i=X_iW_g^{\mathsf T}+\mathbf1_{49}b_g^{\mathsf T}+P_{2D}.
  \label{eq:hybrid-memory}
 \end{equation}
-其中$G_i\in\mathbb R^{512\times7\times7}$，$\operatorname{Flat}_{HW}(G_i)\in\mathbb R^{512\times49}$，$W_g\in\mathbb R^{256\times512}$，$b_g\in\mathbb R^{256}$，$P_{2D},M_i\in\mathbb R^{49\times256}$。该变换通过\texttt{flatten(2).transpose(1,2)}及带偏置的Linear层实现；批量记忆为$b\times49\times256$。全局分支同时产生$v_i\in\mathbb R^{512}$与$z_i=\tanh(W_zv_i+b_z)\in\mathbb R^{256}$，后续公式省略样本下标。与Caption B相比，V2将投影网格直接送入类别Decoder，不设置视觉Transformer Encoder。
+其中$G_i\in\mathbb R^{512\times7\times7}$，$\operatorname{Flat}_{HW}(G_i)\in\mathbb R^{512\times49}$，$W_g\in\mathbb R^{256\times512}$，$b_g\in\mathbb R^{256}$，$P_{2D},M_i\in\mathbb R^{49\times256}$。空间维度经展平与重排后，通过带偏置的线性投影形成视觉记忆；批量记忆为$b\times49\times256$。全局分支同时产生$v_i\in\mathbb R^{512}$与$z_i=\tanh(W_zv_i+b_z)\in\mathbb R^{256}$，后续公式省略样本下标。与Caption B相比，V2将投影网格直接送入类别Decoder，不设置视觉Transformer Encoder。
 
 \begin{figure}[!htbp]
 \centering
@@ -23,7 +23,7 @@ Hybrid显式规定类别空间与回归头，再由程序组装JSON；Qwen在语
 \label{fig:hybrid-v2}
 \end{figure}
 
-训练集中的151个规范化完整食材名称构成类别集合；加上 PAD、BOS、EOS、UNK 后词表长度为155。名称采用 NFKC、小写和合并空白规范化，同名重量先求和，再按稳定类别 ID 升序组织。模型以完整食材名称作为类别单元，采用类别级而非词级序列表示，类别划分不依赖旧方案的SEP边界符。固定顺序将集合预测转成可监督的序列，减少了同一集合不同排列带来的监督歧义，同时引入顺序归纳偏置，其影响有待集合模型对照量化。
+训练集中的151个规范化完整食材名称构成类别集合；加上 PAD、BOS、EOS、UNK 后词表长度为155。名称采用 NFKC、小写和合并空白规范化，同名重量先求和，再按稳定类别 ID 升序组织。模型以完整食材名称作为类别单元，采用类别级序列表示。固定顺序将集合预测转成可监督的序列，减少了同一集合不同排列带来的监督歧义，同时引入顺序归纳偏置，其影响有待集合模型对照量化。
 
 设一图含 $K$ 类食材，输入与目标分别为 $[\mathrm{BOS},c_1,\ldots,c_K]$ 和 $[c_1,\ldots,c_K,\mathrm{EOS}]$。类别 Decoder 为两层、隐藏维256、4头、FFN维1024、Dropout 0.1 的 Transformer Decoder，含因果自注意力、视觉交叉注意力、残差和 LayerNorm。令 $h_j$ 为消费输入位置 $j$ 后的状态，则
 \begin{equation}
@@ -56,22 +56,22 @@ $\mathcal V$ 表示非 PAD 的目标位置，$T=|\mathcal V|$；重量损失仅�
 
 \subsubsection{训练与初始化}
 
-正式 Hybrid 使用冻结的 ImageNet ResNet-18，seed42、BF16、batch16、学习率 $3\times10^{-4}$、权重衰减0.01、梯度裁剪1。StepLR 每5轮将学习率乘0.5；最多30轮、patience5。Validation 选模依次最大化名称 Micro F1、最小化 Union 重量 MAE、最小化训练标准差归一化的五维 MAE，再最大化 Schema 有效率，各级容差 $10^{-6}$。实际训练18轮，最佳为第13轮，最佳 Val Micro F1 为0.308309；末轮评价值为0.299943，最佳模型依据前述验证准则确定。模型选择依据自由生成评价结果，不采用Teacher Forcing类别准确率；训练未见类别的真值仍计为FN。
+Hybrid实验采用冻结的ImageNet预训练ResNet-18，随机种子42、BF16精度及批量大小16、学习率 $3\times10^{-4}$、权重衰减0.01、梯度裁剪1。每5轮将学习率乘0.5，最多训练30轮，连续5轮未改善时早停。Validation 选模依次最大化名称 Micro F1、最小化 Union 重量 MAE、最小化训练标准差归一化的五维 MAE，再最大化 Schema 有效率，各级容差 $10^{-6}$。实际训练18轮，最佳为第13轮，最佳 Val Micro F1 为0.308309；末轮评价值为0.299943，最佳模型依据前述验证准则确定。模型选择依据自由生成评价结果，不采用Teacher Forcing类别准确率；训练未见类别的真值仍计为FN。
 
-权重加载记录显示，V2从Caption A复制\texttt{visual.features.*}参数及buffer，\texttt{copied\_tokens=0}；投影、GRU、词嵌入、类别Decoder和回归头重新初始化。源A的CNN全程冻结且BatchNorm保持eval，按源码和配置推断，初始化参数对应ImageNet预训练表示，尚未体现Caption任务更新形成的食物域表征；参数迁移过程的逐Tensor核验仍受完整模型张量缺失的限制。
+V2仅采用Caption A的冻结卷积骨干参数及状态统计进行初始化；投影层、循环解码器、词嵌入、类别解码器和回归头均未采用源模型参数。源模型的卷积骨干全程冻结，批量归一化层保持评估状态，据此可知，初始化参数对应ImageNet预训练表示，尚未体现Caption任务更新形成的食物域表征；参数迁移过程的逐张量核验仍受完整模型张量缺失的限制。
 
 现有实验验证了结构化适配与权重初始化流程，任务学习迁移收益仍需采用有效源表示和同预算控制进一步评价，验收条件见表~\ref{tab:next-work}。
 
 
 \subsection{多模态预训练模型的领域适配}
 
-令未微调的 Qwen3-VL-4B-Instruct 为 $M_0$，使用原始固定指令 $P_0$ 训练的 LoRA 为 $L_0$。基座及 Processor 均固定到 revision \texttt{ebb281ec70b05090aa6165b016eac8ec08e71b17}。LoRA 冻结基座，用低秩增量更新线性映射\cite{hu2022lora}：
+令未微调的 Qwen3-VL-4B-Instruct 为 $M_0$，使用原始固定指令 $P_0$ 训练的 LoRA 为 $L_0$。所有实验使用相同固定版本的基座模型与图像文本预处理器。LoRA 冻结基座，用低秩增量更新线性映射\cite{hu2022lora}：
 \begin{equation}
  W'=W+\frac{\alpha}{r}BA,\qquad r=8,\quad\alpha=16.
 \end{equation}
-本次只向语言模型自注意力 Q/K/V/O 投影注入 Adapter，144个目标模块合计5,898,240个可训练参数，Dropout 0.05，视觉塔冻结。实验使用BF16与非量化LoRA（\texttt{quantization=none}）。
+本次只向语言模型自注意力 Q/K/V/O 投影注入 Adapter，144个目标模块合计5,898,240个可训练参数，Dropout 0.05，视觉塔冻结。实验采用BF16精度，未使用权重量化。
 
-训练采用 Hugging Face Trainer，2338图 Train、414图 Val，3轮共441次参数更新，最终选择 checkpoint441。batch1、梯度累积16、学习率 $2\times10^{-4}$，AdamW、constant 调度、weight decay0.01、梯度裁剪1，并启用 gradient checkpointing。图像像素范围3136--200704，序列上限4096；推理为贪心解码、最多512个新 Token。监督只覆盖 Assistant 答案，图像、指令与 Padding 位置屏蔽；移位交叉熵按整个梯度累积窗口的有效答案 Token 数归一化，归一化过程中不再重复使用累积步数作为除数。选模依次使用名称 Micro F1、训练标准差归一化的五维 MAE 和 Schema 有效率。训练内选模与后续独立推理上下文的分数分开报告，第\ref{sec:prompt}章进一步研究 Prompt 与 Adapter 的关系。
+训练基于Hugging Face框架，2338图 Train、414图 Val，3轮共441次参数更新，最终选定第441次参数更新保存的模型。单次训练批量大小为1，梯度累积16、学习率 $2\times10^{-4}$，AdamW优化器、恒定学习率、权重衰减0.01、梯度裁剪1，并启用 梯度检查点技术。图像像素范围3136--200704，序列上限4096；推理为贪心解码、最多512个新 Token。监督只覆盖 Assistant 答案，图像、指令与 Padding 位置屏蔽；移位交叉熵按整个梯度累积窗口的有效答案 Token 数归一化，归一化过程中不再重复使用累积步数作为除数。选模依次使用名称 Micro F1、训练标准差归一化的五维 MAE 和 Schema 有效率。训练内选模与后续独立推理上下文的分数分开报告，第\ref{sec:prompt}章进一步研究 Prompt 与 Adapter 的关系。
 
 
 图~\ref{fig:qwen-lora}概括该适配中的冻结与训练范围，训练监督和生成路径分别表示。
