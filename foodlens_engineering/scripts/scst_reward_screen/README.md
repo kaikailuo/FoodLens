@@ -6,7 +6,7 @@
 
 ## 复现实验
 
-在本次提交的 `foodlens_engineering/` 下运行。使用 Linux、GNU patch、Java、CUDA、工程训练环境和 nltk 3.9.2。安装 WordNet 和 averaged_perceptron_tagger_eng，将 NLTK_DATA 指向资源目录。按 clip-revision.json 的 revision 下载 openai/clip-vit-base-patch32（含 pytorch_model.bin），将 FOODLENS_CLIP 指向该目录。
+在本次提交的 `foodlens_engineering/` 下运行。需要 Git 历史中可访问的归档提交 `683351e99d8c310a223acc40565e5ed694f38183`。使用 Linux、GNU patch、Java、CUDA、工程训练环境和 nltk 3.9.2。安装 WordNet 和 averaged_perceptron_tagger_eng，将 NLTK_DATA 指向资源目录。按 clip-revision.json 的 revision 下载 openai/clip-vit-base-patch32（含 pytorch_model.bin），将 FOODLENS_CLIP 指向该目录。
 
 按 data/README.md 准备图片。请从项目组 AutoDL 原实验归档按原目录复制以下输入到本地 artifacts/，数据、预测和权重不随 Git 分发。新检出仅运行 prepare.py 就能验证源码。
 

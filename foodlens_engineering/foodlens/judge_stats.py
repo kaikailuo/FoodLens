@@ -55,7 +55,10 @@ def cluster_bootstrap(rows, statistic, *, repeats=2000, seed=42):
 def analyze_judge(candidates, judge, human_rows, *, raters, repeats=2000, seed=42, traditional=None):
     from .judge import validate_candidates, parse_scores
     validate_candidates(candidates)
-    if len(raters) != 2 or len(set(raters)) != 2:
+    if not raters:
+        if human_rows or not traditional:
+            raise ValueError("provide aligned traditional scores or two independent raters")
+    elif len(raters) != 2 or len(set(raters)) != 2:
         raise ValueError("choose exactly two independent original raters")
     expected = {r["sample_id"]: r for r in candidates}
     judges, humans = {}, {}
@@ -81,14 +84,17 @@ def analyze_judge(candidates, judge, human_rows, *, raters, repeats=2000, seed=4
         sample_id = row["sample_id"]
         if sample_id not in expected or sample_id in traditional_by_id or row["image_id"] != expected[sample_id]["image_id"]:
             raise ValueError("unknown/duplicate traditional metric sample")
-        if any(type(v) not in (int, float) or not math.isfinite(v) for v in row["scores"].values()):
+        if not row["scores"] or any(type(v) not in (int, float) or not math.isfinite(v) for v in row["scores"].values()):
             raise ValueError("invalid traditional metric score")
         traditional_by_id[sample_id] = row["scores"]
     result = {"samples": len(expected), "judge_successful": sum(r["status"] == "ok" for r in judges.values()),
               "judge_missing": len(expected)-len(judges), "two_human_coverage": 0,
               "raters": list(raters), "human_mean": "arithmetic mean of two independent original ratings; no adjudication replacement",
               "kappa_weights": "quadratic, fixed 1..5 categories", "dimensions": {}}
-    complete = {i for i in expected if all((i, r) in humans for r in raters)}
+    complete = {i for i in expected if raters and all((i, r) in humans for r in raters)}
+    result["traditional_coverage"] = len(traditional_by_id) / len(expected)
+    if not raters:
+        result["human_mean"] = None
     result["two_human_coverage"] = len(complete)/len(expected)
     for dimension in DIMENSIONS:
         human_pairs, judge_pairs = [], []

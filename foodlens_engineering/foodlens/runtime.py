@@ -7,7 +7,6 @@ import os
 from pathlib import Path
 import platform
 import subprocess
-import torch
 
 
 def require(package, capability):
@@ -37,6 +36,7 @@ def append_log(path, value):
 
 
 def runtime(device="cpu", precision="fp32", deterministic=True):
+    import torch
     if device == "auto":
         device = "cuda" if torch.cuda.is_available() else "cpu"
     device = torch.device(device)
@@ -59,15 +59,18 @@ def runtime(device="cpu", precision="fp32", deterministic=True):
 
 
 def autocast(device, precision):
+    import torch
     return nullcontext() if precision == "fp32" else torch.autocast(
         device_type=device.type, dtype=torch.bfloat16 if precision == "bf16" else torch.float16)
 
 
 def to_device(batch, device):
+    import torch
     return {key: value.to(device) if isinstance(value, torch.Tensor) else value for key, value in batch.items()}
 
 
 def environment():
+    import torch
     from . import __version__
     versions = {"foodlens": __version__, "python": platform.python_version(), "platform": platform.platform()}
     package = Path(__file__).parent

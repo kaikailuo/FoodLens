@@ -54,6 +54,9 @@ class TrainConfig:
     metrics: list = field(default_factory=lambda: ["BLEU-4", "METEOR", "ROUGE-L", "CIDEr-D"])
     method: str = "ce"
     scst_weight: float = 0.5
+    category_loss_weight: float = 0.
+    total_mse_fraction: float = 0.
+    paired_sampling: bool = False
     transfer: str = "visual"
     engineering: bool = False
     updates_per_epoch: int | None = None
@@ -62,7 +65,7 @@ class TrainConfig:
     def __post_init__(self):
         reject_secrets(asdict(self))
         self.generation = cache_options(self.generation)
-        if any(type(getattr(self, name)) is not bool for name in ("engineering", "deterministic")):
+        if any(type(getattr(self, name)) is not bool for name in ("engineering", "deterministic", "paired_sampling")):
             raise ValueError("engineering/deterministic must be boolean")
         if self.backend not in {"native", "qwen"}:
             raise ValueError("unknown training backend")
@@ -84,8 +87,8 @@ class TrainConfig:
                 raise ValueError(f"invalid {name}")
         if self.method not in {"ce", "ce_continue", "scst"} or not 0 <= self.scst_weight <= 1:
             raise ValueError("invalid CE/SCST method or mixture")
-        if self.method != "ce" and (self.task != "caption" or self.family != "A"):
-            raise ValueError("CE continuation/SCST protocol currently targets Caption A")
+        if self.method != "ce" and (self.task != "caption" or self.family not in {"A", "B"}):
+            raise ValueError("CE continuation/SCST requires Caption A/B")
         if self.transfer not in {"visual", "visual_gru"}:
             raise ValueError("unknown transfer scope")
         if self.updates_per_epoch is not None and (type(self.updates_per_epoch) is not int or self.updates_per_epoch < 1):
@@ -93,6 +96,16 @@ class TrainConfig:
         if self.unfreeze_layer4_epoch is not None and (type(self.unfreeze_layer4_epoch) is not int or self.unfreeze_layer4_epoch < 0 or self.model.get("backbone", "resnet18") != "resnet18"):
             raise ValueError("layer4 epoch requires ResNet18 and nonnegative epoch")
         m = ModelConfig(**self.model)
+        if type(m.category_count) is not int or m.category_count < 0 or type(m.ingredient_prior) is not bool:
+            raise ValueError("invalid auxiliary head config")
+        if (type(self.category_loss_weight) not in (float, int) or not math.isfinite(self.category_loss_weight)
+                or self.category_loss_weight < 0 or (self.category_loss_weight and not m.category_count)):
+            raise ValueError("category supervision requires a category head and nonnegative weight")
+        if type(self.total_mse_fraction) not in (float, int) or not 0 <= self.total_mse_fraction <= 1:
+            raise ValueError("invalid total_mse_fraction")
+        if (self.task == "hybrid" and m.category_count) or (self.task == "caption" and
+                (m.ingredient_prior or self.total_mse_fraction)):
+            raise ValueError("auxiliary objective does not match task")
         if self.backend == "native" and self.task == "hybrid":
             if self.transfer != "visual":
                 raise ValueError("Hybrid V2 supports visual backbone transfer only")
@@ -128,6 +141,9 @@ def resume_compatible_config(value):
     value = dict(value)
     cache_options(value.pop("generation", {}))  # validate old/new values before ignoring runtime-only switches
     value.pop("epochs", None)
+    value.setdefault("category_loss_weight", 0.)
+    value.setdefault("total_mse_fraction", 0.)
+    value.setdefault("paired_sampling", False)
     return value
 
 
@@ -194,7 +210,8 @@ def _loader(dataset, collator, config, epoch=0, train=False):
                       collate_fn=collator, generator=torch.Generator().manual_seed(config.seed + epoch))
 
 
-def train_epoch(model, loader, optimizer, scaler, device, config, statistics, *, reward=None, step=0, log_path=None):
+def train_epoch(model, loader, optimizer, scaler, device, config, statistics, *, reward=None, step=0,
+                log_path=None, category_ids=None):
     model.train()
     iterator, updates = iter(loader), 0
     while window := list(islice(iterator, config.accumulation)):
@@ -203,26 +220,42 @@ def train_epoch(model, loader, optimizer, scaler, device, config, statistics, *,
         item_count = sum(int(b["item_mask"].sum()) for b in window) if config.task == "hybrid" else 0
         sample_count = sum(len(b["ids"]) for b in window)
         logged, reward_rows = {}, []
-        for cpu_batch in window:
+        for microbatch, cpu_batch in enumerate(window):
             batch = to_device(cpu_batch, device)
             with autocast(device, config.precision):
                 if config.task == "hybrid":
-                    parts = hybrid_loss(model(batch["images"], batch["inputs"], batch["boundaries"]), batch, statistics, config.loss_weights)
+                    parts = hybrid_loss(model(batch["images"], batch["inputs"], batch["boundaries"]),
+                                        batch, statistics, config.loss_weights, mse_fraction=config.total_mse_fraction)
                     loss = (config.loss_weights[0]*parts["sequence"]*int(batch["targets"].ne(0).sum())/max(token_count, 1)
                           + config.loss_weights[1]*parts["weight"]*int(batch["item_mask"].sum())/max(item_count, 1)
                           + config.loss_weights[2]*parts["total"]*len(batch["ids"])/sample_count)
+                    if "presence" in parts:
+                        loss = loss + parts["presence"] * len(batch["ids"]) / sample_count
                 else:
-                    ce = token_loss(model(batch["images"], batch["inputs"]), batch["targets"])
+                    if config.category_loss_weight:
+                        logits, classes = model(batch["images"], batch["inputs"], with_categories=True)
+                        labels = torch.tensor([category_ids[i] for i in batch["ids"]], device=device)
+                        category = torch.nn.functional.cross_entropy(classes.float(), labels)
+                    else:
+                        logits = model(batch["images"], batch["inputs"])
+                    ce = token_loss(logits, batch["targets"])
                     loss = ce * int(batch["targets"].ne(0).sum()) / max(token_count, 1)
                     parts = {"ce": ce}
+                    if config.category_loss_weight:
+                        parts["category"] = category
+                        loss = loss + config.category_loss_weight * category * len(batch["ids"]) / sample_count
                     if config.method == "scst":
                         # Both policies use eval mode (dropout off), with gradients enabled only for sampling.
-                        model.eval()
-                        try:
+                        # Keep CE dropout and CPU image flips paired across arms.
+                        devices = list(range(torch.cuda.device_count())) if device.type == "cuda" else []
+                        with torch.random.fork_rng(devices=devices, enabled=config.paired_sampling):
+                            if config.paired_sampling:
+                                seed = config.seed + 900000 + step * config.accumulation + microbatch
+                                torch.random.default_generator.manual_seed(seed)
+                                if devices:
+                                    torch.cuda.manual_seed_all(seed)
                             rl, diagnostics = scst_loss(model, batch["images"], batch["ids"], reward, vocab=reward.vocab,
                                 max_tokens=config.max_tokens, gru_cache_enabled=config.generation["gru_cache_enabled"])
-                        finally:
-                            model.train()
                         loss = (1-config.scst_weight)*loss + config.scst_weight*rl*len(batch["ids"])/sample_count
                         parts["scst"] = rl
                         reward_rows.extend(diagnostics)
@@ -255,7 +288,8 @@ def validate(model, dataset, collator, config, vocab, statistics, device):
                 loss = token_loss(model(batch["images"], batch["inputs"]), batch["targets"])
                 count = int(batch["targets"].ne(0).sum())
             else:
-                loss = hybrid_loss(model(batch["images"], batch["inputs"], batch["boundaries"]), batch, statistics, config.loss_weights)["loss"]
+                loss = hybrid_loss(model(batch["images"], batch["inputs"], batch["boundaries"]),
+                                   batch, statistics, config.loss_weights, mse_fraction=config.total_mse_fraction)["loss"]
                 count = len(batch["ids"])
         numerator += float(loss)*count
         denominator += count
@@ -335,11 +369,22 @@ def run_training(config, *, data_root, out, manifest=None, train_annotations=Non
         hashes = {"train": sha256(train_annotations), "val": sha256(val_annotations)}
     if not len(train) or not len(val):
         raise ValueError("nonempty train and validation required")
+    category_ids, categories = None, []
+    if config.model.get("category_count"):
+        # Training labels are used only in the loss; no class input at generation.
+        if any(not isinstance(r.get("category"), str) or not r["category"].strip() for r in train.rows):
+            raise ValueError("missing training category")
+        categories = sorted({r["category"] for r in train.rows})
+        if len(categories) != config.model["category_count"]:
+            raise ValueError("category_count differs from Train")
+        index = {name: i for i, name in enumerate(categories)}
+        category_ids = {r["id"]: index[r["category"]] for r in train.rows}
     source = source_vocab = None
     if initialize:
         source, source_vocab, initial = restore_model(initialize)
-        if initial["metadata"].get("model_family") != "A":
-            raise ValueError("initialization requires Caption A checkpoint")
+        expected = {"A", "B"} if config.task == "hybrid" else {config.family}
+        if initial["metadata"].get("model_family") not in expected:
+            raise ValueError(f"initialization requires Caption {'/'.join(sorted(expected))} checkpoint")
         if not config.engineering and initial["metadata"].get("checkpoint_role") != "best":
             raise ValueError("formal transfer/continuation requires the validation-selected best CE checkpoint")
         if config.method != "ce" or config.task == "hybrid":
@@ -416,6 +461,7 @@ def run_training(config, *, data_root, out, manifest=None, train_annotations=Non
                       "weights/optimizer load normally, but the historical training trajectory is not reproduced.", UserWarning)
     metadata = {"model_family": config.family, "train_config": asdict(config), "input_hashes": hashes,
                 "transfer": transfer, "length_audit": audit, "environment": environment(),
+                "training_categories": categories,
                 "resume_granularity": "completed epoch, num_workers=0, same device/software; no mid-epoch continuation",
                 "df_cache_sha256": sha256(df_cache) if df_cache else None,
                 "generation_config": asdict(GenerationConfig(config.max_tokens, config.max_items)),
@@ -438,7 +484,8 @@ def run_training(config, *, data_root, out, manifest=None, train_annotations=Non
             model.visual.unfreeze_layer4()
         try:
             step = train_epoch(model, _loader(train, collator, config, epoch, True), optimizer, scaler, device,
-                               config, statistics, reward=reward, step=progress["step"], log_path=destination / "train.jsonl")
+                               config, statistics, reward=reward, step=progress["step"],
+                               log_path=destination / "train.jsonl", category_ids=category_ids)
             train_peak = torch.cuda.max_memory_allocated(device) if device.type == "cuda" else None
             if device.type == "cuda":
                 torch.cuda.reset_peak_memory_stats(device)
@@ -457,6 +504,10 @@ def run_training(config, *, data_root, out, manifest=None, train_annotations=Non
         scheduler.step()
         write_json(destination / "validation.json", result)
         write_jsonl(destination / "validation_predictions.jsonl", ({"id": i, **p} for i, p in predictions.items()))
+        if improved:
+            write_json(destination / "best_validation.json", {**result, "epoch": epoch+1, "step": step})
+            write_jsonl(destination / "best_validation_predictions.jsonl",
+                        ({"id": i, **p} for i, p in predictions.items()))
         append_log(destination / "epochs.jsonl", {"epoch": epoch+1, "update": step, "selection": selected,
             "improved": improved, "val_loss": result["val_loss"], "seconds": time.perf_counter()-start,
             "validation_seconds": validation_seconds,

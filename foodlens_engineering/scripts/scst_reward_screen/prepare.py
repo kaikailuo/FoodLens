@@ -17,10 +17,17 @@ def prepare(name):
     out.mkdir(parents=True, exist_ok=False)
     source = out / "source"
     package = source / "foodlens"
-    shutil.copytree(ENGINE / "foodlens", package, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    # Use the archived code before the later training changes, including its
+    # prompt modifications. The screen's original base SHA lacks those edits.
+    revision = "683351e99d8c310a223acc40565e5ed694f38183"
+    plan = json.loads((HERE / "plan.json").read_text())
+    for path in plan["source_hashes"]:
+        target = source / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(subprocess.check_output(
+            ["git", "show", f"{revision}:foodlens_engineering/{path}"], cwd=ENGINE))
     subprocess.run(["patch", "--batch", "--forward", "-p0", "-i",
                     str(HERE / "caption-b.patch")], cwd=package, check=True)
-    plan = json.loads((HERE / "plan.json").read_text())
     for path, expected in plan["source_hashes"].items():
         if hashlib.sha256((source / path).read_bytes()).hexdigest() != expected:
             raise ValueError(f"Source differs from the screened version: {path}")
