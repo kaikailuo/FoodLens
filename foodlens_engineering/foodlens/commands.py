@@ -78,24 +78,29 @@ def qwen_train(args):
     from .qwen_training import load_qwen_config, load_qwen_train_config, run_qwen_training
     result = run_qwen_training(load_qwen_config(args.qwen_config), load_qwen_train_config(args.config),
         train_annotations=args.train_annotations, val_annotations=args.val_annotations,
-        data_root=args.data_root, out=args.out, resume=args.resume)
+        data_root=args.data_root, out=args.out, resume=args.resume,
+        train_prompt_id=getattr(args, "train_prompt_id", "P0"),
+        validation_prompt_id=getattr(args, "validation_prompt_id", "P0"))
     print(json.dumps(result))
 
 
 def qwen_predict(args):
     from .qwen_training import load_qwen_config, qwen_predict_file
-    qwen_predict_file(load_qwen_config(args.qwen_config), args.manifest, args.data_root, args.out, args.adapter)
+    qwen_predict_file(load_qwen_config(args.qwen_config), args.manifest, args.data_root, args.out, args.adapter,
+        prompt_id=getattr(args, "prompt_id", "P0"), split=getattr(args, "split", None))
 
 
 def qwen_pair(args):
     from .qwen_training import load_qwen_config, qwen_predict_file
     config = load_qwen_config(args.qwen_config)
     out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=False)
     for name, adapter in (("original", None), ("finetuned", args.adapter)):
-        qwen_predict_file(config, args.manifest, args.data_root, out / (name+".jsonl"), adapter)
+        qwen_predict_file(config, args.manifest, args.data_root, out / (name+".jsonl"), adapter,
+            prompt_id=getattr(args, "prompt_id", "P0"), split=getattr(args, "split", None))
     write_json(out / "pair.json", {"manifest_sha256": sha256(args.manifest),
-        "qwen_config_sha256": sha256(args.qwen_config), "same_protocol": True})
+        "qwen_config_sha256": sha256(args.qwen_config), "same_protocol": True,
+        "prompt_id": getattr(args, "prompt_id", "P0")})
 
 
 def judge_lock(args):
@@ -165,10 +170,17 @@ def add_commands(commands):
     qtrain = command("qwen-train", qwen_train)
     required(qtrain, "qwen-config", "config", "train-annotations", "val-annotations", "out")
     qtrain.add_argument("--resume"); root(qtrain)
+    from .extensions import PROMPT_IDS
+    qtrain.add_argument("--train-prompt-id", choices=PROMPT_IDS, default="P0")
+    qtrain.add_argument("--validation-prompt-id", choices=PROMPT_IDS, default="P0")
     for name, function in (("qwen-predict", qwen_predict), ("qwen-pair", qwen_pair)):
         infer = command(name, function)
         required(infer, "qwen-config", "manifest", "out")
         infer.add_argument("--adapter", required=name == "qwen-pair")
+        from .extensions import PROMPT_IDS
+        infer.add_argument("--prompt-id", choices=PROMPT_IDS, default="P0")
+        infer.add_argument("--split", choices=["train", "val", "test"], default=None,
+                           help="declared source split; legacy manifests do not contain split labels")
         root(infer)
     lock = command("judge-lock", judge_lock)
     required(lock, "manifest", "out")

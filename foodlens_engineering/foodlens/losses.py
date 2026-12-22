@@ -4,7 +4,10 @@ from torch.nn import functional as F
 
 def token_loss(logits, targets):
     count = targets.ne(0).sum().clamp_min(1)
-    return F.cross_entropy(logits.transpose(1, 2), targets, ignore_index=0, reduction="sum") / count
+    # Flatten tokens to use the deterministic CUDA NLL kernel. The 3D path
+    # dispatches to nll_loss2d, which rejects strict determinism on torch 2.8.
+    return F.cross_entropy(logits.reshape(-1, logits.shape[-1]), targets.reshape(-1),
+                           ignore_index=0, reduction="sum") / count
 
 
 def hybrid_loss(output, batch, statistics, lambdas=(1.0, 1.0, 1.0)):
