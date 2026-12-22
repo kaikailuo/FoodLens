@@ -205,3 +205,5 @@ python -m foodlens.cli judge-analyze --candidates artifacts/judge/blind/candidat
 第四阶段 P2 新LoRA训练配置、完整六组Validation矩阵及本轮授权的无人值守/最终关机流程见 [阶段说明](PROMPT_MATRIX_STAGE4.md)。工程默认P0不变，实际执行进度和结果以该文档链接的独立运行目录为准。
 
 Stage5正式506张Test的一键入口、历史A/C复用、诊断排除子集及安全恢复见 [工程准备说明](STAGE5_TEST_PREPARATION.md)。本阶段仅准备和CPU验证，正式推理须切换GPU并另行授权；无自动关机。
+
+[Caption B 的 SCST 奖励筛选](scripts/scst_reward_screen/README.md) 包含复现入口、历史输入清单与 512 条开发样本的结果。
