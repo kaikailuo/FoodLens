@@ -1,6 +1,6 @@
 # FoodLens 图像特征与生成模型验证记录
 
-2026-12-23，在代码基线 `9575ff5` 上新增实验。原来的 A、B、Hybrid V2 和 Qwen LoRA 保留。这里报告的是新方法的完整验证集结果。各模型和阈值经过验证集选择，尚未据此开展 Test 评测。
+2026-12-23，在代码基线 `9575ff5` 上新增实验。原来的 A、B、Hybrid V2 和 Qwen LoRA 保留。这里报告的是新方法的完整验证集结果。模型和阈值均在验证集上选定。后续的[冻结方案正式测试](FROZEN_TEST.md)单独记录。
 
 ## 比较范围
 
@@ -100,7 +100,7 @@ SCST 对照固定单网格第 18 轮起点、样本顺序、优化器、300 次�
 bash scripts/run_rgb_validation.sh "$DATA" "$MODELS" "$PREVIOUS_4090_RUN" "$NEW_OUTPUT"
 ```
 
-该入口要求新目录，按本轮实际特征批量重建模型和两项预测。主要结果位于 `caption.json`、`nutrition.json`、`rank/similarity.jsonl` 与 `meals/inclusive.jsonl`。GPU 型号、矩阵乘法精度或批量形状改变可能导致不同分数。代码只提供验证集实验入口，正式 Test 需要另行冻结系统并生成无标签清单。
+该入口要求新目录，按本轮实际特征批量重建模型和两项预测。主要结果位于 `caption.json`、`nutrition.json`、`rank/similarity.jsonl` 与 `meals/inclusive.jsonl`。GPU 型号、矩阵乘法精度或批量形状改变可能导致不同分数。本页入口只处理验证集。正式 Test 使用单独的冻结程序和无标签清单。
 
 - 原始 A/B 的改进由 [rgb_caption.py](scripts/rgb_caption.py) 复现，使用同一图像分类器和原来的 `visual/{a,b}/best.pt`。
 - [vit_scst.py](scripts/vit_scst.py) 的 `ce` 和 `scst` 使用同一份[训练配置](configs/rgb/scst.json)，续训前都加载 `decoder/epoch-18.pt`。用于配对表的重排选择 `category.jsonl`，最终系统使用 `similarity.jsonl`。
