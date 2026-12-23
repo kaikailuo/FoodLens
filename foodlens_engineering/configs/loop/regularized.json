@@ -1,0 +1,7 @@
+{
+  "width": 384, "layers": 3, "heads": 8, "dropout": 0.32,
+  "label_smoothing": 0.07, "category_dropout": 0.10,
+  "minimum_frequency": 3, "batch": 128, "epochs": 24,
+  "save_epochs": [12, 24], "warmup": 300, "lr": 0.00055,
+  "weight_decay": 0.04, "seed": 2026, "max_tokens": 64, "dual_grid": true
+}

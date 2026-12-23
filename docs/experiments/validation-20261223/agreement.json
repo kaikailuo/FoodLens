@@ -1,0 +1,192 @@
+{
+  "n": 60,
+  "systems": {
+    "ce": {
+      "semantic_correctness": {
+        "n": 60,
+        "exact": 0.43333333333333335,
+        "within_one": 0.9,
+        "mean_absolute_gap": 0.6666666666666666,
+        "quadratic_kappa": 0.5958549222797926,
+        "spearman": 0.5942703723517123
+      },
+      "detail_coverage": {
+        "n": 60,
+        "exact": 0.48333333333333334,
+        "within_one": 0.9666666666666667,
+        "mean_absolute_gap": 0.55,
+        "quadratic_kappa": 0.420062695924765,
+        "spearman": 0.48155521932988155
+      },
+      "factual_reliability": {
+        "n": 60,
+        "exact": 0.26666666666666666,
+        "within_one": 0.8166666666666667,
+        "mean_absolute_gap": 0.95,
+        "quadratic_kappa": 0.33689024390243927,
+        "spearman": 0.368762916787023
+      },
+      "language_fluency": {
+        "n": 60,
+        "exact": 0.5333333333333333,
+        "within_one": 0.9333333333333333,
+        "mean_absolute_gap": 0.55,
+        "quadratic_kappa": 0.5472837022132797,
+        "spearman": 0.5624088645554792
+      }
+    },
+    "scst": {
+      "semantic_correctness": {
+        "n": 60,
+        "exact": 0.4166666666666667,
+        "within_one": 0.9333333333333333,
+        "mean_absolute_gap": 0.65,
+        "quadratic_kappa": 0.5640074211502784,
+        "spearman": 0.5541511062679244
+      },
+      "detail_coverage": {
+        "n": 60,
+        "exact": 0.5,
+        "within_one": 0.9833333333333333,
+        "mean_absolute_gap": 0.5166666666666667,
+        "quadratic_kappa": 0.42105263157894723,
+        "spearman": 0.47562386275239055
+      },
+      "factual_reliability": {
+        "n": 60,
+        "exact": 0.36666666666666664,
+        "within_one": 0.85,
+        "mean_absolute_gap": 0.8,
+        "quadratic_kappa": 0.3166287015945327,
+        "spearman": 0.3509128251701803
+      },
+      "language_fluency": {
+        "n": 60,
+        "exact": 0.48333333333333334,
+        "within_one": 0.85,
+        "mean_absolute_gap": 0.6666666666666666,
+        "quadratic_kappa": 0.26177344081459464,
+        "spearman": 0.2188739857216744
+      }
+    },
+    "combined": {
+      "semantic_correctness": {
+        "n": 60,
+        "exact": 0.5166666666666667,
+        "within_one": 0.9166666666666666,
+        "mean_absolute_gap": 0.5666666666666667,
+        "quadratic_kappa": 0.6494023904382471,
+        "spearman": 0.6999813453864145
+      },
+      "detail_coverage": {
+        "n": 60,
+        "exact": 0.48333333333333334,
+        "within_one": 1.0,
+        "mean_absolute_gap": 0.5166666666666667,
+        "quadratic_kappa": 0.49180327868852447,
+        "spearman": 0.62614352202871
+      },
+      "factual_reliability": {
+        "n": 60,
+        "exact": 0.48333333333333334,
+        "within_one": 0.8666666666666667,
+        "mean_absolute_gap": 0.6833333333333333,
+        "quadratic_kappa": 0.4196428571428571,
+        "spearman": 0.5215688263482199
+      },
+      "language_fluency": {
+        "n": 60,
+        "exact": 0.65,
+        "within_one": 0.8833333333333333,
+        "mean_absolute_gap": 0.4666666666666667,
+        "quadratic_kappa": 0.36842105263157887,
+        "spearman": 0.3938390074323937
+      }
+    },
+    "shuffled": {
+      "semantic_correctness": {
+        "n": 60,
+        "exact": 0.9666666666666667,
+        "within_one": 1.0,
+        "mean_absolute_gap": 0.03333333333333333,
+        "quadratic_kappa": -4.440892098500626e-16,
+        "spearman": null
+      },
+      "detail_coverage": {
+        "n": 60,
+        "exact": 0.45,
+        "within_one": 0.9833333333333333,
+        "mean_absolute_gap": 0.5666666666666667,
+        "quadratic_kappa": 0.0,
+        "spearman": null
+      },
+      "factual_reliability": {
+        "n": 60,
+        "exact": 0.9333333333333333,
+        "within_one": 0.9666666666666667,
+        "mean_absolute_gap": 0.1,
+        "quadratic_kappa": 3.3306690738754696e-16,
+        "spearman": null
+      },
+      "language_fluency": {
+        "n": 60,
+        "exact": 0.0,
+        "within_one": 0.08333333333333333,
+        "mean_absolute_gap": 2.0,
+        "quadratic_kappa": 0.038338248493396065,
+        "spearman": 0.507745161322401
+      }
+    }
+  },
+  "scst_gain_external_minus_local": {
+    "semantic_correctness": {
+      "baseline": 0.16666666666666666,
+      "proposed": 0.11666666666666667,
+      "delta": -0.04999999999999999,
+      "interval": [
+        -0.26666666666666666,
+        0.16708333333332726
+      ],
+      "win": 10,
+      "tie": 35,
+      "loss": 15
+    },
+    "detail_coverage": {
+      "baseline": 0.18333333333333332,
+      "proposed": 0.05,
+      "delta": -0.1333333333333333,
+      "interval": [
+        -0.3,
+        0.03333333333333333
+      ],
+      "win": 8,
+      "tie": 38,
+      "loss": 14
+    },
+    "factual_reliability": {
+      "baseline": 0.3,
+      "proposed": 0.08333333333333333,
+      "delta": -0.21666666666666667,
+      "interval": [
+        -0.5166666666666667,
+        0.08333333333333333
+      ],
+      "win": 8,
+      "tie": 37,
+      "loss": 15
+    },
+    "language_fluency": {
+      "baseline": 0.11666666666666667,
+      "proposed": 0.13333333333333333,
+      "delta": 0.016666666666666663,
+      "interval": [
+        -0.16666666666666666,
+        0.2
+      ],
+      "win": 12,
+      "tie": 38,
+      "loss": 10
+    }
+  },
+  "note": "Computed independently for each arm. Scores are from two machines, not human annotations."
+}

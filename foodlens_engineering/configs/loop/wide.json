@@ -1,0 +1,5 @@
+{
+ "width":448,"layers":3,"heads":8,"dropout":0.35,"label_smoothing":0.05,
+ "category_dropout":0.1,"minimum_frequency":3,"batch":128,"epochs":30,"save_epochs":[24,27,30],
+ "warmup":350,"lr":0.0005,"weight_decay":0.04,"seed":87,"max_tokens":64,"dual_grid":true
+}

@@ -1,0 +1,15 @@
+{
+  "total_attempts": 241,
+  "valid": 240,
+  "planned": 240,
+  "unsuccessful_or_interrupted": 1,
+  "local_reservation_usd": 0.3281689999999996,
+  "tokens": {
+    "prompt_tokens": 139361,
+    "completion_tokens": 45666
+  },
+  "successful_usd_at_catalog_max": 0.094713993,
+  "model": "gpt-4.1-mini",
+  "catalog_max_input_per_m": 0.29412,
+  "catalog_max_output_per_m": 1.17648
+}

@@ -1,0 +1,282 @@
+{
+  "images": 60,
+  "locked_sha256": "87168237e7475c965b4f07173f456491667fae01b1e31d586da46f58d4b4f9c4",
+  "backend": {
+    "backend": "local",
+    "name": "Qwen3-VL-4B-Instruct",
+    "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17"
+  },
+  "bootstrap": 5000,
+  "seed": 42,
+  "means": {
+    "ce": {
+      "semantic_correctness": 3.6333333333333333,
+      "detail_coverage": 2.8833333333333333,
+      "factual_reliability": 4.316666666666666,
+      "language_fluency": 4.2
+    },
+    "scst": {
+      "semantic_correctness": 3.8,
+      "detail_coverage": 3.066666666666667,
+      "factual_reliability": 4.616666666666666,
+      "language_fluency": 4.316666666666666
+    },
+    "combined": {
+      "semantic_correctness": 3.75,
+      "detail_coverage": 3.0,
+      "factual_reliability": 4.416666666666667,
+      "language_fluency": 4.416666666666667
+    },
+    "shuffled": {
+      "semantic_correctness": 1.0,
+      "detail_coverage": 1.0,
+      "factual_reliability": 1.0,
+      "language_fluency": 2.816666666666667
+    },
+    "prior": {
+      "semantic_correctness": 3.683333333333333,
+      "detail_coverage": 2.9833333333333334,
+      "factual_reliability": 4.333333333333333,
+      "language_fluency": 4.316666666666666
+    }
+  },
+  "comparisons": {
+    "ce_to_scst": {
+      "semantic_correctness": {
+        "baseline": 3.6333333333333333,
+        "proposed": 3.8,
+        "delta": 0.16666666666666652,
+        "relative": 0.045871559633027484,
+        "interval": [
+          -0.016666666666666666,
+          0.35
+        ],
+        "win": 14,
+        "tie": 40,
+        "loss": 6
+      },
+      "detail_coverage": {
+        "baseline": 2.8833333333333333,
+        "proposed": 3.066666666666667,
+        "delta": 0.18333333333333357,
+        "relative": 0.06358381502890181,
+        "interval": [
+          0.03333333333333333,
+          0.35
+        ],
+        "win": 15,
+        "tie": 39,
+        "loss": 6
+      },
+      "factual_reliability": {
+        "baseline": 4.316666666666666,
+        "proposed": 4.616666666666666,
+        "delta": 0.2999999999999998,
+        "relative": 0.06949806949806946,
+        "interval": [
+          0.03333333333333333,
+          0.5833333333333334
+        ],
+        "win": 10,
+        "tie": 46,
+        "loss": 4
+      },
+      "language_fluency": {
+        "baseline": 4.2,
+        "proposed": 4.316666666666666,
+        "delta": 0.11666666666666625,
+        "relative": 0.02777777777777768,
+        "interval": [
+          -0.03333333333333333,
+          0.2833333333333333
+        ],
+        "win": 13,
+        "tie": 40,
+        "loss": 7
+      }
+    },
+    "shuffled_to_real_by_image": {
+      "semantic_correctness": {
+        "baseline": 1.0,
+        "proposed": 3.75,
+        "delta": 2.75,
+        "relative": 2.75,
+        "interval": [
+          2.466666666666667,
+          3.0166666666666666
+        ],
+        "win": 58,
+        "tie": 2,
+        "loss": 0
+      },
+      "detail_coverage": {
+        "baseline": 1.0,
+        "proposed": 3.0,
+        "delta": 2.0,
+        "relative": 2.0,
+        "interval": [
+          1.8,
+          2.2
+        ],
+        "win": 60,
+        "tie": 0,
+        "loss": 0
+      },
+      "factual_reliability": {
+        "baseline": 1.0,
+        "proposed": 4.416666666666667,
+        "delta": 3.416666666666667,
+        "relative": 3.416666666666667,
+        "interval": [
+          3.1,
+          3.7
+        ],
+        "win": 58,
+        "tie": 2,
+        "loss": 0
+      },
+      "language_fluency": {
+        "baseline": 2.816666666666667,
+        "proposed": 4.416666666666667,
+        "delta": 1.6,
+        "relative": 0.5680473372781065,
+        "interval": [
+          1.3166666666666667,
+          1.8666666666666667
+        ],
+        "win": 50,
+        "tie": 7,
+        "loss": 3
+      }
+    },
+    "shuffled_to_real_by_text": {
+      "semantic_correctness": {
+        "baseline": 1.0,
+        "proposed": 3.75,
+        "delta": 2.75,
+        "relative": 2.75,
+        "interval": [
+          2.466666666666667,
+          3.0166666666666666
+        ],
+        "win": 58,
+        "tie": 2,
+        "loss": 0
+      },
+      "detail_coverage": {
+        "baseline": 1.0,
+        "proposed": 3.0,
+        "delta": 2.0,
+        "relative": 2.0,
+        "interval": [
+          1.8,
+          2.2
+        ],
+        "win": 60,
+        "tie": 0,
+        "loss": 0
+      },
+      "factual_reliability": {
+        "baseline": 1.0,
+        "proposed": 4.416666666666667,
+        "delta": 3.416666666666667,
+        "relative": 3.416666666666667,
+        "interval": [
+          3.1,
+          3.7
+        ],
+        "win": 58,
+        "tie": 2,
+        "loss": 0
+      },
+      "language_fluency": {
+        "baseline": 2.816666666666667,
+        "proposed": 4.416666666666667,
+        "delta": 1.6,
+        "relative": 0.5680473372781065,
+        "interval": [
+          1.3833333333333333,
+          1.8
+        ],
+        "win": 53,
+        "tie": 7,
+        "loss": 0
+      }
+    },
+    "prior_to_combined": {
+      "semantic_correctness": {
+        "baseline": 3.683333333333333,
+        "proposed": 3.75,
+        "delta": 0.06666666666666687,
+        "relative": 0.018099547511312274,
+        "interval": [
+          -0.1,
+          0.25
+        ],
+        "win": 10,
+        "tie": 41,
+        "loss": 9
+      },
+      "detail_coverage": {
+        "baseline": 2.9833333333333334,
+        "proposed": 3.0,
+        "delta": 0.016666666666666607,
+        "relative": 0.00558659217877093,
+        "interval": [
+          -0.15,
+          0.18333333333333332
+        ],
+        "win": 9,
+        "tie": 41,
+        "loss": 10
+      },
+      "factual_reliability": {
+        "baseline": 4.333333333333333,
+        "proposed": 4.416666666666667,
+        "delta": 0.08333333333333393,
+        "relative": 0.019230769230769367,
+        "interval": [
+          -0.13333333333333333,
+          0.31666666666666665
+        ],
+        "win": 5,
+        "tie": 51,
+        "loss": 4
+      },
+      "language_fluency": {
+        "baseline": 4.316666666666666,
+        "proposed": 4.416666666666667,
+        "delta": 0.10000000000000053,
+        "relative": 0.02316602316602329,
+        "interval": [
+          -0.11666666666666667,
+          0.3333333333333333
+        ],
+        "win": 10,
+        "tie": 43,
+        "loss": 7
+      }
+    }
+  },
+  "cider_spearman": {
+    "ce": {
+      "semantic_correctness": 0.112450479564191,
+      "detail_coverage": 0.13834262265924008,
+      "factual_reliability": 0.13122086615155265,
+      "language_fluency": 0.06169892726396045
+    },
+    "scst": {
+      "semantic_correctness": 0.16972461924872567,
+      "detail_coverage": 0.10528804588882923,
+      "factual_reliability": -0.04130420635793408,
+      "language_fluency": 0.12095298759886557
+    },
+    "combined": {
+      "semantic_correctness": -0.016869209630321264,
+      "detail_coverage": 0.014530924978500783,
+      "factual_reliability": -0.18965538062639017,
+      "language_fluency": 0.09194382198673721
+    }
+  },
+  "note": "Descriptive paired intervals. One fixed permutation couples images. No human labels."
+}

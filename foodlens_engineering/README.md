@@ -1,5 +1,7 @@
 # FoodLens 工程入口
 
+[2026-12-23 验证集对照、模型盲评和答辩讲稿](../docs/experiments/validation-20261223/README.md)
+
 [冻结方案正式测试集评测与复现](FROZEN_TEST.md)
 
 [2026-12-23 RGB 模型、强化学习与营养验证结果](RGB_VALIDATION.md)
