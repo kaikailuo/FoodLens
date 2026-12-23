@@ -57,12 +57,14 @@ def neighbors(args, train, query, labels, categories):
     hashes = {}
     for kind in ("dinov2", "siglip2"):
         features = []
-        for split, ids in (("train", train), ("val", query)):
-            path = args.base / "features" / f"{kind}-caption-{split}.pt"
+        for split, ids in (("train", train), (getattr(args, "split", "val"), query)):
+            directory = args.test_features if split == "test" else args.base / "features"
+            manifest = args.test_rgb if split == "test" else args.rgb
+            path = directory / f"{kind}-caption-{split}.pt"
             cache = torch.load(path, weights_only=True, map_location="cpu")
             if (
                 cache["ids"] != ids
-                or cache["protocol"]["manifest_sha256"] != sha(args.rgb / f"caption-{split}.jsonl")
+                or cache["protocol"]["manifest_sha256"] != sha(manifest / f"caption-{split}.jsonl")
                 or cache["protocol"]["kind"] != kind
             ):
                 raise ValueError("mismatched embeddings")
@@ -94,12 +96,14 @@ def rank_bundle(args, bundle, train, neighbors, query, hashes, cat_file):
     paths = [bundle / f"beam-{j}.jsonl" for j in range(meta["beams"])]
     sources = [indexed(p) for p in paths]
     cosine = read(bundle / "rank/cosine.json")
+    is_test = getattr(args, "split", "val") == "test"
+    manifest = args.test_rgb / "caption-test.jsonl" if is_test else args.rgb / "caption-val.jsonl"
     if (
         any(list(s) != query for s in sources)
         or cosine["ids"] != query
         or rank["sources"] != [sha(p) for p in paths]
         or rank["categories"] != sha(cat_file)
-        or rank["manifest"] != sha(args.rgb / "caption-val.jsonl")
+        or rank["manifest"] != sha(manifest)
     ):
         raise ValueError("unaligned beam sources")
     m = len(sources)
@@ -132,6 +136,8 @@ def rank_bundle(args, bundle, train, neighbors, query, hashes, cat_file):
     out = args.out / bundle.name
     out.mkdir(parents=True, exist_ok=False)
     for variant, a, b in (("language", 0.0, 1.0), ("light", 1.0, 0.15), ("balanced", 1.0, 0.40)):
+        if is_test and variant != "balanced":
+            continue
         scores = a * image + b * agreement - 0.012 * rep - 0.1 * truncated
         results = (
             dict(id=k, **rank_caption(g, values, penalty=0.02))
@@ -155,9 +161,11 @@ def rank_bundle(args, bundle, train, neighbors, query, hashes, cat_file):
 
 def main(args):
     args.rgb = args.base / "locked-rgb"
-    cap = args.base / "cap-text/probe/categories.jsonl"
+    is_test = getattr(args, "split", "val") == "test"
+    cap = args.test_categories if is_test else args.base / "cap-text/probe/categories.jsonl"
     cats = indexed(cap)
-    train, query = [indexed(args.rgb / f"caption-{s}.jsonl") for s in ("train", "val")]
+    train = indexed(args.rgb / "caption-train.jsonl")
+    query = indexed(args.test_rgb / "caption-test.jsonl" if is_test else args.rgb / "caption-val.jsonl")
     if (
         list(cats) != list(query)
         or train.keys() & query.keys()

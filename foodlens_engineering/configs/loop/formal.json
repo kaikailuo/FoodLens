@@ -1,0 +1,17 @@
+{
+  "validation_revision": "0b9cbd933395fcad1d2add5a32bbcc5f0d85124a",
+  "split": "test",
+  "caption_n": 4938,
+  "nutrition_n": 506,
+  "threshold": 0.30,
+  "decoders": {
+    "ce": {"validation": "length-reg-paired-ce-1.0", "weights": ["L/reg-paired-ce/final.pt"], "beams": 8, "penalty": 1.0},
+    "full": {"validation": "mix-new", "weights": ["L/paired-scst/final.pt","L/reg-paired-scst/final.pt","X/continue-scst/final.pt"], "beams": 10, "penalty": 0.85}
+  },
+  "caption_outputs": {"ce":"ce/beam-0.jsonl","ce_ranked":"phrases/ce/balanced.jsonl","full":"phrases/full/balanced.jsonl"},
+  "meal": {"policy":"base_recall","head_weights":[0.15,0.15,0.30,0.40],"total_weights":[0.35,0.65],"threshold":0.18,"minimum":0.75,"vote":0.08,"portion":0.20,"shrink":0.45,"views_batch":16},
+  "judge": {"arms":["ce","full"],"n":60,"seed":42,"backend":"local"},
+  "metrics": ["BLEU-4","METEOR","ROUGE-L","CIDEr-D"],
+  "paired_draws": 5000,
+  "seed":42
+}

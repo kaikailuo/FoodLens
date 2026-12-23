@@ -45,7 +45,8 @@ def main(args):
     args.out.mkdir(exist_ok=True, parents=True)
     mean = torch.tensor(cfg["image_mean"], device="cuda")
     std = torch.tensor(cfg["image_std"], device="cuda")
-    for split in ("train", "val"):
+    splits = ("test",) if getattr(args, "test_only", False) else ("train", "val")
+    for split in splits:
         source = args.rgb / f"nutrition-{split}.jsonl"
         target = args.out / f"{k}-nutrition-{split}.pt"
         if target.exists():

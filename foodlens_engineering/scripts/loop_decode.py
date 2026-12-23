@@ -34,7 +34,9 @@ def main(args):
     preds = indexed(args.categories)
     for path in [args.checkpoint, *args.also]:
         state = torch.load(path, map_location="cpu", weights_only=True)
-        keys, g, z, digests = features(args, "val", state["config"].get("dual_grid", False))
+        keys, g, z, digests = features(
+            args, getattr(args, "split", "val"), state["config"].get("dual_grid", False)
+        )
         if not members:
             first, ids = state, keys
             if (
