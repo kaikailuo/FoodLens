@@ -44,6 +44,7 @@ def main():
         p.add_argument("--"+name, type=Path, required=True)
     p.add_argument("--sources", type=Path, nargs="+", required=True)
     p.add_argument("--device", default="cuda")
+    p.add_argument("--split", choices=["val", "test"], default="val")
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     images = indexed(args.manifest)
@@ -52,7 +53,7 @@ def main():
     if (any(set(row) != {"id", "image"} for row in images.values()) or
             any(r.keys() != images.keys() for r in [cats, *sources])):
         raise ValueError("unaligned predictions or invalid RGB input")
-    cache = torch.load(args.features/"siglip2-caption-val.pt", map_location="cpu", weights_only=True)
+    cache = torch.load(args.features/f"siglip2-caption-{args.split}.pt", map_location="cpu", weights_only=True)
     if (cache["ids"] != list(images) or cache["protocol"]["manifest_sha256"] != sha(args.manifest)
             or cache["protocol"]["spec"] != SPECS["siglip2"]):
         raise ValueError("image features not aligned")
@@ -63,7 +64,10 @@ def main():
     visual = F.normalize(cache["global"][:, 0].to(args.device).float())
     scores = (visual[:, None]*words).sum(-1).cpu()
     write_json(args.out/"cosine.json", dict(ids=list(images), scores=scores.tolist()))
-    for name, bonus in (("similarity", 0.), ("category", .025)):
+    variants = [("similarity", 0.)]
+    if args.split == "val":
+        variants.append(("category", .025))
+    for name, bonus in variants:
         results = []
         for key, values in zip(images, scores.tolist(), strict=True):
             cat = cats[key]

@@ -147,7 +147,7 @@ def greedy(model, memory, forced):
 @torch.inference_mode()
 def predict(args):
     ck = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
-    ids, grid, image, hashes = features(args, "val", ck["config"].get("dual_grid", False))
+    ids, grid, image, hashes = features(args, getattr(args, "split", "val"), ck["config"].get("dual_grid", False))
     preds = indexed(args.categories)
     if (set(ids) & set(ck["train_ids"]) or preds.keys() != set(ids)
             or any(set(p) != {"id", "categories", "confidence"} for p in preds.values())):
@@ -163,7 +163,7 @@ def predict(args):
         if (ck["vocab"] != other["vocab"] or ck["lookup"] != other["lookup"]
                 or ck["train_ids"] != other["train_ids"] or not torch.equal(ck["names"], other["names"])):
             raise ValueError("ensemble vocabularies and training sets must agree")
-        keys, grid_b, image_b, extra = features(args, "val", other["config"].get("dual_grid", False))
+        keys, grid_b, image_b, extra = features(args, getattr(args, "split", "val"), other["config"].get("dual_grid", False))
         if keys != ids:
             raise ValueError("ensemble images must agree")
         hashes.update(extra)
