@@ -1,5 +1,7 @@
 # FoodLens 工程入口
 
+[2026-12-23 本轮冻结方案与上一版正式测试对比](../docs/experiments/loop-test-20261223/README.md)
+
 [2026-12-23 验证集对照、模型盲评和答辩讲稿](../docs/experiments/validation-20261223/README.md)
 
 [冻结方案正式测试集评测与复现](FROZEN_TEST.md)
