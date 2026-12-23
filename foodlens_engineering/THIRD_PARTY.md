@@ -22,3 +22,13 @@ S2-Transformer、Inverse Cooking、Nutrition5k 属于已有研究材料。本次
 增量解码独立实现，使用项目已锁定的 PyTorch 2.9.1；阅读其 [TransformerDecoder/Layer 源码](https://github.com/pytorch/pytorch/blob/v2.9.1/torch/nn/modules/transformer.py)、[MultiheadAttention 投影与 SDPA 调用](https://github.com/pytorch/pytorch/blob/v2.9.1/torch/nn/functional.py)、[SDPA 官方文档](https://docs.pytorch.org/docs/2.9/generated/torch.nn.functional.scaled_dot_product_attention.html)及 [GRU 文档](https://docs.pytorch.org/docs/2.9/generated/torch.nn.GRU.html)，核对 norm/residual 顺序、packed QKV/KV、mask 方向与 recurrent hidden。尤其 SDPA 的布尔 True 表示允许，不能直接照搬 MHA 的屏蔽语义；单步 query 的已有 K/V 只含过去/当前，不使用非方形 is_causal 对齐。
 
 未搬入其他模型库/旧训练器，也未新增依赖或可训练参数；原 PyTorch 层保留用于 teacher forcing 和权重存储。PyTorch 为 [BSD-style 许可](https://github.com/pytorch/pytorch/blob/v2.9.1/LICENSE)。CPU 合成基准仅用于本次工程延时比较，详见 [缓存交接说明](CAPTION_CACHE_FIXES.md)，不代表 GPU、正式权重或描述质量提升。
+
+## 2026-12-23 冻结视觉模型
+
+[RGB 验证记录](RGB_VALIDATION.md)使用三个公开预训练编码器。加载固定版本并在本机计算特征，权重不随 Git 分发。模型与处理器指纹见[编码器配置](configs/rgb/encoders.json)和[配套文件](configs/rgb/files.json)。
+
+- [OpenAI CLIP ViT-B/32](https://huggingface.co/openai/clip-vit-base-patch32/tree/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268) 提供全局图像、网格特征和早期对照的图文分数。
+- [Meta DINOv2 Large](https://huggingface.co/facebook/dinov2-large/tree/47b73eefe95e8d44ec3623f8890bd894b6ea2d6c) 提供图像和局部网格表征。该修订的模型卡元数据标识为 Apache-2.0。
+- [Google SigLIP2 SO400M/14 384](https://huggingface.co/google/siglip2-so400m-patch14-384/tree/e8e487298228002f3d8a82e0cd5c8ea9c567f57f) 提供图像、局部网格和文本表征。该修订的模型卡元数据标识为 Apache-2.0。
+
+自主实现部分包括分类校准、解码器、SCST 续训、营养多任务预测头和候选融合。预训练编码器和本地 Judge 均使用已有环境中的 Transformers 加载。

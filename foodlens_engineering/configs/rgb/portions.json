@@ -1,0 +1,6 @@
+{
+  "seeds": [42, 123, 777], "epochs": 32, "width": 384, "batch": 96, "lr": 0.001,
+  "dropout": 0.30, "weight_decay": 0.035, "threshold": 0.32,
+  "kernel_weight": 0.55, "vote_weight": 0.12,
+  "total_shares": [0.80, 0.80, 0.70, 0.80, 0.45]
+}

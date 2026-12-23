@@ -1,5 +1,7 @@
 # FoodLens 工程入口
 
+[2026-12-23 RGB 模型、强化学习与营养验证结果](RGB_VALIDATION.md)
+
 [验证集改进、历史结果复算与 GPU 复验步骤](IMPROVEMENTS.md)
 
 依据[课程要求](../docs/COURSE_REQUIREMENTS.md)和[第五章](../docs/report/proposal/sections/technical_plan.tex)，已接通 Caption A/B/B-global、Hybrid、Qwen3-VL LoRA、SCST 与 Judge 的代码入口。**截至 2026-11-24 的实际验证为 Windows/Python 3.12/CPU 合成工程测试，没有正式训练、真实数据效果或 GPU 性能结论。** 历史与本次记录分别见 [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md)，来源与许可见 [THIRD_PARTY.md](THIRD_PARTY.md)。Caption 修复、缓存开关与基准结果见 [CAPTION_CACHE_FIXES.md](CAPTION_CACHE_FIXES.md)。
