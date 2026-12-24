@@ -54,6 +54,7 @@ class TrainConfig:
     metrics: list = field(default_factory=lambda: ["BLEU-4", "METEOR", "ROUGE-L", "CIDEr-D"])
     method: str = "ce"
     scst_weight: float = 0.5
+    samples_per_image: int = 1
     category_loss_weight: float = 0.
     total_mse_fraction: float = 0.
     paired_sampling: bool = False
@@ -85,8 +86,12 @@ class TrainConfig:
         for name in ("tolerance", "weight_decay"):
             if type(getattr(self, name)) not in (int, float) or not math.isfinite(getattr(self, name)) or getattr(self, name) < 0:
                 raise ValueError(f"invalid {name}")
-        if self.method not in {"ce", "ce_continue", "scst"} or not 0 <= self.scst_weight <= 1:
+        if self.method not in {"ce", "ce_continue", "scst", "rloo"} or not 0 <= self.scst_weight <= 1:
             raise ValueError("invalid CE/SCST method or mixture")
+        if (type(self.samples_per_image) is not int or self.samples_per_image < 1
+                or (self.method == "rloo" and self.samples_per_image < 2)
+                or (self.method in {"ce", "ce_continue"} and self.samples_per_image != 1)):
+            raise ValueError("invalid samples_per_image for this training method")
         if self.method != "ce" and (self.task != "caption" or self.family not in {"A", "B"}):
             raise ValueError("CE continuation/SCST requires Caption A/B")
         if self.transfer not in {"visual", "visual_gru"}:
@@ -144,6 +149,7 @@ def resume_compatible_config(value):
     value.setdefault("category_loss_weight", 0.)
     value.setdefault("total_mse_fraction", 0.)
     value.setdefault("paired_sampling", False)
+    value.setdefault("samples_per_image", 1)
     return value
 
 
@@ -244,7 +250,7 @@ def train_epoch(model, loader, optimizer, scaler, device, config, statistics, *,
                     if config.category_loss_weight:
                         parts["category"] = category
                         loss = loss + config.category_loss_weight * category * len(batch["ids"]) / sample_count
-                    if config.method == "scst":
+                    if config.method in {"scst", "rloo"}:
                         # Both policies use eval mode (dropout off), with gradients enabled only for sampling.
                         # Keep CE dropout and CPU image flips paired across arms.
                         devices = list(range(torch.cuda.device_count())) if device.type == "cuda" else []
@@ -255,7 +261,8 @@ def train_epoch(model, loader, optimizer, scaler, device, config, statistics, *,
                                 if devices:
                                     torch.cuda.manual_seed_all(seed)
                             rl, diagnostics = scst_loss(model, batch["images"], batch["ids"], reward, vocab=reward.vocab,
-                                max_tokens=config.max_tokens, gru_cache_enabled=config.generation["gru_cache_enabled"])
+                                max_tokens=config.max_tokens, gru_cache_enabled=config.generation["gru_cache_enabled"],
+                                samples_per_image=config.samples_per_image, method=config.method)
                         loss = (1-config.scst_weight)*loss + config.scst_weight*rl*len(batch["ids"])/sample_count
                         parts["scst"] = rl
                         reward_rows.extend(diagnostics)
@@ -447,9 +454,9 @@ def run_training(config, *, data_root, out, manifest=None, train_annotations=Non
         if any(row["max_length"] > config.max_tokens for row in audit.values()):
             raise ValueError("Hybrid target exceeds max_tokens; no silent truncation")
     reward = None
-    if config.method == "scst":
+    if config.method in {"scst", "rloo"}:
         if not df_cache:
-            raise ValueError("SCST requires --df-cache built from this training manifest")
+            raise ValueError("SCST/RLOO requires --df-cache built from this training manifest")
         reward = CiderDReward(df_cache, {r["id"]: [r["caption"]] for r in train.rows}, manifest_sha256=hashes["manifest"])
         reward.vocab = vocab
         if saved and saved["metadata"].get("df_cache_sha256") != sha256(df_cache):
@@ -504,6 +511,9 @@ def run_training(config, *, data_root, out, manifest=None, train_annotations=Non
         scheduler.step()
         write_json(destination / "validation.json", result)
         write_jsonl(destination / "validation_predictions.jsonl", ({"id": i, **p} for i, p in predictions.items()))
+        if config.samples_per_image > 1:
+            write_json(destination / f"validation-{step}.json", result)
+            write_jsonl(destination / f"predictions-{step}.jsonl", ({"id": i, **p} for i, p in predictions.items()))
         if improved:
             write_json(destination / "best_validation.json", {**result, "epoch": epoch+1, "step": step})
             write_jsonl(destination / "best_validation_predictions.jsonl",

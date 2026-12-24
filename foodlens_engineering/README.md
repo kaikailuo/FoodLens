@@ -163,6 +163,8 @@ CIDEr-D 离线评价（含 Validation）从**本次完整参考语料**计算 DF
 
 ## SCST 与等步数 CE 对照
 
+[多采样 SCST 与 RLOO 实验](MULTISAMPLE_RL.md) 包含新版 B 的四样本配置、训练集梯度校准、配对比较与本轮验证结果。以下命令仍用于旧版 A 单采样实验。
+
 ```bash
 python -m foodlens.cli build-df --manifest ../data/caption_manifest.jsonl --out artifacts/scst/train_df.json
 python -m foodlens.cli train --config configs/train_ce_continue.json --manifest ../data/caption_manifest.jsonl --data-root ../data --initialize artifacts/caption-a/best.pt --out artifacts/ce-continue
