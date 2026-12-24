@@ -4,7 +4,7 @@
 
 正式测试的 [provenance.json](provenance.json) 记录验证版本 `0b9cbd933395fcad1d2add5a32bbcc5f0d85124a` 和推理版本 `08e5a681a2de306d062fd7713af1f144d8927b0d`。选型清单 [selection.json](selection.json) 的 `base_code` 字段另记为 `5bde27d`。以清单中的哈希核对数据、权重及训练配置，以正式测试记录中的两个版本查实现。
 
-源码仓库为 [kaikailuo/FoodLens](https://github.com/kaikailuo/FoodLens/tree/feat/foodlens-loop-formal-test)。下列文件名均相对 `foodlens_engineering/`。两版的 `scripts/loop_quantity.py` 哈希相同。下表同时列出验证版本的两份配置哈希，其值与选型清单相符。
+可在 [FoodLens 实验归档版本](https://github.com/kaikailuo/FoodLens/tree/3c4ffd5d43614838b739faeb0e471a2e2b9614c7)查看源码与结果。下列文件名均相对 `foodlens_engineering/`。两版的 `scripts/loop_quantity.py` 哈希相同。下表同时列出验证版本的两份配置哈希，其值与选型清单相符。
 
 | 文件 | SHA-256 |
 |:---|:---|
