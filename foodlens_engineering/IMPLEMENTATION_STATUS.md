@@ -1,8 +1,17 @@
-# CPU 工程验证记录（2026-11-01）
+# FoodLens 实现与验证记录
+
+## 结题版本
+
+- 2026-12-23 在 RTX 4090 完成[验证集选型](../docs/experiments/validation-20261223/README.md)和[正式测试复测](../docs/experiments/loop-test-20261223/README.md)。验证、正式推理、结果归档分别对应 `0b9cbd9`、`08e5a68`、`3c4ffd5`。正式测试覆盖 4,938 张描述图和 506 张膳食图，均保留全样本分母。
+- [最终训练监督](scripts/loop_quantity.py)对 1,159 对训练记录增加差值约束。部署只需单张图。使用归档残差的[事后分析](../docs/report/final/evidence/increments/README.md)覆盖 239 对验证记录，没有新增训练或测试选型。
+- [多采样对照](../docs/experiments/multisample-20261223/README.md)由 `e8bcab0` 纳入共享代码。新增可选的 `samples_per_image` 与 RLOO 策略，默认保留单采样 SCST。正式测试沿用冻结方案。
+- 冻结复测阶段的历史记录为 164 项 CPU 测试通过、4 项 CUDA 测试在 RTX 4090 单独通过。集成时的测试另记，测试集合因新增多采样用例而变化。
+
+## CPU 工程验证记录（2026-11-01）
 
 本文保存 2026-11-01 的历史验证范围与结果，文中的耗时、loss 和本地产物位置仅指该次运行。当前复现步骤以[工程 README](README.md)为准，实现状态变化后应另追加带日期的记录，不把历史验证等同于新环境已通过。
 
-**当前状态请结合文末 2026-11-24 Hybrid V2 实施记录及 [Qwen 第三轮整改记录](QWEN_ROUND3.md)；11-20 Hybrid 为旧 GRU/SEP 实现，Qwen 为旧自主训练器，旧任务二文本仅含名称。** 下列历史结果及未完成项保留，不能据此判断新代码能力。
+**历史版本需结合 2026-11-24 Hybrid V2 实施记录及 [Qwen 第三轮整改记录](QWEN_ROUND3.md)；11-20 Hybrid 为旧 GRU/SEP 实现，Qwen 为旧自主训练器，旧任务二文本仅含名称。** 下列历史结果及未完成项保留，不能据此判断新代码能力。
 
 工程位于仓库的 `foodlens_engineering/`。该次未修改报告、原始 data 或已有审计文件。Python 3.12 隔离venv安装CPU torch 2.9.1+cpu / torchvision 0.24.1+cpu；无预训练权重下载，无GPU训练。
 

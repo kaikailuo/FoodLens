@@ -8,6 +8,7 @@
 *.bib text eol=lf
 *.bst text eol=lf
 *.ps1 text eol=lf
+*.sh text eol=lf
 *.cjs text eol=lf
 *.svg text eol=lf
 *.drawio text eol=lf
@@ -21,6 +22,9 @@
 
 # Historical report manifests audit raw bytes; avoid normalizing these assets.
 docs/report/** -text !eol
+# Preserve the midterm source as delivered, including its CRLF line endings.
+docs/report/midterm/sections/ch06_summary.tex whitespace=trailing-space,space-before-tab,cr-at-eol
+docs/experiments/multisample-20261223/*.csv text eol=lf
 
 # Frozen Food500 provenance uses the SHA-256 of these exact source-lock bytes.
 foodlens_engineering/scripts/food500_source_lock.json -text !eol whitespace=trailing-space,space-before-tab,cr-at-eol

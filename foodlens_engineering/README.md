@@ -1,18 +1,20 @@
 # FoodLens 工程入口
 
-[2026-12-23 本轮冻结方案与上一版正式测试对比](../docs/experiments/loop-test-20261223/README.md)
+[项目首页](../README.md) · [实验索引](../docs/experiments/README.md) · [实现与验收](IMPLEMENTATION_STATUS.md) · [结题报告](../docs/report/final/README.md)
 
-[2026-12-23 验证集对照、模型盲评和答辩讲稿](../docs/experiments/validation-20261223/README.md)
+## 选择复现范围
 
-[冻结方案正式测试集评测与复现](FROZEN_TEST.md)
+| 目标 | 入口与必要输入 |
+| --- | --- |
+| 核对报告数据 | 从仓库根目录按[复算说明](../docs/report/final/README.md#复核实验)运行。无需下载模型 |
+| 跑自主基线与迁移对照 | 按下文配置 Caption A/B/B-global、Hybrid V2 或 Qwen LoRA，按[数据契约](../data/README.md)准备对应划分 |
+| 重现强化学习实验 | [早期 SCST](../docs/experiments/scst-20261203/README.md)、[奖励筛选](scripts/scst_reward_screen/README.md)、[多采样 SCST 与 RLOO](MULTISAMPLE_RL.md)使用各自的起点和奖励统计 |
+| 验证集选型 | [视觉迁移](IMPROVEMENTS.md)和[RGB 验证](RGB_VALIDATION.md)提供上游模型。按[选型交接](../docs/experiments/validation-20261223/README.md#复现与交接)准备输入并导出 `DATA MODELS R X L S`，运行 `LOCAL_JUDGE=1 bash scripts/run_validation_loops.sh` |
+| 执行冻结复测 | 先读[上版冻结协议](FROZEN_TEST.md)。按[最新复测交接](../docs/experiments/loop-test-20261223/README.md#复现与交接)导出 `DATA MODELS L X R F U T N Z`，运行 `bash scripts/run_loop_test.sh` |
 
-[2026-12-23 RGB 模型、强化学习与营养验证结果](RGB_VALIDATION.md)
+除报告复算外，命令在 `foodlens_engineering/` 下执行。验证时 `L S` 为新目录，测试时 `L` 指向已选定的验证归档，`N Z` 为新目录。完整复测需要 CUDA、Java METEOR、数据、模型和上游归档。冻结清单仍按当时的代码与权重核验，勿覆盖原始结果或重写其指纹。测试盲评使用本地模型。
 
-[验证集改进、历史结果复算与 GPU 复验步骤](IMPROVEMENTS.md)
-
-依据[课程要求](../docs/COURSE_REQUIREMENTS.md)和[第五章](../docs/report/proposal/sections/technical_plan.tex)，已接通 Caption A/B/B-global、Hybrid、Qwen3-VL LoRA、SCST 与 Judge 的代码入口。**截至 2026-11-24 的实际验证为 Windows/Python 3.12/CPU 合成工程测试，没有正式训练、真实数据效果或 GPU 性能结论。** 历史与本次记录分别见 [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md)，来源与许可见 [THIRD_PARTY.md](THIRD_PARTY.md)。Caption 修复、缓存开关与基准结果见 [CAPTION_CACHE_FIXES.md](CAPTION_CACHE_FIXES.md)。
-
-后续归档已记录正式训练、历史 Test、六组开发 Validation 与 GPU 运行，见[中期实验依据](../docs/experiments/midterm-20261202/README.md)。上述 11 月 24 日说明保留历史范围；归档运行代码与当前 main 不保证相同。
+[课程要求](../docs/COURSE_REQUIREMENTS.md)与[开题方案](../docs/report/proposal/sections/technical_plan.tex)给出任务与初始设计。依赖来源见 [THIRD_PARTY.md](THIRD_PARTY.md)，Caption 缓存的适用范围见[缓存交接](CAPTION_CACHE_FIXES.md)。早期正式训练和测试见[中期归档](../docs/experiments/midterm-20261202/README.md)。
 
 2026-11-25 本地 Linux/RTX 5090 验收补充：在 AutoDL 预装 PyTorch 2.8.0+cu128 / TorchVision 0.23.0+cu128 上，复用系统包的独立 venv 已完成真实数据 A/B/B-global/Hybrid V2、原始 Qwen 4B、BF16 LoRA 保存恢复及 SCST 小批 GPU 验收；Java METEOR 与四指标已实算。未运行正式 epoch 或全量验证，不能解释为模型效果。现场报告、环境快照和失败/重试日志保存在数据盘独立的 `experiments/deploy-20261125-1215/`，不随 Git 分发。CUDA 兼容修复保持严格确定性：Token CE 展平到二维；SCST 双策略保持 eval，通过关闭该段 cuDNN 使用可反传的原生 GRU 路径。回归入口：`python -m unittest discover -s tests -p test_cuda_losses.py -v`（无 CUDA 时跳过）。原正式配置、LoRA 和评价协议保持原样。
 
@@ -50,7 +52,7 @@ python3.12 -m venv .venv
 
 正式 Linux/CUDA 先按硬件安装兼容的 PyTorch/Torchvision，再装可选依赖并保存 freeze；不要把 CPU 锁定文件覆盖到 GPU 环境。BF16、FP16、NF4、CUDA 确定性及显存/吞吐均须目标机器试跑。METEOR 另需 PATH 上的 Java 和 pycocoevalcap 自带 jar/英文 paraphrase 资源；缺项明确报错，没有替代分数。Linux/CUDA、Java METEOR 未在本次实测。
 
-完整 `python -m unittest discover -s tests -v` 还包含依赖真实课程数据的旧测试。11-23/24 的远程历史记录包含课程数据验证；当前合并环境没有 `data/annotations/train.jsonl`，两项旧测试报错，V2/Qwen 两项真实数据测试跳过，不能称全量通过。当前合并结果见 IMPLEMENTATION_STATUS。新增 V2 检查：`python -m unittest discover -s tests -p test_hybrid_v2.py -v`，无数据时跳过 RealDataTests。
+完整测试用 `python -m unittest discover -s tests -v`。真实数据用例从项目根的 `data/annotations/` 和 `data/images/` 读取课程文件。图片解析后必须仍位于同一个数据根内。Stage 5 的四指标用例还需要 Java、pycocoevalcap 与 METEOR 资源。没有 CUDA 时 GPU 专用用例会跳过。各阶段的执行结果见[验收记录](IMPLEMENTATION_STATUS.md)。
 
 ## 数据契约与审计
 

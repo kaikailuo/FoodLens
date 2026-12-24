@@ -1,12 +1,44 @@
 # FoodLens
 
-深度学习课程项目：食物图像描述生成，以及食材、重量与整餐营养信息的结构化预测。
+**从食物描述到单图膳食分量估计** · 北京邮电大学《神经网络与深度学习》课程设计
 
-目前已接通 Caption A/B/B-global、Hybrid、Qwen3-VL LoRA、SCST 与 Judge 的训练、推理和评价入口。早期 Windows CPU 合成测试用于验证工程流程，模型效果与 GPU 运行记录见[中期实验依据](docs/experiments/midterm-20261202/README.md)和[结题报告](docs/report/final/README.md)。结题实验使用的服务器代码版本、推理配置和验证集复算方法见[实验依据](docs/report/final/evidence/method.md)。
+[结题报告](docs/report/final/FoodLens.md) · [论文 PDF](docs/report/final/FoodLens.pdf) · [答辩幻灯片](docs/report/final/slides/FoodLens-Story.pdf) · [五页图册](docs/report/final/FoodLens-Figures.pdf) · [实验记录](docs/experiments/README.md) · [工程复现](foodlens_engineering/README.md)
 
-2026-11-24 Qwen 已迁移到 HF Trainer，并统一完整 JSON 文本评价，见[第三轮整改记录](foodlens_engineering/QWEN_ROUND3.md)。2026-11-23 自主任务二已切换为 [Hybrid V2 类别级 Transformer](foodlens_engineering/HYBRID_V2.md)，验证范围与兼容性见[实现状态](foodlens_engineering/IMPLEMENTATION_STATUS.md)。
+模型能写出牛肉饭里有胡萝卜丝。如果给一盘花椰菜再加一份胡萝卜，它能估准多了多少热量吗？
 
-**给同学和 agent：** 先读 [AGENTS.md](AGENTS.md)，再按[工程 README](foodlens_engineering/README.md)复现。统一 CLI 已提供 `train`、`predict`、`evaluate-caption`、`qwen-train`、`qwen-pair` 和 Judge/人评工具，保留旧 smoke。复现不需要原作者的虚拟环境、历史产物或本地 `.agents/` 技能。
+![食物描述与膳食估量使用两套数据。相邻训练记录的整餐热量从 39.5 变为 98.5 千卡。](docs/report/final/figures/teaser.png)
+
+示例中的 **59.0 千卡** 来自两条训练标注相减。在 30 对仅新增胡萝卜的记录中，新增克重从 14.0 到 147.9 克。只识别出名称，仍然难以区分分量。
+
+## 训练时比较两餐，推理时只看一张图
+
+我们从 2,338 条训练记录中筛出 1,159 对相邻记录。前一餐的食材名与克重全部保留，后一餐新增食材且总重增加。两张图共用总量预测器，在每张图的监督之外，再约束两次预测的差。配对依据是标注关系，无法保证两张照片拍的是同一只盘子。
+
+![QuantityNet 的单图预测、共享参数与差值损失](docs/report/final/figures/quantitynet.png)
+
+固定图对、视角与训练顺序后，两组种子的单图热量 MSE 分别下降 **7.41%** 和 **3.20%**。在 239 对验证记录上，热量增量 MAE 分别下降 **1.39** 和 **0.72 kcal**。两项比较的第二组区间均包含零。验证集中没有只新增胡萝卜的图对。[方法与消融](docs/report/final/evidence/method.md) · [逐对误差图](docs/report/final/figures/validation.pdf) · [增量复算](docs/report/final/evidence/increments/README.md)
+
+## 完整系统的正式测试
+
+| 任务及样本数 | 指标 | 上一版 | 本轮 | 本轮减上一版的 95% 配对区间 |
+| --- | --- | ---: | ---: | ---: |
+| 图像描述 · 4,938 | CIDEr-D ↑ | 0.98462 | **1.03945** | [+0.03978, +0.06957] |
+| 膳食预测 · 506 | 食材 Micro F1 ↑ | 71.86% | 72.32% | [−0.47, +1.34] 个百分点 |
+| 膳食预测 · 506 | 整餐重量 MAE ↓ | 26.16 g | **24.68 g** | [−2.56, −0.41] g |
+| 膳食预测 · 506 | 热量 MAE ↓ | 39.65 kcal | 38.24 kcal | [−3.07, +0.20] kcal |
+
+两版系统使用同一批测试图。描述和重量的区间支持改善，食材 F1 和热量的区间包含零。完整系统同时调整了视觉特征、生成、重排与分支融合，单项方法的贡献应看受控消融。[正式结果与全部指标](docs/experiments/loop-test-20261223/README.md) · [验证集选型](docs/experiments/validation-20261223/README.md)
+
+## 快速复核
+
+从仓库根目录运行。第一条只需 Python 3.12，第二条另需 NumPy。两者都能在没有模型权重和课程数据的检出中运行。
+
+~~~bash
+python -X utf8 docs/report/final/evidence/verify.py
+python -X utf8 docs/report/final/evidence/increments/verify.py
+~~~
+
+第一条核对归档汇总、报告表格和版本指纹。第二条从 414 张验证图的残差复算增量误差，并按 113 条连续链重采样。若要重做训练和推理，请按[数据说明](data/README.md)准备输入，查看[实验索引](docs/experiments/README.md)列出的依赖。
 
 ## 目录与入口
 
@@ -25,20 +57,20 @@
 | [data/](data/README.md) | 本地数据；获取和目录约定见说明 |
 | outputs/ | 本地结果、检查日志与整理前校验清单，默认不提交 |
 
-工程输出位于 `foodlens_engineering/artifacts/`，整理检查位于 `outputs/`，均默认不提交。干净克隆不包含这些历史文件；工程 README 会生成复现所需的 manifest、checkpoint 和预测。
+工程输出位于 `foodlens_engineering/artifacts/`，整理检查位于 `outputs/`，均默认不提交。干净检出不含历史训练产物。部分复测需另取上游缓存、权重与归档预测。
 
 ## 课程范围与运行平台
 
 - 任务一：至少新实现两种指定结构，使用至少三种指定指标；当前方案为 A/B 与 BLEU-4、METEOR、ROUGE-L、CIDEr-D。
 - 任务二：比较任务一模型适配与微调多模态模型，报告文本指标、F1 和 MSE；MAE、结构有效率等作为补充。
-- 选做三选二：当前方案选择 SCST 和 Judge，两个方向均需交付，先完成必选任务再推进。
+- 选做三选二：项目选择 SCST 与 Judge，结果见[实验索引](docs/experiments/README.md)。
 - 中期需要原型；结题报告使用 Notebook/Markdown，另交幻灯片或 2—5 分钟演示视频。课程未强制 Web 界面。当前完整开题报告为 29 页，后续模型实现变化由工程文档和结题报告跟踪；不回写已经提交的开题 PDF。
 
 正式开发、训练和完整实验以 **Linux GPU 服务器为主**，三位组员的 **Windows 本机用于轻量测试**。数据统一位于项目根 `data/`，任务二由组员从教学云平台自行下载并按数据说明归档。第五章约 300 元是早期估算，不作为实施预算上限；实验按课程要求和实际硬件推进。
 
 ## Python 环境与验证
 
-Python 基线为 3.12。跨平台 CPU 检查及资源到位后的命令见[工程 README](foodlens_engineering/README.md#环境及无数据验收)。训练代码支持 CUDA/混合精度，历史 GPU 记录见中期实验依据；CPU 锁定文件不能用于配置正式 CUDA 环境。
+Python 基线为 3.12。跨平台 CPU 检查及资源到位后的命令见[工程 README](foodlens_engineering/README.md#环境及无数据验收)。训练代码支持 CUDA/混合精度，历史 GPU 记录见[实验索引](docs/experiments/README.md)。正式 CUDA 环境需单独配置。
 
 下面是已验证的 Windows PowerShell/CPU 小测试入口。先确认 `python --version` 为 3.12.x；如果系统有多个 Python，应改用正确的 3.12 解释器。命令从项目根目录开始，已有 `.venv` 时无需重复创建：
 
@@ -59,20 +91,16 @@ python -m venv .venv
 
 更多 smoke、预测和评价命令见 [工程 README](foodlens_engineering/README.md)，当前实现边界见 [IMPLEMENTATION_STATUS.md](foodlens_engineering/IMPLEMENTATION_STATUS.md)。
 
-Linux/CUDA 历史运行与未完成实验见中期实验依据，本次整理未重新验证。Python 工程复现不需要 TeX；报告字体与构建目前仍面向 Windows。
-
 ## 构建报告
 
-当前报告使用 Windows 字体集。在 Windows 上安装包含中文支持的 TeX Live，将 `xelatex` 和 `bibtex` 加入 PATH。在项目根目录执行（其他系统需先配置对应字体）：
+在 Windows 上安装包含中文支持的 TeX Live，将 XeLaTeX 加入 PATH 或设置 `TEX_BIN`。从仓库根目录运行以下命令。
 
-```powershell
-& .\docs\report\proposal\build.ps1
-```
+~~~powershell
+& .\docs\report\final\build.ps1
+~~~
 
-也可设置 `$env:TEX_BIN` 为 TeX 可执行文件目录。最终 PDF 位于 `docs/report/proposal/research_proposal.pdf`；正文在 `sections/`，图件在 `figures/`，编译缓存统一写入被 Git 忽略的 `build/`。完整结构见报告目录 README。
-
-中期报告独立构建：`& .\docs\report\midterm\build.ps1`，输出为 `docs/report/midterm/foodlens_midterm_v2.pdf`。各工程的章节、图片和编译缓存均在对应阶段目录内。
+预览文件位于 `docs/report/final/build/FoodLens.pdf`。正式发布、图稿编辑及早期报告编译见[结题工程](docs/report/final/README.md)和[各阶段报告](docs/report/README.md)。
 
 ## 协作
 
-分支、PR、数据与产物管理约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。本地整理的迁移映射见 [docs/REORGANIZATION.md](docs/REORGANIZATION.md)。
+协作前先读 [AGENTS.md](AGENTS.md)。分支、PR、数据与产物管理约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。本地整理的迁移映射见 [docs/REORGANIZATION.md](docs/REORGANIZATION.md)。

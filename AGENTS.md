@@ -6,9 +6,9 @@
 
 1. [README.md](README.md)及[课程原始要求整理稿](docs/COURSE_REQUIREMENTS.md)：项目现状、任务范围与提交要求。
 2. [工程 README](foodlens_engineering/README.md)：环境、命令、产物和验收条件。
-3. [实现记录](foodlens_engineering/IMPLEMENTATION_STATUS.md)：已有验证的时间、范围和限制。
+3. [实验索引](docs/experiments/README.md)、[实现记录](foodlens_engineering/IMPLEMENTATION_STATUS.md)和[结题材料](docs/report/final/README.md)说明实验版本、复算方法与范围。
 4. [数据说明](data/README.md)及 [sources.json](data/sources.json)：获取方式、字段、版本和校验。
-5. [第五章技术方案](docs/report/proposal/sections/technical_plan.tex)：后续实现依据。
+5. [开题第五章](docs/report/proposal/sections/technical_plan.tex)记录原始设计，最终实现另见[选型记录](docs/experiments/validation-20261223/README.md)和[冻结复测](docs/experiments/loop-test-20261223/README.md)。
 6. [协作约定](CONTRIBUTING.md)：分支、验证与产物管理。
 
 ## 信息冲突如何处理
@@ -25,10 +25,12 @@
 
 - 当前 CLI 已接通自主模型 `train/predict/evaluate-caption/evaluate`、Qwen 训练/配对和 Judge/人评工具，保留旧 smoke；具体命令见工程 README。
 - 当前 main 保留远程已合入的 Hybrid V2 类别级 Transformer 和 Qwen HF Trainer，详情见工程 HYBRID_V2.md / QWEN_ROUND3.md。旧 GRU Hybrid 的 Dropout/迁移说明属于 LegacyHybrid 兼容和历史记录，不能当作当前 V2 训练路线；两种 Caption 缓存不应用于 Hybrid V2 或 Qwen。
-- A/B/B-global/Hybrid、四指标调用后端、Qwen LoRA、SCST 和 Judge 核心代码已实现；2026-11-20 及 2026-11-24 验证为 Windows/Python 3.12/CPU 合成工程测试，真实权重、Java METEOR、Linux/CUDA 与外部服务仍需验证。Caption Dropout/投影修复、默认关闭的 GRU/KV 缓存及实际延时记录见工程 CAPTION_CACHE_FIXES.md；缓存不改变 CE teacher forcing，GPU 显存收益未测。
+- A/B/B-global/Hybrid、四指标调用后端、Qwen LoRA、SCST 和 Judge 核心代码已实现；2026-11-20 和 11-24 的记录为 Windows CPU 工程验证。后续 Linux、真实权重、Java METEOR 及模型评审的范围分别见工程记录和对应阶段归档。Caption Dropout/投影修复、默认关闭的 GRU/KV 缓存及实际延时记录见工程 CAPTION_CACHE_FIXES.md；缓存不改变 CE teacher forcing，GPU 显存收益未测。
 - CPU smoke 使用随机 tiny 骨干；不得称为预训练 ResNet 基线效果、完整实验或 GPU 资源测试。
 - 仓库不附完整数据、虚拟环境、权重和历史 `artifacts/`。按工程 README 创建本次产物，不依赖原作者本机文件。
-- 主要开发、正式训练和完整实验面向 Linux GPU 服务器；三位组员的 Windows 本机用于轻量测试。现有完成验证的记录仍为 Windows/Python 3.12/CPU，Linux 示例和 CUDA 训练不能标成已经实测。
+- 主要开发、正式训练和完整实验面向 Linux GPU 服务器；三位组员的 Windows 本机用于轻量测试。2026-12-23 的 RTX 4090 冻结复测对应 `0b9cbd9` 选型、`08e5a68` 推理和 `3c4ffd5` 汇总。每次运行独立记录设备和测试结果。
+- 最终方法和[复算入口](docs/report/final/README.md#复核实验)区分三类结果。表 12 为 414 图单图消融，表 13 为归档预测的 239 对增量复算，表 14 为 506 图整套系统对照。训练示例的 59.0 kcal 来自标注。多采样 SCST 和 RLOO 另属验证实验。
+- [结题 Markdown](docs/report/final/FoodLens.md)是正文源文件。用 `& .\docs\report\final\build.ps1` 构建，核对后加 `-Publish` 更新正式 PDF。
 
 ## 执行与验证
 
@@ -44,7 +46,7 @@
 ## 产物与交接
 
 - 本次实验输出放工程 `artifacts/` 的独立子目录，整理检查放根 `outputs/`。两者默认被 Git 忽略，不覆盖原实验记录。
-- 共享实验摘要可新建于 `docs/experiments/`，注明权重/大文件的获取位置；该目录当前尚无实验报告。
+- 共享实验摘要可新建于 `docs/experiments/`，注明权重/大文件的获取位置；在[实验索引](docs/experiments/README.md)同步新增入口。
 - 不修改原始数据；不提交数据集、环境、权重、密钥和个人绝对路径。
 - 日常编译报告不需要重新生成架构图；已有 PDF/SVG/drawio 等资源已提交。修改正式 PDF 时同步源文件并检查渲染结果。
 - 本地 `.agents/` 不随 Git 交付，也不是复现依赖。通用 agent 指引保留在本文件。
