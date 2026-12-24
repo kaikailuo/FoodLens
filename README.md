@@ -2,7 +2,9 @@
 
 深度学习课程项目：食物图像描述生成，以及食材、重量与整餐营养信息的结构化预测。
 
-目前已接通 Caption A/B/B-global、Hybrid、Qwen3-VL LoRA、SCST 与 Judge 的训练/推理/评价入口，并完成 Windows CPU 合成工程验证；11 月 24 日以前的验证范围为 CPU 工程测试；后续归档已有正式训练、历史 Test 和 GPU 运行记录，见[中期实验依据](docs/experiments/midterm-20261202/README.md)。合成样例和 tiny smoke 不能代表模型效果。2026-11-24 Qwen 已迁移到 HF Trainer，并统一完整 JSON 文本评价，见[第三轮整改记录](foodlens_engineering/QWEN_ROUND3.md)；后续 GPU 运行范围以中期实验依据为准。2026-11-23 自主任务二已切换为 [Hybrid V2 类别级 Transformer](foodlens_engineering/HYBRID_V2.md)，本轮验证范围与兼容性见[实现状态](foodlens_engineering/IMPLEMENTATION_STATUS.md)。
+目前已接通 Caption A/B/B-global、Hybrid、Qwen3-VL LoRA、SCST 与 Judge 的训练、推理和评价入口。早期 Windows CPU 合成测试用于验证工程流程，模型效果与 GPU 运行记录见[中期实验依据](docs/experiments/midterm-20261202/README.md)和[结题报告](docs/report/final/README.md)。结题实验使用的服务器代码版本、推理配置和验证集复算方法见[实验依据](docs/report/final/evidence/method.md)。
+
+2026-11-24 Qwen 已迁移到 HF Trainer，并统一完整 JSON 文本评价，见[第三轮整改记录](foodlens_engineering/QWEN_ROUND3.md)。2026-11-23 自主任务二已切换为 [Hybrid V2 类别级 Transformer](foodlens_engineering/HYBRID_V2.md)，验证范围与兼容性见[实现状态](foodlens_engineering/IMPLEMENTATION_STATUS.md)。
 
 **给同学和 agent：** 先读 [AGENTS.md](AGENTS.md)，再按[工程 README](foodlens_engineering/README.md)复现。统一 CLI 已提供 `train`、`predict`、`evaluate-caption`、`qwen-train`、`qwen-pair` 和 Judge/人评工具，保留旧 smoke。复现不需要原作者的虚拟环境、历史产物或本地 `.agents/` 技能。
 
@@ -15,6 +17,7 @@
 | [docs/report/](docs/report/README.md) | 最终报告源文件、必要图片及参考文献 |
 | [research_proposal.pdf](docs/report/proposal/research_proposal.pdf) | 完整开题报告（29 页，含封面、目录、第一至九部分及参考文献） |
 | [中期报告 V2](docs/report/midterm/foodlens_midterm_v2.pdf) | 书面中期报告完善稿；[LaTeX 工程](docs/report/midterm/README.md)与[绘图交接](docs/report/midterm/FIGURE_HANDOFF.md) |
+| [结题报告](docs/report/final/FoodLens.md) | [报告 PDF](docs/report/final/FoodLens.pdf) · [差值监督图册](docs/report/final/FoodLens-Figures.pdf) · [答辩 PPT](docs/report/final/slides/FoodLens-Story.pptx) · [讲稿](docs/report/final/slides/Talk.md) · [构建与复算](docs/report/final/README.md) |
 | [technical_plan.tex](docs/report/proposal/sections/technical_plan.tex) | 最终第五章技术方案，工程实施依据 |
 | [docs/research/](docs/research/) | 成员调研记录、原附件和调研建议 |
 | [docs/proposal/](docs/proposal/) | 原始开题材料 |

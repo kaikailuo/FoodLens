@@ -1,0 +1,147 @@
+{
+  "freeze_sha256": "5c1aba1791e93463a29a02ff10491881407cecbd52f53e62f059ce4dd7136646",
+  "created_utc": "2026-12-23T13:12:06.919830+00:00",
+  "selection_sha256": "5004f4752a9bb0fa94a888028cf3987b58cb1022157c656f7659cd718ef5eb7b",
+  "inference_revision": "08e5a681a2de306d062fd7713af1f144d8927b0d",
+  "previous_freeze_sha256": "e1c66800e913c53452a5d5c916cdf9eba48fd63c16672b92a142210ec3f450b7",
+  "configuration": {
+    "validation_revision": "0b9cbd933395fcad1d2add5a32bbcc5f0d85124a",
+    "split": "test",
+    "caption_n": 4938,
+    "nutrition_n": 506,
+    "threshold": 0.3,
+    "decoders": {
+      "ce": {
+        "validation": "length-reg-paired-ce-1.0",
+        "weights": [
+          "L/reg-paired-ce/final.pt"
+        ],
+        "beams": 8,
+        "penalty": 1.0
+      },
+      "full": {
+        "validation": "mix-new",
+        "weights": [
+          "L/paired-scst/final.pt",
+          "L/reg-paired-scst/final.pt",
+          "X/continue-scst/final.pt"
+        ],
+        "beams": 10,
+        "penalty": 0.85
+      }
+    },
+    "caption_outputs": {
+      "ce": "ce/beam-0.jsonl",
+      "ce_ranked": "phrases/ce/balanced.jsonl",
+      "full": "phrases/full/balanced.jsonl"
+    },
+    "meal": {
+      "policy": "base_recall",
+      "head_weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "total_weights": [
+        0.35,
+        0.65
+      ],
+      "threshold": 0.18,
+      "minimum": 0.75,
+      "vote": 0.08,
+      "portion": 0.2,
+      "shrink": 0.45,
+      "views_batch": 16
+    },
+    "judge": {
+      "arms": [
+        "ce",
+        "full"
+      ],
+      "n": 60,
+      "seed": 42,
+      "backend": "local"
+    },
+    "metrics": [
+      "BLEU-4",
+      "METEOR",
+      "ROUGE-L",
+      "CIDEr-D"
+    ],
+    "paired_draws": 5000,
+    "seed": 42
+  },
+  "sealed": {
+    "ce": {
+      "n": 4938,
+      "split": "test",
+      "manifest": "f6b1b7d3750088d40dee876f0a31b41e4acb2050b15205cf6b01f90e9524d977",
+      "freeze": "5c1aba1791e93463a29a02ff10491881407cecbd52f53e62f059ce4dd7136646",
+      "prediction": "eebe9034ccf3cb23f836c5c73f2dbe146a4cb6eeb7ee4c882d6363415f2332ba",
+      "path": "ce/beam-0.jsonl",
+      "time_utc": "2026-12-23T13:13:16.457193+00:00"
+    },
+    "ce_ranked": {
+      "n": 4938,
+      "split": "test",
+      "manifest": "f6b1b7d3750088d40dee876f0a31b41e4acb2050b15205cf6b01f90e9524d977",
+      "freeze": "5c1aba1791e93463a29a02ff10491881407cecbd52f53e62f059ce4dd7136646",
+      "prediction": "3bc16575b4c83fe2d60e5df08b6995552dda8fa9bfa1a55be0185c99d5b1e2f3",
+      "path": "phrases/ce/balanced.jsonl",
+      "time_utc": "2026-12-23T13:14:24.184156+00:00"
+    },
+    "full": {
+      "n": 4938,
+      "split": "test",
+      "manifest": "f6b1b7d3750088d40dee876f0a31b41e4acb2050b15205cf6b01f90e9524d977",
+      "freeze": "5c1aba1791e93463a29a02ff10491881407cecbd52f53e62f059ce4dd7136646",
+      "prediction": "4d0d9218cef6a4ae987ac836831c79f2f4770087c8faabc21191193e87b35dec",
+      "path": "phrases/full/balanced.jsonl",
+      "time_utc": "2026-12-23T13:14:42.589775+00:00"
+    },
+    "meal": {
+      "n": 506,
+      "split": "test",
+      "manifest": "e30fdedf379a29e47b98f984b8e4e9d1cad33c2d22ee47c5a893fe486c94b35d",
+      "freeze": "5c1aba1791e93463a29a02ff10491881407cecbd52f53e62f059ce4dd7136646",
+      "prediction": "e3c87ef81635c907653e8e5f9e99b440ce08a21d27edc79c5948a82a8d8363a0",
+      "path": "meal/nutrition.jsonl",
+      "time_utc": "2026-12-23T13:13:10.161352+00:00"
+    }
+  },
+  "scores": {
+    "ce-test.json": "5a70697002a42a1f9db56c532796314aaeeaa19d436f70ce03d85811e18fecf3",
+    "meal-test.json": "3a7d9715496013bcad30dfb0485ad56bb5644f5536657a8c072801053ad8cf52",
+    "ce_ranked-test.json": "dcedbda3f8be0aaf2d3c8575a446689007f3c6dd9c9023874eb92f0d2f2e9d56",
+    "full-test.json": "45247f47cb3ebeb5c398519872f6ee9d2ab876e294f5baa64ddf3e6736cfa121",
+    "meal-494.json": "7ab3a7e50c07b308c298bab2c32fe213a2dbcc3c16f415d739b57ba6bdfb7f5a"
+  },
+  "caption_protocol": {
+    "tokenizer": "foodlens.word_v1: NFKC/lowercase/word-or-punctuation/whitespace-join",
+    "cider_source": "ruotianluo/cider@dbb3960165d86202ed3c417b412a000fc8e717f3",
+    "df": "evaluated reference corpus (offline); separate training-only cache for SCST",
+    "units": "BLEU-4/METEOR/ROUGE-L: raw 0..1; CIDEr-D: raw x10, no extra x100",
+    "cider_sigma": 6.0,
+    "pycocoevalcap": "1.2"
+  },
+  "data": {
+    "annotations/test.jsonl": "8e7f3ad1666c344b600fcd8799dc3f61a6cfb466affe9a82ea0e994b25f63b34",
+    "caption_manifest.jsonl": "9d85e824a84a87e3c790dec34e8df8064586d1d368b3dc6d8a0ffc7d8d417485"
+  },
+  "weights": {
+    "loop-20261223/reg-paired-ce/final.pt": "f7edcf2e6281519d92783579c9c4fc23248a4efa927bcbc3dce39aa246ec29d6",
+    "loop-20261223/paired-scst/final.pt": "44d2ded16e3448340d75a0cef3ae0cb0754aa284e5adb1d7767aa6f49c5ddc1e",
+    "loop-20261223/reg-paired-scst/final.pt": "50570281d59eb63523786e3e4bdc59c16ee508077237305c3c19f36f208de720",
+    "rgb-20261223/continue-scst/final.pt": "ea0c937d355b3e43e47de8ac46f0905b4a98161996e8339f98605e52e762a54e",
+    "loop-20261223/meal-original/seed-42.pt": "2f7a2aaf8ee04bfb46ed3e42dcaf0d534d4cbb231d43f03d74c61879bb68afc9",
+    "loop-20261223/meal-original/seed-777.pt": "b73a32c91ad2d4861409177a97462e104e7b30d19b1f1f7227e70fcc32e75ba8",
+    "loop-20261223/meal-original/seed-123.pt": "c025463ccda6377215fc5c617f1a0ef0321c5228abd9662e7e1b3e264d06efd9",
+    "loop-20261223/meal-extra/seed-42.pt": "7ba801403e2ab9ec48226d2358e79cc19329191ea8abc9b2e69afc6c40227185",
+    "loop-20261223/meal-extra/seed-777.pt": "49e29ad5a4cfd5ebf36ddf08cc6db4bb11b5166c213c86185d8ff148f513e13e",
+    "loop-20261223/meal-extra/seed-123.pt": "ec1ae5fcab0dc1a3929fdcba3051b617097e3e7b987db748678e26bf94287d94",
+    "loop-20261223/quant-difference/seed-2026.pt": "af267e78136e3c0c6e6f5fca2ffa5b8a0861299d331e59fdc2f5bb711ec3710e",
+    "loop-20261223/quant-difference/seed-777.pt": "8f653e6de60501b6549ef19495dc9cfeb4fcd0d954bc24d5095b7ef4cf61def8",
+    "loop-20261223/quant-difference/seed-123.pt": "515bda88590642655e144f44f52dcf7fae505881ca21d1e83289ac580981fb4e"
+  }
+}

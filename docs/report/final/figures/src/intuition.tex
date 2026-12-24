@@ -1,0 +1,49 @@
+\input{common}
+\begin{document}
+\scene
+\path[use as bounding box] (0,0) rectangle (180,68.5);
+\phead{.5}{3.45}{(a)\quad 两餐的热量标注}
+\phead{69}{3.45}{(b)\quad 两种假设预测}
+\node[mini,anchor=east] at (62.3,3.45) {单位 kcal};
+\draw[green,line width=.88pt,dash pattern=on 1.3mm off .65mm] (113.7,3.45)--(121,3.45);
+\fill[green] (117.3,3.45) circle(.84mm);
+\node[anchor=west,text=green] at (122,3.45) {标注};
+\draw[cool,line width=.96pt] (133,3.45)--(140.3,3.45);
+\fill[cool] (135.9,2.69) rectangle ++(1.52,1.52);
+\node[anchor=west,text=cool] at (141.3,3.45) {预测};
+\draw[flow,draw=hot] (152.7,3.45)--(159.8,3.45);
+\node[anchor=west,text=hot] at (160.9,3.45) {预测残差};
+\draw[divider] (65.15,1)--(65.15,67.6);
+\foreach \yy/\im/\letter/\label/\kcal in {18.5/1563996251/a/花椰菜 158 g/39.5,43.1/1563996279/b/{+ 胡萝卜 118.3 g}/98.5}{
+ \phot{15.1}{\yy}{29}{d\im}
+ \node[iv,anchor=north west,font=\sz{8.5}] at (1.45,{\yy-10.05}) {$I_\letter$};
+ \node[font=\sz{8.1}] at (46.9,{\yy-3.6}) {\label};
+ \node[font=\sz{11.8}\bfseries,text=green] at (46.9,{\yy+3.05}) {\kcal};
+}
+\draw[flow,draw=green,line width=.75pt] (46.9,25.2)--(46.9,34.6);
+\node[font=\sz{9.3}\bfseries,text=green] at (31.7,62.4) {标注增量\qquad $98.5-39.5=\mathbf{59.0}$};
+\foreach \base/\pv/\name/\inc/\gap/\col in {69/118.5/{甲\enspace 两次都高估 20}/59/0/green,125/78.5/{乙\enspace 先高估 20，再低估 20}/19/40/hot}{
+\begin{scope}[shift={(\base,0)}]
+\node[capfont] at (27,11.2) {\name};
+\def\L{13}\def\R{41}
+\foreach \xx in {\L,\R}{\draw[light,line width=.53pt] (\xx,15.7)--(\xx,43.5);}
+\begin{scope}[shift={(0,55.3)},yscale=-.32]
+\draw[green,dash pattern=on 1.42mm off .88mm,line width=.99pt] (\L,39.5)--(\R,98.5);
+\draw[cool,line width=1.07pt] (\L,59.5)--(\R,\pv);
+\foreach \x/\first/\second in {\L/39.5/59.5,\R/98.5/\pv}{
+\draw[flow,draw=hot,line width=.67pt,shorten <=1.1mm,shorten >=1.16mm] (\x,\first)--(\x,\second);}
+\foreach \xx/\v/\side in {\L/39.5/east,\R/98.5/west}{
+\node[anchor=\side,inner sep=1.65mm,text=green,font=\sz{8.5}] at (\xx,\v){\v};
+\node[fill=green,circle,minimum size=1.95mm] at (\xx,\v){};}
+\foreach \xx/\v/\side in {\L/59.5/east,\R/\pv/west}{
+\node[anchor=\side,inner sep=1.65mm,text=cool,font=\sz{8.5}\bfseries] at (\xx,\v){\v};
+\node[fill=cool,minimum size=1.86mm] at (\xx,\v){};}
+\end{scope}
+\node[mini] at (\L,47.35) {餐 $a$};
+\node[mini] at (\R,47.35) {餐 $b$};
+\node[font=\sz{8.3}] at (27,53) {单盘 MAE 20\qquad 预测增量 +\inc};
+\fill[fill=\col!8,rounded corners=1.15mm] (1.5,57.4) rectangle (52.5,67.3);
+\node[font=\sz{9.5}\bfseries,text=\col] at (27,62.35) {增量绝对误差\quad \gap};
+\end{scope}}
+\done
+\end{document}

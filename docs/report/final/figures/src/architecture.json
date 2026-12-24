@@ -1,0 +1,391 @@
+{
+  "version": "1.0",
+  "figure": {
+    "title": "FoodLens | Paired difference supervision",
+    "target": "paper",
+    "width_mm": 178,
+    "direction": "LR",
+    "theme": "paper-light",
+    "detail_node": "f_a"
+  },
+  "metadata": {
+    "mode": "paper-overview",
+    "source_framework": "PyTorch",
+    "source_files": [
+      "foodlens_engineering/scripts/loop_quantity.py",
+      "foodlens_engineering/scripts/loop_meal.py"
+    ],
+    "revision": "08e5a681a2de306d062fd7713af1f144d8927b0d",
+    "unresolved": [],
+    "publication_view": {
+      "focus": "Paired loss at training, single-image QuantityNet at inference.",
+      "compression": [
+        "Each f shares the same weights. Its f_a detail applies identically to f_b.",
+        "Group branch auxiliary regressions and auxiliary food-presence BCE into single loss. The six-dimensional prediction is standardized. Actual kcal labels are examples in original units.",
+        "Calculate the two differences separately. Diagram traces only the quantity component of the meal system."
+      ]
+    }
+  },
+  "panels": [
+    {
+      "id": "overall",
+      "label": "(a)",
+      "title": "Training",
+      "node_ids": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "I_a",
+      "label": "Image a",
+      "role": "input",
+      "kind": "data",
+      "panel": "overall"
+    },
+    {
+      "id": "f_a",
+      "label": "QuantityNet",
+      "role": "backbone",
+      "kind": "module",
+      "panel": "overall",
+      "shared": true,
+      "detail": {
+        "label": "(b)",
+        "title": "QuantityNet",
+        "direction": "LR",
+        "nodes": [
+          {
+            "id": "rgb",
+            "label": "Input RGB",
+            "role": "input",
+            "kind": "data"
+          },
+          {
+            "id": "features",
+            "label": "Vision features",
+            "role": "backbone",
+            "kind": "module"
+          },
+          {
+            "id": "patch",
+            "label": "Patch projection 64 x 320",
+            "role": "representation",
+            "kind": "module"
+          },
+          {
+            "id": "global_z",
+            "label": "Global projection 320",
+            "role": "representation",
+            "kind": "module"
+          },
+          {
+            "id": "context",
+            "label": "0.35 C(z)",
+            "role": "operator",
+            "kind": "module"
+          },
+          {
+            "id": "add",
+            "label": "+",
+            "role": "fusion",
+            "kind": "merge"
+          },
+          {
+            "id": "density",
+            "label": "Softplus of density MLP",
+            "role": "head",
+            "kind": "module"
+          },
+          {
+            "id": "region",
+            "label": "Mean minus mu over s",
+            "role": "operator",
+            "kind": "operator"
+          },
+          {
+            "id": "pool",
+            "label": "Mean",
+            "role": "operator",
+            "kind": "operator"
+          },
+          {
+            "id": "concat",
+            "label": "Concatenate",
+            "role": "fusion",
+            "kind": "merge"
+          },
+          {
+            "id": "direct",
+            "label": "Direct MLP",
+            "role": "head",
+            "kind": "module"
+          },
+          {
+            "id": "fusion",
+            "label": "0.55u + 0.45v",
+            "role": "output",
+            "kind": "merge"
+          }
+        ],
+        "edges": [
+          {
+            "from": "rgb",
+            "to": "features",
+            "type": "main"
+          },
+          {
+            "from": "features",
+            "to": "patch",
+            "type": "main"
+          },
+          {
+            "from": "features",
+            "to": "global_z",
+            "type": "main"
+          },
+          {
+            "from": "global_z",
+            "to": "context",
+            "type": "main"
+          },
+          {
+            "from": "context",
+            "to": "add",
+            "type": "main"
+          },
+          {
+            "from": "patch",
+            "to": "add",
+            "type": "main"
+          },
+          {
+            "from": "add",
+            "to": "density",
+            "type": "main"
+          },
+          {
+            "from": "density",
+            "to": "region",
+            "type": "main"
+          },
+          {
+            "from": "patch",
+            "to": "pool",
+            "type": "main"
+          },
+          {
+            "from": "pool",
+            "to": "concat",
+            "type": "main"
+          },
+          {
+            "from": "global_z",
+            "to": "concat",
+            "type": "main"
+          },
+          {
+            "from": "concat",
+            "to": "direct",
+            "type": "main"
+          },
+          {
+            "from": "region",
+            "to": "fusion",
+            "type": "main"
+          },
+          {
+            "from": "direct",
+            "to": "fusion",
+            "type": "main"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p_a",
+      "label": "Prediction a",
+      "role": "output",
+      "kind": "output",
+      "panel": "overall",
+      "shape": "6"
+    },
+    {
+      "id": "y_a",
+      "label": "Target a",
+      "role": "input",
+      "kind": "data",
+      "panel": "overall",
+      "shape": "6"
+    },
+    {
+      "id": "L_a",
+      "label": "Single loss a",
+      "role": "training",
+      "kind": "loss",
+      "panel": "overall"
+    },
+    {
+      "id": "I_b",
+      "label": "Image b",
+      "role": "input",
+      "kind": "data",
+      "panel": "overall"
+    },
+    {
+      "id": "f_b",
+      "label": "QuantityNet",
+      "role": "backbone",
+      "kind": "module",
+      "panel": "overall",
+      "shared": true
+    },
+    {
+      "id": "p_b",
+      "label": "Prediction b",
+      "role": "output",
+      "kind": "output",
+      "panel": "overall",
+      "shape": "6"
+    },
+    {
+      "id": "y_b",
+      "label": "Target b",
+      "role": "input",
+      "kind": "data",
+      "panel": "overall",
+      "shape": "6"
+    },
+    {
+      "id": "L_b",
+      "label": "Single loss b",
+      "role": "training",
+      "kind": "loss",
+      "panel": "overall"
+    },
+    {
+      "id": "dp",
+      "label": "Difference p",
+      "role": "operator",
+      "kind": "operator",
+      "panel": "overall"
+    },
+    {
+      "id": "dy",
+      "label": "Difference y",
+      "role": "operator",
+      "kind": "operator",
+      "panel": "overall"
+    },
+    {
+      "id": "delta",
+      "label": "Smooth L1 beta 0.25",
+      "role": "novel",
+      "kind": "loss",
+      "panel": "overall"
+    },
+    {
+      "id": "loss",
+      "label": "Mean single + 0.6 mean pair",
+      "role": "training",
+      "kind": "loss",
+      "panel": "overall"
+    }
+  ],
+  "edges": [
+    {
+      "from": "I_a",
+      "to": "f_a",
+      "type": "main"
+    },
+    {
+      "from": "f_a",
+      "to": "p_a",
+      "type": "main"
+    },
+    {
+      "from": "p_a",
+      "to": "L_a",
+      "type": "training"
+    },
+    {
+      "from": "y_a",
+      "to": "L_a",
+      "type": "training"
+    },
+    {
+      "from": "f_a",
+      "to": "L_a",
+      "type": "training"
+    },
+    {
+      "from": "I_b",
+      "to": "f_b",
+      "type": "main"
+    },
+    {
+      "from": "f_b",
+      "to": "p_b",
+      "type": "main"
+    },
+    {
+      "from": "p_b",
+      "to": "L_b",
+      "type": "training"
+    },
+    {
+      "from": "y_b",
+      "to": "L_b",
+      "type": "training"
+    },
+    {
+      "from": "f_b",
+      "to": "L_b",
+      "type": "training"
+    },
+    {
+      "from": "p_a",
+      "to": "dp",
+      "type": "training"
+    },
+    {
+      "from": "p_b",
+      "to": "dp",
+      "type": "training"
+    },
+    {
+      "from": "dp",
+      "to": "delta",
+      "type": "training"
+    },
+    {
+      "from": "y_a",
+      "to": "dy",
+      "type": "training"
+    },
+    {
+      "from": "y_b",
+      "to": "dy",
+      "type": "training"
+    },
+    {
+      "from": "dy",
+      "to": "delta",
+      "type": "training"
+    },
+    {
+      "from": "L_a",
+      "to": "loss",
+      "type": "training"
+    },
+    {
+      "from": "L_b",
+      "to": "loss",
+      "type": "training"
+    },
+    {
+      "from": "delta",
+      "to": "loss",
+      "type": "training"
+    }
+  ]
+}

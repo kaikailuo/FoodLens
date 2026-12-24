@@ -1,0 +1,212 @@
+{
+  "split": "val",
+  "base_code": "5bde27d",
+  "recorded_utc": "2026-12-23T10:27:30.703988+00:00",
+  "selection": "Caption CIDEr-D and all four scores. Meals prioritize F1, union mass error and five meal totals. Judges are not a selector.",
+  "data": {
+    "caption": "9d85e824a84a87e3c790dec34e8df8064586d1d368b3dc6d8a0ffc7d8d417485",
+    "caption_train": "db60ca92b4d5191d3b49b4954bbc7e8fac22298a4375c2fc7f62c5dcf0072840",
+    "train": "29a3742405361c00f8f8908bec7c5944a762b3e5529e5fd9e84d6bc95265c856",
+    "val": "d0ea314b21c6d97dd3a592f444ac9143024cc91a131facc9343bf42bea086ccc"
+  },
+  "results": {
+    "ce": {
+      "prediction": "length-reg-paired-ce-1.0/beam-0.jsonl",
+      "prediction_sha256": "bf5538c8b50a9ffd1dbd8753e03718a150324bc7ab6ad0300af98e23fb4d61cd",
+      "metrics": "length-reg-paired-ce-1.0/top.json",
+      "metrics_sha256": "11fbd13692a3a7ccd38f89328cd0bd4be1f660b7ee8138050cb66d4beb67b741",
+      "n": 1993,
+      "scores": {
+        "BLEU-4": 0.1036711775805308,
+        "METEOR": 0.17701864237209936,
+        "ROUGE-L": 0.36356472291180897,
+        "CIDEr-D": 0.9870913734811091
+      }
+    },
+    "ce_reranked": {
+      "prediction": "phrases/length-reg-paired-ce-1.0/balanced.jsonl",
+      "prediction_sha256": "15f670169050ec6ad4c3253f85e09689f0af324313e26be94bc479b075fcca62",
+      "metrics": "phrases/length-reg-paired-ce-1.0/balanced.json",
+      "metrics_sha256": "d0a39c7322c1428ba061707f3367b50d56ea2a43866ef61d7223b233336e0dae",
+      "n": 1993,
+      "scores": {
+        "BLEU-4": 0.10591447980985001,
+        "METEOR": 0.18186141508170275,
+        "ROUGE-L": 0.3684827757783084,
+        "CIDEr-D": 1.0067226783052143
+      }
+    },
+    "matched_ce": {
+      "prediction": "decoded-ce/beam-0.jsonl",
+      "prediction_sha256": "cbd7973f85f662cc570653b9300877767e63510bdb3ba034503b86882543954b",
+      "metrics": "decoded-ce/top.json",
+      "metrics_sha256": "63b520f302dbd1f055180f6b429e7a307af6d080be00ea36cff1c595529f7ba8",
+      "n": 1993,
+      "scores": {
+        "BLEU-4": 0.10248800557842531,
+        "METEOR": 0.17367484775938022,
+        "ROUGE-L": 0.3627361872950117,
+        "CIDEr-D": 0.9604518018444715
+      }
+    },
+    "matched_scst": {
+      "prediction": "decoded-scst/beam-0.jsonl",
+      "prediction_sha256": "9e6f45ae0b3faa7e1d936cc706fc02ad684187956bee942230b4291fcaaa7ad0",
+      "metrics": "decoded-scst/top.json",
+      "metrics_sha256": "e8bc53d3bae478eb5959450e253a1ce60b2720476d6ff216e521e8e155bcf62d",
+      "n": 1993,
+      "scores": {
+        "BLEU-4": 0.1080021311552596,
+        "METEOR": 0.17828650064589852,
+        "ROUGE-L": 0.3751250126050396,
+        "CIDEr-D": 1.038429071290381
+      }
+    },
+    "caption": {
+      "prediction": "phrases/mix-new/balanced.jsonl",
+      "prediction_sha256": "99d76b3a3fbe9221bced4897036d5683f4b91d02e6fd96b12cf55cc42430c8ed",
+      "metrics": "phrases/mix-new/balanced.json",
+      "metrics_sha256": "b5d8b3e90de714c91a329e62ae22712f000aa84dd84d398d5d89b14e65e34ec5",
+      "n": 1993,
+      "scores": {
+        "BLEU-4": 0.11177825449027544,
+        "METEOR": 0.18425974245786103,
+        "ROUGE-L": 0.3802136368140424,
+        "CIDEr-D": 1.082066474943698
+      }
+    },
+    "nutrition": {
+      "prediction": "recipes2/base_recall.jsonl",
+      "prediction_sha256": "2f99785095af18271d6b9f3457c9e0a5252c5bcb76d4c68366825910eaf60cda",
+      "metrics": "recipes2/base_recall.json",
+      "metrics_sha256": "f7b26a7b6e182ad876b7a11df7694b8efee519b6c7c9f5b816a600190ac7c86d",
+      "n": 414,
+      "scores": {
+        "BLEU-4": 0.6700181922404569,
+        "METEOR": 0.4539578825057238,
+        "ROUGE-L": 0.8044817210130856,
+        "CIDEr-D": 0.9474798816248802
+      },
+      "name_micro_f1": 0.6871095968199886,
+      "name_macro_f1": 0.7375375336754167,
+      "tp": 1210,
+      "fp": 535,
+      "fn": 567,
+      "totals": {
+        "total_weight_g": {
+          "mae": 29.17632850241546,
+          "mse": 2010.8285024154588,
+          "count": 414
+        },
+        "total_calories_kcal": {
+          "mae": 54.601207729468605,
+          "mse": 6808.4561594202905,
+          "count": 414
+        },
+        "protein_g": {
+          "mae": 4.916666666666667,
+          "mse": 66.8254347826087,
+          "count": 414
+        },
+        "fat_g": {
+          "mae": 3.9693236714975844,
+          "mse": 36.61055555555556,
+          "count": 414
+        },
+        "carbohydrate_g": {
+          "mae": 4.279227053140096,
+          "mse": 46.63478260869565,
+          "count": 414
+        }
+      },
+      "weight_union": {
+        "mae": 23.807525951557093,
+        "mse": 1675.9263148788928,
+        "count": 2312
+      },
+      "weight_matched": {
+        "mae": 17.71495867768595,
+        "mse": 911.7732148760331,
+        "count": 1210
+      },
+      "schema_valid_rate": 1.0,
+      "json_valid_rate": 1.0
+    }
+  },
+  "configs": {
+    "configs/loop/ingredient.json": "f5134a5768557ad572d2a53e781177ef9178ba0f9f3f42dfbc8680755fb41195",
+    "configs/loop/integration.json": "aab63ce1c8104b578228cd54da554592a2f42038d7b90bcfb97a275f97c11c85",
+    "configs/loop/meal.json": "f2019ea7e2aacb903b1a3d31088aceeb788fdd1ef807671d0b808f9356c07fd6",
+    "configs/loop/paired.json": "1acdf7bebf3dd7031d15e09d9f9b87d0630dc0f6875d7f37ee59528d011ea168",
+    "configs/loop/quantity-control.json": "69ae3abff365fc34e2f56755a371e3c2d3134b4cee2eb60e2e2b3b2c047201a4",
+    "configs/loop/quantity.json": "236f02b06a337358a8b40f043e217537203eb91fc727b8b1a0e7c5ac0688d768",
+    "configs/loop/records.json": "9b4421a7d272696507cac25af902c68a746a329245cc940f5f9aad8cf3b35916",
+    "configs/loop/regularized.json": "0a6ebc2ed1296422eb999d264a5d72afce250d9bf81d714429e26fb68461abc0",
+    "configs/loop/second.json": "93a4153ba61942a49225d1b59984fca6d56053394965bc33cc6cffaf5ab79f71",
+    "configs/loop/wide.json": "6fb8c4141317f2a269ad18cda416b6cd6928645ce727c0458bdc0f660d57543a"
+  },
+  "upstream": {
+    "X:vit-dual/epoch-18.pt": "4fa8d34044fcf5751b93594900601ce1f6a2686c2fa916d3399183e496d81661",
+    "X:continue-scst/final.pt": "ea0c937d355b3e43e47de8ac46f0905b4a98161996e8339f98605e52e762a54e",
+    "X:cap-text/probe/categories.jsonl": "0265d94bb043fd33f4deb76efa45902760c9689375214e5a8e8790546e811058",
+    "X:nut-neural/neural_scores.json": "61c87e67dc96c71e15807e66053e4c29ccf875450cfc96eb0bdae568d960ca9c",
+    "X:nut-large/neural_scores.json": "bbd24c5141054400dba39e7f7e1a65549f8c4deef6b633cf69f6f1bb2d5952ac",
+    "R:paired/df.json": "9e7474eb2a8a7d6f8238d5c350495c16735b0597f21a2d1609cea4a67e2a571d",
+    "R:judge/sample/locked.jsonl": "87168237e7475c965b4f07173f456491667fae01b1e31d586da46f58d4b4f9c4",
+    "R:visual/hybrid/best_validation_predictions.jsonl": "7f46e1c19bbba615afca24a697b252ada3514c2f0fd3e2b40650d43f57b26795",
+    "R:nutrition/C.jsonl": "2d91cd967a9955b882ad3d9a6764b63f490cbbe28804b93a2050c67f3b58c7cf",
+    "R:nutrition/D.jsonl": "b6772ccbfc82820a222300b5bf8f90b28db95bc87501fffa6556d07388f79165",
+    "R:nutrition/E.jsonl": "feaf97ed5a38ee6cbe1dd12f36e8d7591347ed932db0f792e272d0194d165191",
+    "R:nutrition/F.jsonl": "066fcf08a073daefb1d9d51bfa0f3b771d215f28dc07bafecae38832ba8f107a"
+  },
+  "weights": {
+    "ing-local/seed-123.pt": "619fb4d103117d2f9fedb83d9712b3ccf29aa26f672758546cd639d326b94ef6",
+    "ing-local/seed-42.pt": "0eabd1bb2c073d8678a332ce75af97917336fc5f83f5d966df91761259e542b2",
+    "ing-local/seed-777.pt": "6014e97c6fce340300bc7826ffb12bca97d3a174bb76fef809cfe8babd45e662",
+    "ing-standard/seed-123.pt": "c070215d5dd029360e7a3fda83cb6ee6405d54b3882e8939ae928dbf928e9e2b",
+    "ing-standard/seed-42.pt": "9cc1278447b476daccbf1ce368dd8297908cd974a1f1838d59914c7e84be88bc",
+    "ing-standard/seed-777.pt": "84335b7aab6e890a3fd73a0c2c81c06e0ed78c6b8a6d656799532dc39406fa4e",
+    "meal-extra/seed-123.pt": "ec1ae5fcab0dc1a3929fdcba3051b617097e3e7b987db748678e26bf94287d94",
+    "meal-extra/seed-42.pt": "7ba801403e2ab9ec48226d2358e79cc19329191ea8abc9b2e69afc6c40227185",
+    "meal-extra/seed-777.pt": "49e29ad5a4cfd5ebf36ddf08cc6db4bb11b5166c213c86185d8ff148f513e13e",
+    "meal-original/seed-123.pt": "c025463ccda6377215fc5c617f1a0ef0321c5228abd9662e7e1b3e264d06efd9",
+    "meal-original/seed-42.pt": "2f7a2aaf8ee04bfb46ed3e42dcaf0d534d4cbb231d43f03d74c61879bb68afc9",
+    "meal-original/seed-777.pt": "b73a32c91ad2d4861409177a97462e104e7b30d19b1f1f7227e70fcc32e75ba8",
+    "paired-ce/final.pt": "20a3b421f314a656e612559140a6cfd816a5ecb823fc129a3f719f3d1a7232d5",
+    "paired-scst/final.pt": "44d2ded16e3448340d75a0cef3ae0cb0754aa284e5adb1d7767aa6f49c5ddc1e",
+    "quant-control/seed-123.pt": "17a3836425dd70c72cac70494433e0df30e1d338f471072f73fa31492427210f",
+    "quant-control/seed-2026.pt": "0e0a0a29df690810f1b73ad6666599d1dab4d4e04a878b6dad4c28b6d9140947",
+    "quant-control/seed-777.pt": "3c32f8e481d949453ffb23bf276350cc2a13b2a69d4b049d21fadd3c7ad4b1cf",
+    "quant-difference/seed-123.pt": "515bda88590642655e144f44f52dcf7fae505881ca21d1e83289ac580981fb4e",
+    "quant-difference/seed-2026.pt": "af267e78136e3c0c6e6f5fca2ffa5b8a0861299d331e59fdc2f5bb711ec3710e",
+    "quant-difference/seed-777.pt": "8f653e6de60501b6549ef19495dc9cfeb4fcd0d954bc24d5095b7ef4cf61def8",
+    "quant-direct/seed-123.pt": "53e5a865bb829f27be49eea4e30f5eda8e7e6ca22ec24b76f464a8498e353954",
+    "quant-direct/seed-2026.pt": "1b721185ef51da0084f5c238dbb377c78f4d2f4dfd64b809da3c5bea78782c0f",
+    "quant-direct/seed-777.pt": "33e0b8c07e7f5ba785b9ae08445b9b25e65dff695796558aa546d14008c3a1ec",
+    "reg-paired-ce/final.pt": "f7edcf2e6281519d92783579c9c4fc23248a4efa927bcbc3dce39aa246ec29d6",
+    "reg-paired-scst/final.pt": "50570281d59eb63523786e3e4bdc59c16ee508077237305c3c19f36f208de720",
+    "regularized/epoch-12.pt": "444284b417818635a415489da12ddb20576fba50af2d19097c44e12e82433571",
+    "regularized/epoch-24.pt": "5c5c39461d42692cab1514e96701c84e19a41ce1eb6d5ce97dca814313f6de64",
+    "rep-control/seed-19.pt": "2929c9c76aa52262e37d41210675a12892db9c8b8d0f9b21c6c17975272772c8",
+    "rep-control/seed-2027.pt": "143194fdc659ca693958a51696c093888c0e0195c9ae296e058f94d4f63f206f",
+    "rep-control/seed-87.pt": "0219167b0a7d9f838646c98f505562f86716831aebdb923ae195745f28406536",
+    "rep-difference/seed-19.pt": "8167893a8b5fab62421969ffdd75136b7813abc167b0b9b27b1eb5cee51af14d",
+    "rep-difference/seed-2027.pt": "92c5ed41911d60d8c6c5ea81768b25b2498f628cc5f1e8e0a2c090aeb24ad904",
+    "rep-difference/seed-87.pt": "82bc36563e79d4d434544bbefd375f7f37ef63f748b3ddcd45f25ecf47eb0709",
+    "second-ce/final.pt": "579606e3c38512b283b222d4b5e77eea69c61485b1a1700e688a15dd2cc8f7b5",
+    "second-scst/final.pt": "97eeb0fe969af969beb579e2f43b7dc2dba715c999e98378271dfc239403b923",
+    "semantic/seed-123.pt": "7a8aa8e99865370eba26070fdaec68af8513835c4d30194683be95effdcfc737",
+    "semantic/seed-42.pt": "6d12793df1790b4610a0c483a12c38e8689959c21efe89dffbc6c328a939be16",
+    "semantic/seed-777.pt": "6fc0779bdeac0fcffdd1d0359d03f30df350b462a94cfc5d96bab1da87806193",
+    "weighted/final.pt": "fff46baaeb5c767e474f2e5692d63407a8fea480258a97bb2a79ea11f6093359",
+    "wide/average.pt": "5438369b8b7ffb3aa0f28a0c6d717c0b7546d94ec73a9a6a7c508eab92c5ab3b",
+    "wide/epoch-24.pt": "e4f150fbb80a70f33ae3284d66ee4b37030e0d8c2eadd34277dd0238744d3fd7",
+    "wide/epoch-27.pt": "fae491b6565254fc8ff8959f9b1933c158f5be80721f492247f81ede0b199bfb",
+    "wide/epoch-30.pt": "4c3343a72282fa61dae369c5d57c5492acb1f530068e5861a9b887680558cd5c"
+  },
+  "judge_payload": {
+    "pair": "6c68a46aae64299a41ea1ec0bdabf8a5640580a33fccb26883b0205c80f9f8eb",
+    "negative": "03b4203b86e70b19462f8bcc7d383e87274b1dbfe78116aebcce20147ece9565",
+    "detail": "b2c593bf4ecadaf5d80e68be59d7eff630e6835463f65b1916a1a7d57f5aebf5"
+  }
+}

@@ -1,0 +1,46 @@
+% !TeX program = xelatex
+% 本机优先使用 TrueType 中文字体。缺少所需系统字体时回退到 Fandol。
+\newif\ifUseWinCJK
+\UseWinCJKtrue
+\def\CheckCJKFont#1{\IfFileExists{$WINDIR/Fonts/#1}{}{\UseWinCJKfalse}}
+\CheckCJKFont{simsun.ttc}
+\CheckCJKFont{simhei.ttf}
+\CheckCJKFont{simkai.ttf}
+\CheckCJKFont{simfang.ttf}
+\IfFileExists{$WINDIR/Fonts/msyh.ttc}{\CheckCJKFont{msyhbd.ttc}}{%
+  \CheckCJKFont{msyh.ttf}\CheckCJKFont{msyhbd.ttf}}
+\ifUseWinCJK
+  \PassOptionsToClass{fontset=windows}{ctexart}
+\else
+  \PassOptionsToClass{fontset=fandol}{ctexart}
+\fi
+\documentclass[12pt,a4paper,UTF8]{ctexart}
+\input{metadata}
+\usepackage{BUPTReport}
+\makeatletter
+\newcommand{\ReportBibControl}{\immediate\write\@auxout{\string\citation{report-bib}}}
+\makeatother
+\ExplSyntaxOn
+\NewDocumentCommand{\ReportCompactURL}{m}
+  {\group_begin:
+   \tl_set:Nn \l_tmpa_tl {#1}
+   \regex_replace_once:nnN {\A https?://(www\.)?} {} \l_tmpa_tl
+   \href{#1}{\mbox{\exp_args:NV \nolinkurl \l_tmpa_tl}}
+   \group_end:}
+\ExplSyntaxOff
+\hypersetup{pageanchor=false}
+
+\begin{document}
+\makebuptcover
+\hypersetup{pageanchor=true}
+\frontmatterbupt
+
+\setcounter{tocdepth}{1}
+\begin{center}{\heiti\zihao{3}\color{BUPTBlue} 摘\quad 要}\end{center}
+\input{../build/abstract}
+\vspace{0.4em}
+\tableofcontents
+\clearpage
+\mainmatterbupt
+\input{../build/body}
+\end{document}
