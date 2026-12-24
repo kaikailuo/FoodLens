@@ -52,7 +52,7 @@ python3.12 -m venv .venv
 
 正式 Linux/CUDA 先按硬件安装兼容的 PyTorch/Torchvision，再装可选依赖并保存 freeze；不要把 CPU 锁定文件覆盖到 GPU 环境。BF16、FP16、NF4、CUDA 确定性及显存/吞吐均须目标机器试跑。METEOR 另需 PATH 上的 Java 和 pycocoevalcap 自带 jar/英文 paraphrase 资源；缺项明确报错，没有替代分数。Linux/CUDA、Java METEOR 未在本次实测。
 
-完整测试用 `python -m unittest discover -s tests -v`。真实数据用例从项目根的 `data/annotations/` 和 `data/images/` 读取课程文件。图片解析后必须仍位于同一个数据根内。Stage 5 的四指标用例还需要 Java、pycocoevalcap 与 METEOR 资源。没有 CUDA 时 GPU 专用用例会跳过。各阶段的执行结果见[验收记录](IMPLEMENTATION_STATUS.md)。
+完整测试在 Linux 上运行 `python -m unittest discover -s tests -v`。批量调度和 Stage 5 使用 `fcntl` 文件锁，Windows 上请按上面的 `-p` 命令分别运行可移植测试。真实数据用例从项目根的 `data/annotations/` 和 `data/images/` 读取课程文件。图片解析后必须仍位于同一个数据根内。Stage 5 的四指标用例还需要 Java、pycocoevalcap 与 METEOR 资源。没有 CUDA 时 GPU 专用用例会跳过。各阶段的执行结果见[验收记录](IMPLEMENTATION_STATUS.md)。
 
 ## 数据契约与审计
 

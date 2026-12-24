@@ -79,15 +79,17 @@ Set-Location foodlens_engineering
 python -m venv .venv
 & .\.venv\Scripts\python.exe -m pip install -r requirements-lock-test-cpu.txt
 & .\.venv\Scripts\python.exe -m pip check
-& .\.venv\Scripts\python.exe -m unittest discover -s tests -v -k ModelTests
+& .\.venv\Scripts\python.exe -m unittest discover -s tests -p test_baseline.py -k ModelTests -v
 & .\.venv\Scripts\python.exe -m unittest discover -s tests -p test_engineering.py -v
 ```
 
-以上 `ModelTests` 和新增工程测试不依赖课程数据，也不下载模型权重。每条命令成功后再执行下一条；已有环境缺少 pip 或创建时 ensurepip 失败，按[工程环境说明](foodlens_engineering/README.md#环境及无数据验收)使用外部 pip 管理目标环境。完整测试还包含真实数据检查，需先按[数据说明](data/README.md)准备并校验任务二数据，然后在 `foodlens_engineering/` 执行：
+这两组测试使用合成输入。Windows 请保留 `-p` 指定的文件名，避免测试发现阶段导入使用 Linux `fcntl` 文件锁的调度模块。若创建环境时缺少 pip，可按[工程环境说明](foodlens_engineering/README.md#环境及无数据验收)配置。
 
-```powershell
-& .\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
+完整测试在 Linux 上运行。按[数据说明](data/README.md)准备真实课程标注和图片，确认 Java METEOR 可用。激活环境后在 `foodlens_engineering/` 执行以下命令。
+
+~~~bash
+python -m unittest discover -s tests -v
+~~~
 
 更多 smoke、预测和评价命令见 [工程 README](foodlens_engineering/README.md)，当前实现边界见 [IMPLEMENTATION_STATUS.md](foodlens_engineering/IMPLEMENTATION_STATUS.md)。
 

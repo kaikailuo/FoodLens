@@ -7,6 +7,21 @@
 - [多采样对照](../docs/experiments/multisample-20261223/README.md)由 `e8bcab0` 纳入共享代码。新增可选的 `samples_per_image` 与 RLOO 策略，默认保留单采样 SCST。正式测试沿用冻结方案。
 - 冻结复测阶段的历史记录为 164 项 CPU 测试通过、4 项 CUDA 测试在 RTX 4090 单独通过。集成时的测试另记，测试集合因新增多采样用例而变化。
 
+## 2026-12-24 结题集成验收
+
+测试副本中 190 个工程文件的 SHA-256 均与 `e8bcab0` 的 Git 文件一致。后续只调整文档与仓库配置。集成验收没有重跑正式训练、测试推理或外部评审。
+
+| 环境 | 执行范围 | 结果 |
+| --- | --- | --- |
+| Linux CPU，Python 3.12.3，PyTorch 2.8.0+cu128，Java METEOR | 在 `foodlens_engineering/` 执行 `python -m unittest discover -s tests -v` | 173 项中 168 项通过，5 项因无 CUDA 跳过，耗时 540.107 秒 |
+| Windows，干净检出，既有 CPU 环境 | [首页](../README.md#python-环境与验证)列出的 ModelTests 和 test_engineering | 7 项模型测试与 16 项工程测试均通过 |
+| Windows，多采样单测 | `python -m unittest discover -s tests -p test_multisample.py -v` | 4 项通过，BF16 CUDA 用例跳过 |
+| Windows，干净检出 | [结题构建与复算](../docs/report/final/README.md) | 汇总、20 个单图 MSE 和 10 行增量对照一致。报告 28 页、图册 5 页及五张单图在长边 980 像素下逐页渲染一致 |
+
+Linux 第一轮单独链接图片子目录，触发路径越界保护。改为指向完整数据根目录后重新运行全套测试，三个真实数据用例均通过。Stage 5 四指标合成用例、506 条模拟恢复和 Qwen 训练恢复用例也通过。CPU 测试把 BLAS 与 OpenMP 线程数设为 1，METEOR 超时设为 420 秒，Java 使用单核和串行 GC。Windows 直接发现全部模块会导入 Linux 专用的 `fcntl`，因此轻量测试指定文件名。
+
+在有课程标注的环境中另按[训练配对与验证复算命令](../docs/report/final/README.md#复核实验)核对数据哈希、1,159 对训练记录和 239 对验证记录。正式测试与验证归档中对应的七份结果、诊断和配置文件与报告副本一致。多采样对照的 42 行差值均与 17 行分数表相符。
+
 ## CPU 工程验证记录（2026-11-01）
 
 本文保存 2026-11-01 的历史验证范围与结果，文中的耗时、loss 和本地产物位置仅指该次运行。当前复现步骤以[工程 README](README.md)为准，实现状态变化后应另追加带日期的记录，不把历史验证等同于新环境已通过。
