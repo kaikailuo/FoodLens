@@ -18,6 +18,8 @@ class ModelConfig:
     feedforward: int = 1024
     dropout: float = 0.1
     frozen_backbone: bool = True
+    category_count: int = 0
+    ingredient_prior: bool = False
 
 
 class VisualEncoder(nn.Module):
@@ -35,6 +37,7 @@ class VisualEncoder(nn.Module):
         if self.frozen:
             self.features.requires_grad_(False)
         self.projection = nn.Linear(512, config.hidden)
+        self.category_head = nn.Linear(512, config.category_count) if config.category_count else None
         self.train(self.training)
 
     def train(self, mode=True):
@@ -77,9 +80,10 @@ class CaptionA(nn.Module):
         states, hidden = self.gru(torch.cat((embedded, conditions), -1), z.unsqueeze(0) if initial is None else initial)
         return self.output(states), states, hidden
 
-    def forward(self, images, inputs):
-        _, _, z = self.visual(images)
-        return self.decode(inputs, z)[0]
+    def forward(self, images, inputs, *, with_categories=False):
+        _, pooled, z = self.visual(images)
+        logits = self.decode(inputs, z)[0]
+        return (logits, self.visual.category_head(pooled)) if with_categories else logits
 
 
 def sinusoidal(length, dimension, *, device, dtype, offset=0):
@@ -126,14 +130,15 @@ class CaptionB(nn.Module):
                     if parameter.dim() > 1:
                         nn.init.xavier_uniform_(parameter)
 
-    def memory(self, images):
+    def memory(self, images, *, with_pooled=False):
         grid, v = self.visual.extract_features(images)
         if self.global_only:
             tokens = self.grid_projection(v).unsqueeze(1)
         else:
             tokens = self.grid_projection(grid.flatten(2).transpose(1, 2))
             tokens = tokens + grid_positions(*grid.shape[-2:], self.config.hidden, device=grid.device, dtype=grid.dtype)
-        return self.encoder(tokens)
+        encoded = self.encoder(tokens)
+        return (encoded, v) if with_pooled else encoded
 
     def decode(self, inputs, memory):
         tokens = self.embedding(inputs) * math.sqrt(self.config.hidden)
@@ -142,8 +147,10 @@ class CaptionB(nn.Module):
                               tgt_key_padding_mask=inputs.eq(0))
         return self.output(states)
 
-    def forward(self, images, inputs):
-        return self.decode(inputs, self.memory(images))
+    def forward(self, images, inputs, *, with_categories=False):
+        memory, pooled = self.memory(images, with_pooled=True)
+        logits = self.decode(inputs, memory)
+        return (logits, self.visual.category_head(pooled)) if with_categories else logits
 
     @torch.inference_mode()
     def decode_step(self, inputs, memory, cache=None):
@@ -213,6 +220,11 @@ class Hybrid(nn.Module):
         self.total_head = nn.Sequential(nn.Linear(512+c.hidden, c.hidden), nn.ReLU(),
                                         nn.Linear(c.hidden, 5), nn.Softplus())
 
+        # Image-only set prediction gives every ingredient a direct gradient,
+        # even when a wrong early class would exclude it from sorted decoding.
+        self.presence = (nn.Sequential(nn.LayerNorm(c.hidden), nn.Linear(c.hidden, vocabulary_size - 4))
+                         if c.ingredient_prior else None)
+
     initialize_regression = LegacyHybrid.initialize_regression
 
     def encode(self, images):
@@ -228,7 +240,11 @@ class Hybrid(nn.Module):
                                      device=tokens.device, dtype=tokens.dtype)
         states = self.decoder(tokens, memory, tgt_mask=causal_mask(inputs.shape[1], inputs.device),
                               tgt_key_padding_mask=inputs.eq(0))
-        return self.output(states), states
+        logits = self.output(states)
+        if self.presence is not None:
+            prior = self.presence(memory.mean(1))
+            logits = logits + F.pad(prior, (4, 0))[:, None, :]
+        return logits, states
 
     def forward(self, images, inputs, boundaries):
         memory, v, z = self.encode(images)
@@ -236,9 +252,12 @@ class Hybrid(nn.Module):
         # boundaries are input class positions 1..K, including the EOS-predicting last state.
         selected = states.gather(1, boundaries.unsqueeze(-1).expand(-1, -1, states.shape[-1]))
         conditions = z[:, None].expand(-1, boundaries.shape[1], -1)
-        return {"logits": logits, "states": states,
-                "weights": self.weight_head(torch.cat((selected, conditions), -1)).squeeze(-1),
-                "totals": self.total_head(torch.cat((v, z), -1))}
+        result = {"logits": logits, "states": states,
+                  "weights": self.weight_head(torch.cat((selected, conditions), -1)).squeeze(-1),
+                  "totals": self.total_head(torch.cat((v, z), -1))}
+        if self.presence is not None:
+            result["presence"] = self.presence(memory.mean(1))
+        return result
 
 
 def transfer_visual_backbone(source, target):

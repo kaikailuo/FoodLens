@@ -1,0 +1,107 @@
+{
+  "scope": "validation only",
+  "validation_sha256": "d0ea314b21c6d97dd3a592f444ac9143024cc91a131facc9343bf42bea086ccc",
+  "fields": [
+    "total_weight_g",
+    "total_calories_kcal",
+    "protein_g",
+    "fat_g",
+    "carbohydrate_g"
+  ],
+  "model_code": "0b9cbd9",
+  "source": "foodlens_engineering/artifacts/loop-20261223/",
+  "files": {
+    "quant-control": {
+      "config": {
+        "width": 320,
+        "lr": 0.001,
+        "epochs": 46,
+        "batch": 96,
+        "dropout": 0.3,
+        "seeds": [
+          2026,
+          123,
+          777
+        ],
+        "pair_weight": 0.0,
+        "pair_batch": 16
+      },
+      "file_sha256": "c3e6f58d5e494cf1de55241bb216c3be7418698fadb831802588d8a5a721f884",
+      "protocol_sha256": "e394926cf4a71ad0abfd920bd121edaaef6106b1e190e4e0f760c5414440020c",
+      "checkpoints": {
+        "seed-2026.pt": "0e0a0a29df690810f1b73ad6666599d1dab4d4e04a878b6dad4c28b6d9140947",
+        "seed-777.pt": "3c32f8e481d949453ffb23bf276350cc2a13b2a69d4b049d21fadd3c7ad4b1cf",
+        "seed-123.pt": "17a3836425dd70c72cac70494433e0df30e1d338f471072f73fa31492427210f"
+      }
+    },
+    "quant-difference": {
+      "config": {
+        "width": 320,
+        "lr": 0.001,
+        "epochs": 46,
+        "batch": 96,
+        "dropout": 0.3,
+        "seeds": [
+          2026,
+          123,
+          777
+        ],
+        "pair_weight": 0.6,
+        "pair_batch": 16
+      },
+      "file_sha256": "a801cea54f5f54d523edd088e28462ec8a312d9aa4744f44822b3b6cae33279c",
+      "protocol_sha256": "fb5fe76a8daec57d7e4f663d28f9c9428dbc1b5742090216c79f862190e9e208",
+      "checkpoints": {
+        "seed-2026.pt": "af267e78136e3c0c6e6f5fca2ffa5b8a0861299d331e59fdc2f5bb711ec3710e",
+        "seed-777.pt": "8f653e6de60501b6549ef19495dc9cfeb4fcd0d954bc24d5095b7ef4cf61def8",
+        "seed-123.pt": "515bda88590642655e144f44f52dcf7fae505881ca21d1e83289ac580981fb4e"
+      }
+    },
+    "rep-control": {
+      "config": {
+        "width": 320,
+        "lr": 0.001,
+        "epochs": 46,
+        "batch": 96,
+        "dropout": 0.3,
+        "seeds": [
+          19,
+          2027,
+          87
+        ],
+        "pair_weight": 0.0,
+        "pair_batch": 16
+      },
+      "file_sha256": "dca09f0e8f1ab6a33c92d2b152b5dfe289527113478c63087e32b86d069e1e9f",
+      "protocol_sha256": "5b6be073f1c05fdf7504dae9f45ff1eaca6c2b97f3aafd144cb3f53a52794116",
+      "checkpoints": {
+        "seed-19.pt": "2929c9c76aa52262e37d41210675a12892db9c8b8d0f9b21c6c17975272772c8",
+        "seed-87.pt": "0219167b0a7d9f838646c98f505562f86716831aebdb923ae195745f28406536",
+        "seed-2027.pt": "143194fdc659ca693958a51696c093888c0e0195c9ae296e058f94d4f63f206f"
+      }
+    },
+    "rep-difference": {
+      "config": {
+        "width": 320,
+        "lr": 0.001,
+        "epochs": 46,
+        "batch": 96,
+        "dropout": 0.3,
+        "seeds": [
+          19,
+          2027,
+          87
+        ],
+        "pair_weight": 0.6,
+        "pair_batch": 16
+      },
+      "file_sha256": "22ba674fc6c46dae76e8333845b08e3f38e08554eb256e79324a47a0493d8461",
+      "protocol_sha256": "c4a493963825f7557953dd03417cdfb3ff6ce8a003025b7f966b78d7657c1d4b",
+      "checkpoints": {
+        "seed-19.pt": "8167893a8b5fab62421969ffdd75136b7813abc167b0b9b27b1eb5cee51af14d",
+        "seed-87.pt": "82bc36563e79d4d434544bbefd375f7f37ef63f748b3ddcd45f25ecf47eb0709",
+        "seed-2027.pt": "92c5ed41911d60d8c6c5ea81768b25b2498f628cc5f1e8e0a2c090aeb24ad904"
+      }
+    }
+  }
+}

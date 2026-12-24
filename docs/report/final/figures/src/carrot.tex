@@ -1,0 +1,40 @@
+\input{common}
+\begin{document}
+\scene
+\path[use as bounding box] (0,0) rectangle (180,73);
+\phead{0.6}{3.1}{(a)\quad 仅新增胡萝卜的 30 对训练样本}
+\phead{98.5}{3.1}{(b)\quad 加菜前后}
+\draw[divider] (95.7,0.8)--(95.7,72);
+\begin{scope}[xshift=12mm,yshift=-60mm,x=.492mm,y=.61mm]
+\foreach \tick in {0,20,40,60,80}{
+\draw[light!80,line width=.42pt] (0,\tick)--(160,\tick);
+\node[anchor=east,micro,xshift=-1.1mm] at (0,\tick) {\tick};}
+\foreach \tick in {0,40,80,120,160}{
+\draw[draw=sub,line width=.45pt] (\tick,0)--++(0,-1.6);
+\node[micro,anchor=north,yshift=-1.8mm] at (\tick,0) {\tick};}
+\draw[draw=sub,line width=.54pt] (0,80)--(0,0)--(160,0);
+\draw[sub,line width=.55pt,dash pattern=on 1.3mm off .7mm] (0,28.4)--(160,28.4);
+\node[anchor=east,text=sub,font=\sz{7.8}] at (158,34) {中位数 28.4 kcal};
+\node[font=\sz{8.4},rotate=90] at (-19,40) {整餐热量差 (kcal)};
+\node[font=\sz{8.4}] at (80,-17.2) {新增胡萝卜重量 (g)};
+\foreach \v/\lab in {74/1,65/2}{
+\node[fill=green,circle,minimum size=1.45mm] at (11,\v) {};
+\node[anchor=west,micro] at (17,\v) {\lab\ 对记录};}
+\node[circle,draw=green,line width=.5pt,minimum size=2.85mm] at (11,65) {};
+\input{points}
+\foreach \xx/\yy/\letter in {14/5.8/A,118.3/59/B,147.9/73.7/C}{
+\coordinate (\letter) at (\xx,\yy);
+\fill[orange,draw=hot,line width=.53pt] (\xx,\yy) circle[radius=1.0mm];
+\node[font=\sz{8.8}\bfseries,text=hot,anchor=east,xshift=-1.7mm] at (\xx,\yy) {\letter};}
+\end{scope}
+\node[mini,anchor=east] at (179.3,3.1){新增克重与整餐热量差};
+\foreach \yy/\lab/\idone/\idtwo/\grams/\cal/\ly in {16.65/C/1566587958/1566588016/147.9/73.7/15,38.35/B/1563996251/1563996279/118.3/59.0/34,60.05/A/1559675101/1559675146/14.0/5.8/56.46}{
+\draw[draw=hot!78,line width=.5pt,dash pattern=on 1.1mm off .75mm,rounded corners=.8mm] ([xshift=1.5mm]\lab)--++(3.1mm,0)--(93.7,\ly)--(98.1,\ly);
+\phot{111.03}{\yy}{25.45}{d\idone}
+\draw[flow] (124.32,\yy)--(128.72,\yy);
+\phot{142.01}{\yy}{25.45}{d\idtwo}
+\node[font=\sz{8.4}\bfseries,text=hot,anchor=west] at (156.75,{\yy-5.33}) {\lab};
+\node[font=\sz{8.25},anchor=west] at (156.75,\yy) {+\grams\ g};
+\node[font=\sz{8.3}\bfseries,anchor=west,text=hot] at (156.75,{\yy+5.33}) {+\cal\ kcal};}
+\done
+\end{document}

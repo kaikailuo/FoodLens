@@ -1,12 +1,17 @@
 """Portable stdio wrapper around the standard METEOR 1.5 jar (no score reimplementation)."""
 from importlib import import_module
 from pathlib import Path
+import os
 import queue
 import subprocess
 import threading
 
 
-def meteor_score(references, predictions, timeout=120):
+def meteor_score(references, predictions, timeout=None):
+    if timeout is None:
+        timeout = int(os.environ.get("FOODLENS_METEOR_TIMEOUT", "120"))
+    if timeout < 1:
+        raise ValueError("positive METEOR timeout required")
     module = import_module("pycocoevalcap.meteor.meteor")
     folder = Path(module.__file__).parent
     jar = folder / "meteor-1.5.jar"

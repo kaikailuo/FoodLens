@@ -1,0 +1,28 @@
+\input{common}
+\begin{document}
+\scene
+\path[use as bounding box](0,0) rectangle (180,57.5);
+\phead{.55}{3.2}{(a)\quad 图像描述}
+\phead{57.9}{3.2}{(b)\quad 单图分量估计}
+\node[mini,anchor=east] at (179.5,3.2){相邻训练样本的整餐标注};
+\draw[divider] (53.9,1)--(53.9,56.7);
+\def\phratio{.674938}
+\phot{25.5}{25.1}{50}{beef}
+\def\phratio{.75}
+\phot{80.45}{25.1}{45}{d1563996251}
+\phot{157.05}{25.1}{45}{d1563996279}
+\node[mini] at (25.5,46.7) {模型生成的食材短语};
+\node[text=hot,font=\sz{10.55}\bfseries] at (25.5,53.55) {“shredded carrots”};
+\node[capfont] at (118.75,17.85){新增胡萝卜};
+\node[font=\sz{10.4}\bfseries,text=hot] at (118.75,25.2){118.3 g};
+\draw[diff,line width=.93pt] (104.7,31.45)--(132.85,31.45);
+\node[mini] at (80.45,46.7) {花椰菜 158 g};
+\node[mini] at (157.05,46.7) {花椰菜 158 g 与胡萝卜};
+\node[font=\sz{10.15}\bfseries] at (80.45,53.55){39.5 kcal};
+\node[font=\sz{10.15}\bfseries] at (157.05,53.55){98.5 kcal};
+\fill[peach,rounded corners=1mm] (104,49.6) rectangle (133.5,57.0);
+\node[font=\sz{10.15}\bfseries,text=hot] at (118.75,53.55){+59.0 kcal};
+\draw[draw=hot,line width=.66pt] (92.4,53.45)--(103.5,53.45);
+\draw[diff] (134,53.45)--(144.5,53.45);
+\done
+\end{document}

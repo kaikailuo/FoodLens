@@ -1,0 +1,107 @@
+\input{common}
+\newcommand{\tokens}[3]{\begin{scope}[shift={(#1,#2)}]
+\foreach \i in {0,...,5}{
+ \def\fc{#3!21}\def\sc{#3!75}
+ \ifnum\i=1\def\fc{orange!60}\def\sc{hot}\fi
+ \ifnum\i=5\def\fc{white}\def\sc{sub!70}\fi
+ \draw[rounded corners=.26mm,line width=.42pt,fill=\fc,draw=\sc] ({-6.72+2.30*\i},-2) rectangle ++(1.94,4);}
+\end{scope}}
+\begin{document}
+\scene
+\path[use as bounding box] (0,0) rectangle (180,107.2);
+\phead{.4}{3.4}{(a)\quad 图对训练}
+\node[capfont,text=cool] at (42,3.4) {QuantityNet};
+\node[capfont,text=cool] at (64,3.4) {预测};
+\node[capfont,text=green] at (108,3.4) {标注};
+\draw[divider] (119.2,1)--(119.2,60.8);
+\fill[paper,rounded corners=1.4mm] (53.2,28.4) rectangle (117.3,39.6);
+\foreach \meal/\lab/\y/\t in {1563996251/a/17.5/11.5,1563996279/b/50.5/56.65}{
+ \phot{13.5}{\y}{26}{d\meal}
+ \node[iv,anchor=north west,font=\sz{8.5}] at (1.3,{\y-8.95}) {$I_{\lab}$};
+ \draw[flow] (27.2,\y)--(32,\y);
+ \begin{scope}[shift={(42,\y)}]
+ \filldraw[cold,draw=cool!77,rounded corners=1.1mm,line width=.65pt] (-9.5,-7.5)--(9.5,-5.1)--(9.5,5.1)--(-9.5,7.5)--cycle;
+ \node[font=\sz{13.6},text=cool] at (0,0) {$f_\theta$};
+ \end{scope}
+ \draw[flow] (52,\y)--(56.55,\y);
+ \tokens{64}{\y}{cool}
+ \tokens{108}{\y}{green}
+ \node[font=\sz{10.6},text=cool] at (64,\t){$\hat{\mathbf y}_\lab$};
+ \node[font=\sz{10.6},text=green] at (108,\t){$\mathbf y_\lab$};
+ \draw[flow,draw=sub] (71.5,\y)--(77.65,\y);
+ \draw[flow,draw=sub] (100.5,\y)--(94.35,\y);
+ \node[font=\sz{8.45}] at (86,\y){单图损失};
+}
+\draw[dots,draw=cool] (42,24.3)--(42,43.7);
+\node[fill=white,inner sep=1.5pt,text=cool,font=\sz{8.1}] at (42,34){共享参数};
+\node[font=\sz{8.05}\bfseries,text=hot] at (13.6,34){+ 胡萝卜 118.3 g};
+\foreach \x in {64,108}{
+\draw[diff] (\x,20.3)--(\x,30.5);
+\draw[diff] (\x,47.7)--(\x,37.5);}
+\node[text=hot,font=\sz{10.1}] at (64,34) {$\hat{\mathbf y}_b-\hat{\mathbf y}_a$};
+\node[text=hot,font=\sz{10.1}] at (108,34) {$\mathbf y_b-\mathbf y_a$};
+\draw[diff] (71,34)--(75.35,34);
+\draw[diff] (101,34)--(96.65,34);
+\filldraw[fill=peach,draw=hot!78,rounded corners=1.15mm,line width=.64pt] (75.8,29.4) rectangle (96.2,38.6);
+\node[font=\sz{9.15}\bfseries,text=hot] at (86,32.3) {差值损失};
+\node[text=hot,font=\sz{7.55}] at (86,36.23) {Smooth L1};
+% Raw targets are printed in physical units. Vector subtraction itself occurs after standardization.
+\phead{122.4}{3.4}{(b)\quad 原始标注与增量}
+\draw[draw=ink,line width=.62pt] (122.5,8.45)--(179.8,8.45);
+\foreach \x/\label in {147/{餐 $a$},160/{餐 $b$},173/{$b-a$}}{
+\node[font=\sz{8.55}\bfseries] at (\x,12.25){\label};}
+\node[anchor=west,capfont] at (123.4,12.25) {目标};
+\draw[draw=light,line width=.57pt] (122.5,15.9)--(179.8,15.9);
+\fill[paper] (122.4,23.08) rectangle (179.8,30.25);
+\foreach \y/\field/\u/\v/\gap/\col in {
+19.6/重量 g/158/278/+120/ink,
+26.65/热量 kcal/39.5/98.5/+59.0/hot,
+33.7/蛋白质 g/2.8/3.9/+1.1/ink,
+40.75/脂肪 g/0.5/1.9/+1.4/ink,
+47.8/碳水 g/7.9/19.7/+11.8/ink,
+54.85/食材数/1/2/+1/ink}{
+\node[anchor=west,font=\sz{8.35},text=\col] at (123.4,\y){\field};
+\node[text=\col,font=\sz{8.65}] at (147,\y){\u};
+\node[text=\col,font=\sz{8.65}] at (160,\y){\v};
+\node[font=\sz{8.65}\bfseries,text=\col] at (173,\y){\gap};
+}
+\draw[draw=ink,line width=.62pt] (122.5,58.55)--(179.8,58.55);
+% The lower band expands a single invocation of f_theta.
+\fill[neutral,rounded corners=1.8mm] (.2,63.1) rectangle (179.8,106.6);
+\phead{2.3}{67.5}{(c)\quad 单图预测器 $f_\theta$}
+\node[font=\sz{8.25},text=sub,anchor=east] at (177.3,67.5){推理时只输入一张照片};
+\phot{14.2}{87.7}{23}{d1563996308}
+\draw[flow] (26.35,87.7)--(31,87.7);
+\draw[fill=cold,draw=cool!65,rounded corners=.92mm,line width=.65pt] (31.45,78.6)--(44.95,81.4)--(44.95,94)--(31.45,96.8)--cycle;
+\node[font=\sz{8.4}\bfseries,text=cool,align=center] at (38,87.7){视觉\\[1pt]编码};
+\draw[link] (45,87.7)--(48.5,87.7);
+\fill[ink] (48.5,87.7) circle(.39mm);
+\draw[flow,rounded corners=.63mm] (48.5,87.7)--(48.5,81.4)--(52,81.4);
+\draw[flow,rounded corners=.63mm] (48.5,87.7)--(48.5,96.4)--(52,96.4);
+\foreach \d in {2,1,0}{
+\filldraw[draw=green,fill=mint,line width=.4pt] ({52.6+\d},{75-\d}) rectangle ++(12.8,12.8);}
+\foreach \j in {1,...,7}{\draw[green!69,line width=.3pt] ({52.6+1.6*\j},75)--++(0,12.8) (52.6,{75+1.6*\j})--++(12.8,0);}
+\node[font=\sz{8.1},text=green] at (59.9,70.6) {$8\!\times\!8$ 局部 $p_k$};
+\foreach \j in {0,...,7}{\draw[line width=.42pt,draw=cool!75,fill=cold] ({52.6+1.86*\j},94.4) rectangle ++(1.56,4);}
+\node[font=\sz{8.1},text=cool] at (60,102.05) {全局 $z$};
+\draw[draw=sub,line width=.6pt,rounded corners=.55mm] (68.2,76.8)--(70,76.8)--(70,98.75)--(68.2,98.75);
+\foreach \y/\name/\op/\cl/\bg/\symbol/\w in {
+79/区域汇聚/{p_k+0.35\, C(z)}/green/mint/u/0.55,
+96.4/整图回归/{[\bar p, z]}/cool/cold/v/0.45}{
+\draw[flow] (70,\y)--(75,\y);
+\filldraw[fill=\bg,draw=\cl!74,rounded corners=.94mm,line width=.58pt] (75.45,{\y-6.5}) rectangle ++(30.3,13);
+\node[capfont,text=\cl] at (90.6,{\y-2.6}){\name};
+\node[font=\sz{9.1}] at (90.6,{\y+2.25}){$\op$};
+\draw[flow] (106.3,\y)--(111.25,\y);
+\node[font=\sz{11.2},text=\cl] at (114.65,\y){$\symbol$};
+\draw[flow,draw=\cl,rounded corners=1mm] (117.5,\y)--(134.1,\y)--(134.1,{87.7+(\y-87.7)*.42});
+\node[capfont,text=\cl] at (125,{\y-2.8}) {\w};
+}
+\draw[fill=white,draw=ink,line width=.67pt] (134.1,87.7) circle(3.35mm);
+\node[font=\sz{11.8}] at (134.1,87.7) {$+$};
+\draw[flow] (138,87.7)--(151.8,87.7);
+\tokens{159.15}{87.7}{cool}
+\node[font=\sz{11.1},text=cool] at (159.15,81.4){$\hat{\mathbf y}$};
+\node[font=\sz{8.1}] at (159.15,95.1){五项总量与食材数};
+\done
+\end{document}

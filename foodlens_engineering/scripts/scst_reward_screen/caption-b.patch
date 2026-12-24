@@ -1,0 +1,13 @@
+--- training.py
++++ training.py
+@@ -87,2 +87,2 @@
+-        if self.method != "ce" and (self.task != "caption" or self.family != "A"):
+-            raise ValueError("CE continuation/SCST protocol currently targets Caption A")
++        if self.method != "ce" and (self.task != "caption" or self.family not in {"A", "B"}):
++            raise ValueError("CE continuation/SCST protocol targets Caption A/B")
+@@ -341,2 +341,3 @@
+-        if initial["metadata"].get("model_family") != "A":
+-            raise ValueError("initialization requires Caption A checkpoint")
++        expected_family = "A" if config.task == "hybrid" else config.family
++        if initial["metadata"].get("model_family") != expected_family:
++            raise ValueError(f"initialization requires Caption {expected_family} checkpoint")

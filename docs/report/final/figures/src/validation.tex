@@ -1,0 +1,54 @@
+\input{common}
+\input{examples}
+\definecolor{markgray}{HTML}{8291A3}
+\newcommand{\ticks}[2]{
+\draw[light!64,line width=.32pt] (#1,-33.1)--(#1,33.1) (-33.1,#1)--(33.1,#1);
+\node[font=\sz{7.75},text=sub] at (#1,36.5){$#2$};
+\node[font=\sz{7.75},anchor=east,text=sub] at (-34.1,{-#1}){$#2$};
+}
+\newcommand{\sample}[3]{
+\filldraw[fill=#3!81,draw=white,line width=.25pt] (#1,#2) circle(.682mm);}
+\newcommand{\example}[4]{
+\draw[fill=#3,draw=white,line width=.65pt] (#1,#2) circle(1.87mm);
+\node[text=white,font=\sz{7.45}\bfseries] at (#1,#2){#4};}
+\newcommand{\onepair}[9]{
+\begin{scope}[shift={(0,#1)}]
+\fill[#3] (2.99,1) circle(2.08mm);
+\node[font=\sz{8.35}\bfseries,text=white] at (2.99,1) {#2};
+\node[capfont,anchor=west] at (6.45,1) {#6};
+\node[anchor=east,text=#3,font=\sz{8.2}\bfseries] at (93.8,1) {误差#9};
+\phot{14.4}{16.4}{27.6}{v#4}
+\phot{47.2}{16.4}{27.6}{v#5}
+\draw[flow] (28.7,16.4)--(32.86,16.4);
+\foreach \y/\k/\v/\col in {9/标注/gt/green,16.4/{$\lambda=0$}/zero/sub,23.8/{$\lambda=0.6$}/pair/cool}{
+\node[anchor=west,font=\sz{8.45},text=\col] at (64.3,\y){\k};
+\node[anchor=east,font=\sz{8.8}\bfseries,text=\col] at (93.8,\y){\csname #7\v\endcsname};}
+\node[anchor=west,mini] at (1,31.4){#8};
+\node[anchor=east,text=#3,font=\sz{8.65}\bfseries] at (93.8,31.4){\csname #7before\endcsname\enspace$\rightarrow$\enspace\csname #7after\endcsname\ kcal};
+\end{scope}}
+\begin{document}
+\scene
+\path[use as bounding box] (0,0) rectangle (180,85.7);
+\phead{.5}{3.2}{(a)\quad 验证集前两对记录}
+\node[mini,anchor=east] at (93.8,3.2){第一组热量增量 (kcal)};
+\draw[light,line width=.55pt] (.7,7.3)--(93.8,7.3) (.7,47.2)--(93.8,47.2);
+\onepair{10.9}{1}{hot}{1}{2}{西瓜，加薯块}{first}{新增一项，克重 94.0 g}{增加 3.84 kcal}
+\onepair{50.4}{2}{green}{4}{5}{茄子，加鸡肉等}{second}{新增三项，克重合计 46.5 g}{减少 13.38 kcal}
+\draw[divider] (97.3,.8)--(97.3,84.9);
+\phead{101.2}{3.2}{(b)\quad 239 对验证样本}
+\node[mini,anchor=east] at (177.8,3.2){负值为改善，非线性刻度};
+\begin{scope}[shift={(144,42.25)}]
+\fill[green!6] (-33.1,0) rectangle (0,33.1);
+\fill[hot!6] (0,-33.1) rectangle (33.1,0);
+\draw[light!80,line width=.38pt] (-33.1,-33.1) rectangle (33.1,33.1);
+\draw[sub,line width=.75pt] (0,-33.1)--(0,33.1) (-33.1,0)--(33.1,0);
+\input{scatter}
+\node[font=\sz{8.25}\bfseries,text=sub] at (-23.5,-28.2){50 对};
+\node[font=\sz{8.25}\bfseries,text=sub] at (23.5,28.2){47 对};
+\node[font=\sz{8.35}\bfseries,text=hot] at (18,-28.2){均增大\enspace 63 对};
+\node[font=\sz{8.35}\bfseries,text=green] at (-11.4,29.4){均减小\enspace 79 对};
+\node[font=\sz{8.35},rotate=90] at (-42.1,0) {第二组误差变化 (kcal)};
+\node[font=\sz{8.35}] at (0,41.5) {第一组误差变化 (kcal)};
+\end{scope}
+\done
+\end{document}

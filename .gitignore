@@ -55,6 +55,7 @@ runs/
 /docs/report/build/
 /docs/report/proposal/build/
 /docs/report/midterm/build/
+/docs/report/final/build/
 
 # Local configuration and OS files
 /.agents/
@@ -80,3 +81,5 @@ desktop.ini
 # Full archives stay local; curated evidence is versioned under docs/experiments.
 /reports/
 /docs/report/midterm/foodlens_midterm.pdf
+/docs/report/midterm/foodlens_midterm_v2_layout.pdf
+/docs/report/midterm/foodlens_midterm_v2_trimmed.pdf

@@ -1,0 +1,10 @@
+{
+  "fixed_old": {"weights":[0.5,0.5,0,0],"policy":{}},
+  "two_view": {"weights":[0,0,1,0],"policy":{}},
+  "four_view": {"weights":[0,0,0,1],"policy":{}},
+  "legacy": {"weights":[0,0,0.5,0.5],"policy":{"legacy":true}},
+  "combined": {"weights":[0.15,0.15,0.30,0.40],"policy":{}},
+  "count": {"weights":[0.15,0.15,0.30,0.40],"policy":{"minimum":0.88,"threshold":0.28}},
+  "recall": {"weights":[0.15,0.15,0.30,0.40],"policy":{"threshold":0.18,"minimum":0.75}},
+  "vision": {"weights":[0.15,0.15,0.30,0.40],"policy":{"vote":0.0,"portion":0.0}}
+}

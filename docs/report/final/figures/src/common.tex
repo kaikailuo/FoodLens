@@ -1,0 +1,46 @@
+\RequirePackage{fix-cm}
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{xeCJK}
+\setmainfont{Arial}
+\setCJKmainfont{Microsoft YaHei}
+\usetikzlibrary{arrows.meta,calc,positioning,backgrounds}
+\definecolor{ink}{HTML}{1E2635}
+\definecolor{sub}{HTML}{4F6170}
+\definecolor{light}{HTML}{CBD5DB}
+\definecolor{green}{HTML}{006C62}
+\definecolor{mint}{HTML}{D0EDE4}
+\definecolor{cool}{HTML}{244F91}
+\definecolor{cold}{HTML}{DFEAFA}
+\definecolor{lav}{HTML}{E5E8F8}
+\definecolor{purple}{HTML}{634A9F}
+\definecolor{hot}{HTML}{B33E08}
+\definecolor{orange}{HTML}{ED681A}
+\definecolor{peach}{HTML}{FEE5CE}
+\definecolor{neutral}{HTML}{F2F5F8}
+\definecolor{paper}{HTML}{FFF4E9}
+\newcommand{\sz}[1]{\fontsize{#1}{#1}\selectfont}
+\tikzset{every node/.style={text=ink,inner sep=0pt,outer sep=0pt,font=\sz{8.4}},
+  flow/.style={draw=ink!90,line width=.64pt,-{Latex[length=1.8mm,width=1.5mm]},line join=round},
+  diff/.style={flow,draw=hot,line width=.8pt},
+  link/.style={draw=ink,line width=.65pt,line join=round},
+  dots/.style={dashed,dash pattern=on 1.2mm off .85mm,line width=.55pt},
+  title/.style={anchor=west,font=\sz{9.3}\bfseries},
+  micro/.style={font=\sz{7.6},text=sub},
+  capfont/.style={font=\sz{8.3}\bfseries},
+  meas/.style={font=\sz{10}\bfseries},
+  divider/.style={draw=light,dash pattern=on 1.1mm off .9mm,line width=.55pt}}
+\def\phratio{.75}
+\newcommand{\phot}[4]{%
+\ifdefined\svgmode
+ \pgfmathsetmacro{\phw}{#3*72/25.4}
+ \pgfmathsetmacro{\phh}{#3*\phratio*72/25.4}
+ \node[anchor=north west] at ({#1-#3/2},{#2-#3*\phratio/2}) {\special{dvisvgm:raw <image x="{?x}" y="{?y}" width="\phw" height="\phh" xlink:href="photo-#4-here"/>}};
+\else
+ \node at (#1,#2) {\includegraphics[width=#3mm]{images/#4.png}};
+\fi}
+\newcommand{\phead}[3]{\node[title] at (#1,#2) {#3};}
+\newcommand{\scene}{\begin{tikzpicture}[x=1mm,y=-1mm,baseline]}
+\newcommand{\done}{\end{tikzpicture}}
+\newcommand{\fs}[1]{\fontsize{#1}{#1}\selectfont}
+\tikzset{mini/.style={font=\sz{7.85},text=sub}, num/.style={font=\sz{9.5}\bfseries}, iv/.style={inner sep=1.25pt,fill=white,rounded corners=.42mm}}

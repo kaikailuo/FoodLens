@@ -12,7 +12,7 @@ def _errors(values):
 
 
 def evaluate_records(truth_by_id, prediction_by_id, *, _include_subset=True):
-    tp = fp = fn = json_valid = schema_valid = truncated = 0
+    tp = fp = fn = json_valid = schema_valid = truncated = empty = all_zero = 0
     matched, union, macro, per_sample, valid_ids = [], [], [], [], []
     total_errors = {key: [] for key in TOTAL_FIELDS}
     for sample_id, truth in truth_by_id.items():
@@ -32,6 +32,9 @@ def evaluate_records(truth_by_id, prediction_by_id, *, _include_subset=True):
             if not errors:
                 schema_valid += 1
                 valid_ids.append(sample_id)
+                empty += not record["items"]
+                all_zero += (all(record[key] == 0 for key in TOTAL_FIELDS) and
+                             all(item["weight_g"] == 0 for item in record["items"]))
         except (ValueError, TypeError):
             record = {}
         if not isinstance(record, dict):
@@ -88,8 +91,17 @@ def evaluate_records(truth_by_id, prediction_by_id, *, _include_subset=True):
               "json_valid_rate": json_valid/n if n else None,
               "schema_valid_rate": schema_valid/n if n else None,
               "truncation_rate": truncated/n if n else None,
+              "empty_record_rate": empty/n if n else None,
+              "all_zero_record_rate": all_zero/n if n else None,
+              "ingredient_omission_rate": fn/(tp+fn) if tp+fn else 0.0,
+              "ingredient_hallucination_rate": fp/(tp+fp) if tp+fp else 0.0,
               "valid_subset_coverage": len(valid_ids)/n if n else None,
-              "protocol": {"failure_totals": "unparseable/missing: zero vector; Schema failure: readable finite nonnegative fields retained, other fields zero",
+              "protocol": {"name_macro_f1": "sample-averaged ingredient F1; empty/empty=1",
+                           "empty_record_rate": "Schema-valid records with items=[] / all samples; failures separate",
+                           "all_zero_record_rate": "Schema-valid records with all meal totals and item weights zero / all samples",
+                           "ingredient_omission_rate": "FN/(TP+FN); zero when no truth ingredients",
+                           "ingredient_hallucination_rate": "FP/(TP+FP); zero when no predicted ingredients; label disagreement proxy, not visual adjudication",
+                           "failure_totals": "unparseable/missing: zero vector; Schema failure: readable finite nonnegative fields retained, other fields zero",
                            "failure_items": "unparseable/missing: empty; readable names/weights retained; invalid names are FP",
                            "valid_subset": "Schema-valid JSON, including truncated but complete JSON; coverage uses all truth IDs",
                            "all_sample_mse": "end-to-end error including failure handling, not conditional numeric precision"},

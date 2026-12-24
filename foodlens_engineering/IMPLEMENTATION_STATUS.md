@@ -1,8 +1,32 @@
-# CPU 工程验证记录（2026-11-01）
+# FoodLens 实现与验证记录
+
+## 结题版本
+
+- 2026-12-23 在 RTX 4090 完成[验证集选型](../docs/experiments/validation-20261223/README.md)和[正式测试复测](../docs/experiments/loop-test-20261223/README.md)。验证、正式推理、结果归档分别对应 `0b9cbd9`、`08e5a68`、`3c4ffd5`。正式测试覆盖 4,938 张描述图和 506 张膳食图，均保留全样本分母。
+- [最终训练监督](scripts/loop_quantity.py)对 1,159 对训练记录增加差值约束。部署只需单张图。使用归档残差的[事后分析](../docs/report/final/evidence/increments/README.md)覆盖 239 对验证记录，没有新增训练或测试选型。
+- [多采样对照](../docs/experiments/multisample-20261223/README.md)由 `e8bcab0` 纳入共享代码。新增可选的 `samples_per_image` 与 RLOO 策略，默认保留单采样 SCST。正式测试沿用冻结方案。
+- 冻结复测阶段的历史记录为 164 项 CPU 测试通过、4 项 CUDA 测试在 RTX 4090 单独通过。集成时的测试另记，测试集合因新增多采样用例而变化。
+
+## 2026-12-24 结题集成验收
+
+测试副本中 190 个工程文件的 SHA-256 均与 `e8bcab0` 的 Git 文件一致。后续只调整文档与仓库配置。集成验收没有重跑正式训练、测试推理或外部评审。
+
+| 环境 | 执行范围 | 结果 |
+| --- | --- | --- |
+| Linux CPU，Python 3.12.3，PyTorch 2.8.0+cu128，Java METEOR | 在 `foodlens_engineering/` 执行 `python -m unittest discover -s tests -v` | 173 项中 168 项通过，5 项因无 CUDA 跳过，耗时 540.107 秒 |
+| Windows，干净检出，既有 CPU 环境 | [首页](../README.md#python-环境与验证)列出的 ModelTests 和 test_engineering | 7 项模型测试与 16 项工程测试均通过 |
+| Windows，多采样单测 | `python -m unittest discover -s tests -p test_multisample.py -v` | 4 项通过，BF16 CUDA 用例跳过 |
+| Windows，干净检出 | [结题构建与复算](../docs/report/final/README.md) | 汇总、20 个单图 MSE 和 10 行增量对照一致。报告 28 页、图册 5 页及五张单图在长边 980 像素下逐页渲染一致 |
+
+Linux 第一轮单独链接图片子目录，触发路径越界保护。改为指向完整数据根目录后重新运行全套测试，三个真实数据用例均通过。Stage 5 四指标合成用例、506 条模拟恢复和 Qwen 训练恢复用例也通过。CPU 测试把 BLAS 与 OpenMP 线程数设为 1，METEOR 超时设为 420 秒，Java 使用单核和串行 GC。Windows 直接发现全部模块会导入 Linux 专用的 `fcntl`，因此轻量测试指定文件名。
+
+在有课程标注的环境中另按[训练配对与验证复算命令](../docs/report/final/README.md#复核实验)核对数据哈希、1,159 对训练记录和 239 对验证记录。正式测试与验证归档中对应的七份结果、诊断和配置文件与报告副本一致。多采样对照的 42 行差值均与 17 行分数表相符。
+
+## CPU 工程验证记录（2026-11-01）
 
 本文保存 2026-11-01 的历史验证范围与结果，文中的耗时、loss 和本地产物位置仅指该次运行。当前复现步骤以[工程 README](README.md)为准，实现状态变化后应另追加带日期的记录，不把历史验证等同于新环境已通过。
 
-**当前状态请结合文末 2026-11-24 Hybrid V2 实施记录及 [Qwen 第三轮整改记录](QWEN_ROUND3.md)；11-20 Hybrid 为旧 GRU/SEP 实现，Qwen 为旧自主训练器，旧任务二文本仅含名称。** 下列历史结果及未完成项保留，不能据此判断新代码能力。
+**历史版本需结合 2026-11-24 Hybrid V2 实施记录及 [Qwen 第三轮整改记录](QWEN_ROUND3.md)；11-20 Hybrid 为旧 GRU/SEP 实现，Qwen 为旧自主训练器，旧任务二文本仅含名称。** 下列历史结果及未完成项保留，不能据此判断新代码能力。
 
 工程位于仓库的 `foodlens_engineering/`。该次未修改报告、原始 data 或已有审计文件。Python 3.12 隔离venv安装CPU torch 2.9.1+cpu / torchvision 0.24.1+cpu；无预训练权重下载，无GPU训练。
 
@@ -243,3 +267,28 @@ python -m compileall -q foodlens scripts tests
 本次报告/PDF 的暂存内容来自远程已有提交；用户自己的未提交报告改动保存在 `local-report-before-main-sync` stash，不混入合并提交。Linux/CUDA、真实数据/权重与服务等未验证范围保持不变。
 
 最终结果：全组 **76 项，71 通过、2 个缺数据错误、3 跳过**（17.460 秒，`tests-final.log`，退出码 1）。两项错误仍是旧 baseline 缺 `data/annotations/train.jsonl`；跳过为 CUDA 检查、Hybrid V2 和 Qwen 两项真实数据检查。没有代码断言失败，不能称全量通过。当前合成 CLI **21 条命令成功**（V2 只保留一条视觉迁移配置，历史 24 条记录不改写），见 `cli-acceptance.log` 和工程 `artifacts/main-merge-20261124/cli-acceptance/commands.json` / `acceptance.json`。配置、独立副本执行的配置生成器、32 条文档 CLI 参数和本地文件/锚点检查通过，见 `static-final.log`；compileall 与 pip check 通过。核心源码 SHA256 为 `8c9e12e3ad5edc66912452eec6904ccd660d31095b74bee3a578f337828c562d`，与 CLI 元数据一致。合并检查保留远程已有报告文件的原字节，不为消除其既有 CRLF/空白提示改写报告。
+
+
+## 2026-11-25 AutoDL 本地 GPU 验收
+
+在 main 基准 `31ecfc9153b7a51f64ce4160a3d2954deb4144e9` 的独立工作分支进行现场部署，无提交/推送。RTX 5090 32GB、Python 3.12.3、预装 CUDA 12.8 PyTorch/TorchVision 复用；Qwen/PEFT/Accelerate 仍用项目已验证版本。真实预训练 ResNet18 与本地固定 revision Qwen 4B 已加载，四项正式指标（含 Java METEOR）已运行。A/B/B-global/Hybrid V2/SCST 每项仅 4 次更新，Qwen 仅 2 次 Trainer 更新并恢复；不属于正式训练或结果对照。发现并修复二维 NLL 内核确定性及 SCST eval cuDNN RNN 反向兼容问题，保持原数学损失和双策略 eval 协议。详细实测、资源来源、限制和复现脚本在数据盘 `experiments/deploy-20261125-1215/`。历史 CPU 记录保留其原验证范围。
+
+2026-11-25 正式实验入口：新增 `scripts/run_experiments.py`，复用已有 CLI，支持十项实验、task1/task2/core/all、只读 dry-run、单卡文件锁、已启动 A 接续、原生/Trainer 断点恢复、产物校验跳过、RGB-only 完整测试及四指标、固定 SCST/CE 实际更新数核对、best.json Qwen 配对和 JSON/CSV 汇总。说明见 RUN_EXPERIMENTS.md。本轮仅 CPU 编排测试及 dry-run，未通过入口启动其他 GPU 实验；另行授权的正式 Caption A 已使用原配置在 screen 后台启动。当前模型与训练器源码未改动，保留上一轮 CUDA 修复。
+
+
+## 2026-12-01 Prompt Validation 第一阶段
+
+新增稳定 Prompt ID 和推理传递，默认 P0；P1-Core-v1 为未验证候选。训练 Prompt/配置/数据/LoRA 权重保持原状。预测协议记录完整 Prompt、模型 revision、adapter 实际路径、划分和生成环境，独占创建防覆盖。统一指标补充空/全零记录及遗漏/幻觉率。414 条 Validation RGB-only 清单及图片哈希已准备，四组正式推理未启动。新增 mock 测试 6/6、原 JSON 协议 4/4、编排回归 11/11 通过；详见 [阶段交付](PROMPT_VALIDATION_STAGE1.md)。
+
+
+## 2026-12-02 第二轮 Prompt 消融与并行推理
+
+只扩展Prompt ID，保留P0/P1原文及训练P0。12项CPU回归通过；固定六次预测比较并行度1/2/3，预测完全一致，三进程实测2.05倍加速；batch=2无法保持有效Token/JSON/指标一致，因此保持逐图片API。三候选同48张筛选：P2/P3通过，P4因Schema合法率64.58%失败；按预设规则选择P2，冻结原文并行补366，复用48合并414。完整Micro-F1从P0的11.30%升至P2的23.99%，有Precision、幻觉代理率和碳水MAE代价；仅保留研究候选，P0默认不变。补充旧四组414的状态转移、名称变化、P0 LoRA配对Bootstrap和Prompt×LoRA交互；未作内部机制解释。无新LoRA、Test或知识编辑启发实验。参见 [第二轮说明](PROMPT_DIAGNOSTICS_ROUND2.md) 和本地阶段REPORT.md。
+
+## 2026-12-02 P2训练及六组Validation矩阵
+
+实现独立训练/Validation生成Prompt参数，默认P0；冻结本轮P2训练、P2 loss、P0生成选模，旧Adapter加载协议与严格恢复门禁保留。24项CPU/tiny Trainer/历史P0回归及全部2752条完整监督序列审计通过。六组评价、配对Bootstrap、loss图及报告流水线已做离线夹具自检（非L1实验结果）。正式任务包含GPU训练、E/F调度和最终授权关机；状态见 [阶段说明](PROMPT_MATRIX_STAGE4.md) 中的status.json，不能把工程检查通过当作真实模型训练已完成。
+
+## 2026-12-02 Stage5正式Test工程准备
+
+新增独立prepare/execute入口，复用现有qwen-predict、Stage4全局三worker方式、统一评价及Stage1–4配对统计函数。历史A/C的506张预测经原执行命令/输入输出哈希、同指纹源码快照、固定P0和Adapter/Processor协议核验可复用；新增推理队列仅B/D/E/F共2024条。恢复12个实际诊断Test ID（含E4交换图片），补充494张共享预测。新增16项CPU合成/mock测试通过，包含506全流程和安全恢复，未调用真实模型。Stage5仅使用分块哈希处理无卡2GiB内存限制，未改模型核心、Prompt或指标。详情见STAGE5_TEST_PREPARATION.md；正式Test尚未运行，无关机/重启配置。

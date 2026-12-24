@@ -1,0 +1,1 @@
+{"steps": 300, "batch": 32, "seed": 42, "lr": 0.000019, "samples": 2, "rollout_limit": 40, "ce_mix": 0.30}

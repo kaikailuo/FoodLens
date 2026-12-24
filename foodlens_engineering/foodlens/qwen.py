@@ -9,7 +9,7 @@ import torch
 from PIL import Image
 from torch.utils.data import Dataset
 from .data import read_jsonl, safe_image_path
-from .extensions import qwen_messages
+from .extensions import qwen_messages, get_nutrition_prompt
 from .runtime import reject_secrets, require
 from .schema import validate_record, strict_loads
 
@@ -223,8 +223,9 @@ def answer_labels(input_ids, attention_mask, prompt_ids, *, end_id, forbidden_id
 
 
 class QwenCollator:
-    def __init__(self, processor, max_length=4096):
+    def __init__(self, processor, max_length=4096, *, prompt_id="P0"):
         self.processor, self.max_length = processor, max_length
+        self.prompt_id, self.prompt_text = prompt_id, get_nutrition_prompt(prompt_id)
 
     def __call__(self, samples):
         conversations, prefixes = [], []
@@ -238,10 +239,10 @@ class QwenCollator:
             image = sample["image"]
             if not isinstance(image, Image.Image) or image.mode != "RGB":
                 raise ValueError("Qwen collator requires RGB PIL images")
-            prompt = self.processor.apply_chat_template(qwen_messages(image), tokenize=True,
+            prompt = self.processor.apply_chat_template(qwen_messages(image, instruction=self.prompt_text), tokenize=True,
                 add_generation_prompt=True, return_dict=True, return_tensors="pt")
             prefixes.append(prompt["input_ids"][0])
-            conversations.append(qwen_messages(image, training_target=sample["target"]))
+            conversations.append(qwen_messages(image, training_target=sample["target"], instruction=self.prompt_text))
         batch = self.processor.apply_chat_template(conversations, tokenize=True, add_generation_prompt=False,
             padding=True, truncation=False, return_dict=True, return_tensors="pt")
         if int(batch["attention_mask"].sum(1).max()) > self.max_length:

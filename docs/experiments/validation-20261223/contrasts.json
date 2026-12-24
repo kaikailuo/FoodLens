@@ -1,0 +1,1088 @@
+{
+  "alternative": {
+    "n": 414,
+    "paired_bootstrap": 5000,
+    "seed": 42,
+    "metric_files": [
+      "6edb3326b23a6d4990bfeb2cc796238637ea05e1e29a42e9ca6032ae2e8191c9",
+      "9e8dea59b8d3f883cdec8fde306849376c055fc76bc61c8497f9a38d5dd9c7f3"
+    ],
+    "metrics": {
+      "BLEU-4": {
+        "baseline": 0.6625874951255227,
+        "proposed": 0.6713214829338549,
+        "delta": 0.008733987808332122,
+        "relative": 0.013181636949966173,
+        "interval": null
+      },
+      "METEOR": {
+        "baseline": 0.45072578969925714,
+        "proposed": 0.45506985073073997,
+        "delta": 0.0043440610314828265,
+        "relative": 0.00963792427848729,
+        "interval": null
+      },
+      "ROUGE-L": {
+        "baseline": 0.8020632069064327,
+        "proposed": 0.8043226382293611,
+        "delta": 0.0022594313229283847,
+        "relative": 0.0028170240243821157,
+        "interval": null
+      },
+      "CIDEr-D": {
+        "baseline": 0.8592565800947373,
+        "proposed": 0.9359005653572346,
+        "delta": 0.07664398526249738,
+        "relative": 0.08919801958810371,
+        "interval": [
+          -0.020428865694880054,
+          0.17190998735242463
+        ],
+        "block10_interval": [
+          -0.019572341256651884,
+          0.17791640327961072
+        ]
+      },
+      "name_micro_precision": {
+        "baseline": 0.6841186736474695,
+        "proposed": 0.6883852691218131,
+        "delta": 0.004266595474343604,
+        "relative": 0.006236630629588993,
+        "interval": null
+      },
+      "name_micro_recall": {
+        "baseline": 0.6617895329206528,
+        "proposed": 0.6837366347777153,
+        "delta": 0.0219471018570625,
+        "relative": 0.03316326530612251,
+        "interval": null
+      },
+      "name_micro_f1": {
+        "baseline": 0.6727688787185355,
+        "proposed": 0.6860530773574252,
+        "delta": 0.013284198638889633,
+        "relative": 0.01974556056188697,
+        "interval": [
+          0.005388481454455144,
+          0.021195947279058328
+        ],
+        "block10_interval": [
+          0.004580101850823415,
+          0.0216719941611388
+        ]
+      },
+      "name_macro_f1": {
+        "baseline": 0.7235252636001952,
+        "proposed": 0.7377336274508394,
+        "delta": 0.014208363850644168,
+        "relative": 0.01963768864122955,
+        "interval": null
+      },
+      "schema_valid_rate": {
+        "baseline": 1.0,
+        "proposed": 1.0,
+        "delta": 0.0,
+        "relative": 0.0,
+        "interval": null
+      },
+      "json_valid_rate": {
+        "baseline": 1.0,
+        "proposed": 1.0,
+        "delta": 0.0,
+        "relative": 0.0,
+        "interval": null
+      },
+      "truncation_rate": {
+        "baseline": 0.0,
+        "proposed": 0.0,
+        "delta": 0.0,
+        "relative": null,
+        "interval": null
+      },
+      "weight_matched.mae": {
+        "baseline": 19.263520408163266,
+        "proposed": 17.46551440329218,
+        "delta": -1.7980060048710875,
+        "relative": -0.0933373530265605,
+        "interval": null
+      },
+      "weight_union.mae": {
+        "baseline": 25.551853448275864,
+        "proposed": 23.756080790717665,
+        "delta": -1.7957726575581994,
+        "relative": -0.07027954591213308,
+        "interval": null
+      },
+      "total_weight_g.mae": {
+        "baseline": 31.693236714975846,
+        "proposed": 29.17632850241546,
+        "delta": -2.516908212560388,
+        "relative": -0.07941467875924095,
+        "interval": null
+      },
+      "total_calories_kcal.mae": {
+        "baseline": 59.632125603864736,
+        "proposed": 54.601207729468605,
+        "delta": -5.030917874396131,
+        "relative": -0.08436589880790832,
+        "interval": null
+      },
+      "protein_g.mae": {
+        "baseline": 5.256763285024155,
+        "proposed": 4.916666666666667,
+        "delta": -0.34009661835748783,
+        "relative": -0.06469696273491704,
+        "interval": null
+      },
+      "fat_g.mae": {
+        "baseline": 4.226086956521739,
+        "proposed": 3.9693236714975844,
+        "delta": -0.25676328502415435,
+        "relative": -0.060756744398719656,
+        "interval": null
+      },
+      "carbohydrate_g.mae": {
+        "baseline": 4.667632850241546,
+        "proposed": 4.279227053140096,
+        "delta": -0.3884057971014494,
+        "relative": -0.08321258538604846,
+        "interval": null
+      },
+      "weight_matched.mse": {
+        "baseline": 977.5635119047619,
+        "proposed": 868.509366255144,
+        "delta": -109.05414564961791,
+        "relative": -0.11155709508544177,
+        "interval": [
+          -182.52500683855538,
+          -35.849745024936404
+        ],
+        "block10_interval": [
+          -184.27293032883006,
+          -36.64265383572777
+        ]
+      },
+      "weight_union.mse": {
+        "baseline": 1802.8034094827588,
+        "proposed": 1669.6730812204555,
+        "delta": -133.13032826230324,
+        "relative": -0.07384628160898563,
+        "interval": [
+          -215.80098452040335,
+          -59.51795446135182
+        ],
+        "block10_interval": [
+          -217.66141350614276,
+          -56.000176427350446
+        ]
+      },
+      "total_weight_g.mse": {
+        "baseline": 2200.9106280193237,
+        "proposed": 2010.8285024154588,
+        "delta": -190.08212560386482,
+        "relative": -0.08636521773486384,
+        "interval": [
+          -331.6716183574878,
+          -40.679830917874256
+        ],
+        "block10_interval": [
+          -368.7444444444446,
+          -0.3665458937202232
+        ]
+      },
+      "total_calories_kcal.mse": {
+        "baseline": 7535.856642512077,
+        "proposed": 6808.4561594202905,
+        "delta": -727.4004830917866,
+        "relative": -0.09652525487126407,
+        "interval": [
+          -1119.043287439614,
+          -344.49302415459033
+        ],
+        "block10_interval": [
+          -1296.2992192028944,
+          -137.13118840579864
+        ]
+      },
+      "protein_g.mse": {
+        "baseline": 70.44702898550725,
+        "proposed": 66.8254347826087,
+        "delta": -3.6215942028985495,
+        "relative": -0.05140875711938972,
+        "interval": [
+          -8.06049637681159,
+          0.7891171497584941
+        ],
+        "block10_interval": [
+          -9.68947222222223,
+          2.795702294685946
+        ]
+      },
+      "fat_g.mse": {
+        "baseline": 40.61574879227053,
+        "proposed": 36.61055555555556,
+        "delta": -4.005193236714973,
+        "relative": -0.09861182806697855,
+        "interval": [
+          -6.241452294685985,
+          -2.065398550724643
+        ],
+        "block10_interval": [
+          -6.708698671497565,
+          -1.5614480676328453
+        ]
+      },
+      "carbohydrate_g.mse": {
+        "baseline": 48.95864734299517,
+        "proposed": 46.63478260869565,
+        "delta": -2.3238647342995193,
+        "relative": -0.04746586885905886,
+        "interval": [
+          -6.562985507246376,
+          2.2493146135265665
+        ],
+        "block10_interval": [
+          -8.3787198067633,
+          4.187911835748748
+        ]
+      }
+    }
+  },
+  "ce_ranked": {
+    "n": 1993,
+    "paired_bootstrap": 5000,
+    "seed": 42,
+    "metric_files": [
+      "c022db5625c5612882555febe1029b0cc338ca64ee4fff23210b58449fada3ef",
+      "d0a39c7322c1428ba061707f3367b50d56ea2a43866ef61d7223b233336e0dae"
+    ],
+    "metrics": {
+      "BLEU-4": {
+        "baseline": 0.10182481731806076,
+        "proposed": 0.10591447980985001,
+        "delta": 0.004089662491789256,
+        "relative": 0.040163710571802506,
+        "interval": null
+      },
+      "METEOR": {
+        "baseline": 0.1736061487753933,
+        "proposed": 0.18186141508170275,
+        "delta": 0.008255266306309461,
+        "relative": 0.04755169309694146,
+        "interval": null
+      },
+      "ROUGE-L": {
+        "baseline": 0.36333037763845394,
+        "proposed": 0.3684827757783084,
+        "delta": 0.005152398139854464,
+        "relative": 0.014181027673335804,
+        "interval": null
+      },
+      "CIDEr-D": {
+        "baseline": 0.9594877881413886,
+        "proposed": 1.0067226783052143,
+        "delta": 0.04723489016382576,
+        "relative": 0.04922927706596856,
+        "interval": [
+          0.017461054433791263,
+          0.07610259511840853
+        ]
+      }
+    }
+  },
+  "combined": {
+    "n": 1993,
+    "paired_bootstrap": 5000,
+    "seed": 42,
+    "metric_files": [
+      "d36d23c56c16e305426438cbcab8e635ec6c7005a39935724c5c1c76e4dd1a91",
+      "b5d8b3e90de714c91a329e62ae22712f000aa84dd84d398d5d89b14e65e34ec5"
+    ],
+    "metrics": {
+      "BLEU-4": {
+        "baseline": 0.11076375624701752,
+        "proposed": 0.11177825449027544,
+        "delta": 0.0010144982432579164,
+        "relative": 0.00915911736502917,
+        "interval": null
+      },
+      "METEOR": {
+        "baseline": 0.18249112338369516,
+        "proposed": 0.18425974245786103,
+        "delta": 0.001768619074165867,
+        "relative": 0.00969153480658493,
+        "interval": null
+      },
+      "ROUGE-L": {
+        "baseline": 0.3741730521000395,
+        "proposed": 0.3802136368140424,
+        "delta": 0.006040584714002928,
+        "relative": 0.01614382617909081,
+        "interval": null
+      },
+      "CIDEr-D": {
+        "baseline": 1.025929398349966,
+        "proposed": 1.082066474943698,
+        "delta": 0.056137076593731905,
+        "relative": 0.054718264905966145,
+        "interval": [
+          0.030742325237242,
+          0.08080155330620496
+        ]
+      }
+    }
+  },
+  "hint_ce": {
+    "n": 1993,
+    "paired_bootstrap": 5000,
+    "seed": 42,
+    "metric_files": [
+      "ce612deebc787878d482ea35a6c336dd6f5de0183351c3ffd49f1815e6d7f6d9",
+      "63b520f302dbd1f055180f6b429e7a307af6d080be00ea36cff1c595529f7ba8"
+    ],
+    "metrics": {
+      "BLEU-4": {
+        "baseline": 0.09558785883438245,
+        "proposed": 0.10248800557842531,
+        "delta": 0.006900146744042865,
+        "relative": 0.07218643484836505,
+        "interval": null
+      },
+      "METEOR": {
+        "baseline": 0.16749176000250976,
+        "proposed": 0.17367484775938022,
+        "delta": 0.006183087756870459,
+        "relative": 0.03691577279251116,
+        "interval": null
+      },
+      "ROUGE-L": {
+        "baseline": 0.3539557978504057,
+        "proposed": 0.3627361872950117,
+        "delta": 0.008780389444606018,
+        "relative": 0.024806457467090065,
+        "interval": null
+      },
+      "CIDEr-D": {
+        "baseline": 0.8712093896091441,
+        "proposed": 0.9604518018444715,
+        "delta": 0.08924241223532747,
+        "relative": 0.10243509000214614,
+        "interval": [
+          0.06055533444933902,
+          0.11900168170500243
+        ]
+      }
+    }
+  },
+  "hint_scst": {
+    "n": 1993,
+    "paired_bootstrap": 5000,
+    "seed": 42,
+    "metric_files": [
+      "de98e71e228c94c1a1dd82b207c7aa578183fd3e27683f33b00819ac36c673b2",
+      "e8bc53d3bae478eb5959450e253a1ce60b2720476d6ff216e521e8e155bcf62d"
+    ],
+    "metrics": {
+      "BLEU-4": {
+        "baseline": 0.10028399438124898,
+        "proposed": 0.1080021311552596,
+        "delta": 0.00771813677401062,
+        "relative": 0.07696279771893241,
+        "interval": null
+      },
+      "METEOR": {
+        "baseline": 0.17153190714755925,
+        "proposed": 0.17828650064589852,
+        "delta": 0.006754593498339262,
+        "relative": 0.03937805864030104,
+        "interval": null
+      },
+      "ROUGE-L": {
+        "baseline": 0.3647780159089745,
+        "proposed": 0.3751250126050396,
+        "delta": 0.010346996696065092,
+        "relative": 0.0283651871680969,
+        "interval": null
+      },
+      "CIDEr-D": {
+        "baseline": 0.9257859682435751,
+        "proposed": 1.038429071290381,
+        "delta": 0.11264310304680591,
+        "relative": 0.12167294267865747,
+        "interval": [
+          0.08494734262936741,
+          0.14053835170493503
+        ]
+      }
+    }
+  },
+  "language_add": {
+    "n": 1993,
+    "paired_bootstrap": 5000,
+    "seed": 42,
+    "metric_files": [
+      "9533eb6816d7d3acccb66352990bdf4656c050a1ce0d86e2469b2da303370c47",
+      "b5d8b3e90de714c91a329e62ae22712f000aa84dd84d398d5d89b14e65e34ec5"
+    ],
+    "metrics": {
+      "BLEU-4": {
+        "baseline": 0.1126272032442856,
+        "proposed": 0.11177825449027544,
+        "delta": -0.000848948754010162,
+        "relative": -0.007537688316461284,
+        "interval": null
+      },
+      "METEOR": {
+        "baseline": 0.18447884040062604,
+        "proposed": 0.18425974245786103,
+        "delta": -0.00021909794276500638,
+        "relative": -0.0011876589330743802,
+        "interval": null
+      },
+      "ROUGE-L": {
+        "baseline": 0.37924235796150246,
+        "proposed": 0.3802136368140424,
+        "delta": 0.0009712788525399474,
+        "relative": 0.002561103294897622,
+        "interval": null
+      },
+      "CIDEr-D": {
+        "baseline": 1.059389520108491,
+        "proposed": 1.082066474943698,
+        "delta": 0.02267695483520682,
+        "relative": 0.0214056816730493,
+        "interval": [
+          0.0066049525362112905,
+          0.038282955867711896
+        ]
+      }
+    }
+  },
+  "meal": {
+    "n": 414,
+    "paired_bootstrap": 5000,
+    "seed": 42,
+    "metric_files": [
+      "6edb3326b23a6d4990bfeb2cc796238637ea05e1e29a42e9ca6032ae2e8191c9",
+      "f7b26a7b6e182ad876b7a11df7694b8efee519b6c7c9f5b816a600190ac7c86d"
+    ],
+    "metrics": {
+      "BLEU-4": {
+        "baseline": 0.6625874951255227,
+        "proposed": 0.6700181922404569,
+        "delta": 0.007430697114934159,
+        "relative": 0.011214665488859648,
+        "interval": null
+      },
+      "METEOR": {
+        "baseline": 0.45072578969925714,
+        "proposed": 0.4539578825057238,
+        "delta": 0.0032320928064666354,
+        "relative": 0.007170862817996772,
+        "interval": null
+      },
+      "ROUGE-L": {
+        "baseline": 0.8020632069064327,
+        "proposed": 0.8044817210130856,
+        "delta": 0.002418514106652836,
+        "relative": 0.0030153659784259066,
+        "interval": null
+      },
+      "CIDEr-D": {
+        "baseline": 0.8592565800947373,
+        "proposed": 0.9474798816248802,
+        "delta": 0.0882233015301429,
+        "relative": 0.1026739900210201,
+        "interval": [
+          -0.009361488847270479,
+          0.18020867111046826
+        ],
+        "block10_interval": [
+          -0.012241140464936925,
+          0.1907158096031028
+        ]
+      },
+      "name_micro_precision": {
+        "baseline": 0.6841186736474695,
+        "proposed": 0.6934097421203438,
+        "delta": 0.009291068472874309,
+        "relative": 0.013581077129992293,
+        "interval": null
+      },
+      "name_micro_recall": {
+        "baseline": 0.6617895329206528,
+        "proposed": 0.6809229037703995,
+        "delta": 0.019133370849746756,
+        "relative": 0.028911564625850327,
+        "interval": null
+      },
+      "name_micro_f1": {
+        "baseline": 0.6727688787185355,
+        "proposed": 0.6871095968199886,
+        "delta": 0.014340718101453098,
+        "relative": 0.02131596534127552,
+        "interval": [
+          0.0066067221312914644,
+          0.022012138744022292
+        ],
+        "block10_interval": [
+          0.005857354879502558,
+          0.022258126651830187
+        ]
+      },
+      "name_macro_f1": {
+        "baseline": 0.7235252636001952,
+        "proposed": 0.7375375336754167,
+        "delta": 0.014012270075221545,
+        "relative": 0.019366663170125916,
+        "interval": null
+      },
+      "schema_valid_rate": {
+        "baseline": 1.0,
+        "proposed": 1.0,
+        "delta": 0.0,
+        "relative": 0.0,
+        "interval": null
+      },
+      "json_valid_rate": {
+        "baseline": 1.0,
+        "proposed": 1.0,
+        "delta": 0.0,
+        "relative": 0.0,
+        "interval": null
+      },
+      "truncation_rate": {
+        "baseline": 0.0,
+        "proposed": 0.0,
+        "delta": 0.0,
+        "relative": null,
+        "interval": null
+      },
+      "weight_matched.mae": {
+        "baseline": 19.263520408163266,
+        "proposed": 17.71495867768595,
+        "delta": -1.5485617304773172,
+        "relative": -0.08038830378174729,
+        "interval": null
+      },
+      "weight_union.mae": {
+        "baseline": 25.551853448275864,
+        "proposed": 23.807525951557093,
+        "delta": -1.7443274967187712,
+        "relative": -0.06826618273503253,
+        "interval": null
+      },
+      "total_weight_g.mae": {
+        "baseline": 31.693236714975846,
+        "proposed": 29.17632850241546,
+        "delta": -2.516908212560388,
+        "relative": -0.07941467875924095,
+        "interval": null
+      },
+      "total_calories_kcal.mae": {
+        "baseline": 59.632125603864736,
+        "proposed": 54.601207729468605,
+        "delta": -5.030917874396131,
+        "relative": -0.08436589880790832,
+        "interval": null
+      },
+      "protein_g.mae": {
+        "baseline": 5.256763285024155,
+        "proposed": 4.916666666666667,
+        "delta": -0.34009661835748783,
+        "relative": -0.06469696273491704,
+        "interval": null
+      },
+      "fat_g.mae": {
+        "baseline": 4.226086956521739,
+        "proposed": 3.9693236714975844,
+        "delta": -0.25676328502415435,
+        "relative": -0.060756744398719656,
+        "interval": null
+      },
+      "carbohydrate_g.mae": {
+        "baseline": 4.667632850241546,
+        "proposed": 4.279227053140096,
+        "delta": -0.3884057971014494,
+        "relative": -0.08321258538604846,
+        "interval": null
+      },
+      "weight_matched.mse": {
+        "baseline": 977.5635119047619,
+        "proposed": 911.7732148760331,
+        "delta": -65.79029702872879,
+        "relative": -0.06730027893587986,
+        "interval": [
+          -171.14301518655182,
+          69.26699165927073
+        ],
+        "block10_interval": [
+          -179.17079441108788,
+          79.86619999929063
+        ]
+      },
+      "weight_union.mse": {
+        "baseline": 1802.8034094827588,
+        "proposed": 1675.9263148788928,
+        "delta": -126.877094603866,
+        "relative": -0.07037766510563025,
+        "interval": [
+          -207.26398341146216,
+          -52.70296055059057
+        ],
+        "block10_interval": [
+          -209.70105403540373,
+          -52.82169212162864
+        ]
+      },
+      "total_weight_g.mse": {
+        "baseline": 2200.9106280193237,
+        "proposed": 2010.8285024154588,
+        "delta": -190.08212560386482,
+        "relative": -0.08636521773486384,
+        "interval": [
+          -331.6716183574878,
+          -40.679830917874256
+        ],
+        "block10_interval": [
+          -368.7444444444446,
+          -0.3665458937202232
+        ]
+      },
+      "total_calories_kcal.mse": {
+        "baseline": 7535.856642512077,
+        "proposed": 6808.4561594202905,
+        "delta": -727.4004830917866,
+        "relative": -0.09652525487126407,
+        "interval": [
+          -1119.043287439614,
+          -344.49302415459033
+        ],
+        "block10_interval": [
+          -1296.2992192028944,
+          -137.13118840579864
+        ]
+      },
+      "protein_g.mse": {
+        "baseline": 70.44702898550725,
+        "proposed": 66.8254347826087,
+        "delta": -3.6215942028985495,
+        "relative": -0.05140875711938972,
+        "interval": [
+          -8.06049637681159,
+          0.7891171497584941
+        ],
+        "block10_interval": [
+          -9.68947222222223,
+          2.795702294685946
+        ]
+      },
+      "fat_g.mse": {
+        "baseline": 40.61574879227053,
+        "proposed": 36.61055555555556,
+        "delta": -4.005193236714973,
+        "relative": -0.09861182806697855,
+        "interval": [
+          -6.241452294685985,
+          -2.065398550724643
+        ],
+        "block10_interval": [
+          -6.708698671497565,
+          -1.5614480676328453
+        ]
+      },
+      "carbohydrate_g.mse": {
+        "baseline": 48.95864734299517,
+        "proposed": 46.63478260869565,
+        "delta": -2.3238647342995193,
+        "relative": -0.04746586885905886,
+        "interval": [
+          -6.562985507246376,
+          2.2493146135265665
+        ],
+        "block10_interval": [
+          -8.3787198067633,
+          4.187911835748748
+        ]
+      }
+    }
+  },
+  "paired": {
+    "n": 1993,
+    "paired_bootstrap": 5000,
+    "seed": 42,
+    "metric_files": [
+      "63b520f302dbd1f055180f6b429e7a307af6d080be00ea36cff1c595529f7ba8",
+      "e8bc53d3bae478eb5959450e253a1ce60b2720476d6ff216e521e8e155bcf62d"
+    ],
+    "metrics": {
+      "BLEU-4": {
+        "baseline": 0.10248800557842531,
+        "proposed": 0.1080021311552596,
+        "delta": 0.005514125576834283,
+        "relative": 0.053802643008940144,
+        "interval": null
+      },
+      "METEOR": {
+        "baseline": 0.17367484775938022,
+        "proposed": 0.17828650064589852,
+        "delta": 0.004611652886518297,
+        "relative": 0.02655337227016064,
+        "interval": null
+      },
+      "ROUGE-L": {
+        "baseline": 0.3627361872950117,
+        "proposed": 0.3751250126050396,
+        "delta": 0.012388825310027884,
+        "relative": 0.034153816861817836,
+        "interval": null
+      },
+      "CIDEr-D": {
+        "baseline": 0.9604518018444715,
+        "proposed": 1.038429071290381,
+        "delta": 0.07797726944590944,
+        "relative": 0.08118811302780657,
+        "interval": [
+          0.05530570211291258,
+          0.10184322540101291
+        ]
+      }
+    }
+  },
+  "recheck_ce_rank": {
+    "n": 1993,
+    "paired_bootstrap": 5000,
+    "seed": 42,
+    "metric_files": [
+      "63b520f302dbd1f055180f6b429e7a307af6d080be00ea36cff1c595529f7ba8",
+      "4ad888884a4896ea73894a38a35b61bf733681897fe586d0a7e5e07a2fa16cc8"
+    ],
+    "metrics": {
+      "BLEU-4": {
+        "baseline": 0.10248800557842531,
+        "proposed": 0.10287126111935263,
+        "delta": 0.00038325554092731584,
+        "relative": 0.0037395160415532053,
+        "interval": null
+      },
+      "METEOR": {
+        "baseline": 0.17367484775938022,
+        "proposed": 0.1748014664273472,
+        "delta": 0.0011266186679669832,
+        "relative": 0.006486942021264183,
+        "interval": null
+      },
+      "ROUGE-L": {
+        "baseline": 0.3627361872950117,
+        "proposed": 0.36339274837194435,
+        "delta": 0.0006565610769326269,
+        "relative": 0.0018100236478436839,
+        "interval": null
+      },
+      "CIDEr-D": {
+        "baseline": 0.9604518018444715,
+        "proposed": 0.9578930940712149,
+        "delta": -0.002558707773256619,
+        "relative": -0.0026640668155786928,
+        "interval": [
+          -0.024025259291262955,
+          0.018353132127609452
+        ]
+      }
+    }
+  },
+  "recheck_ce_switch": {
+    "n": 1993,
+    "paired_bootstrap": 5000,
+    "seed": 42,
+    "metric_files": [
+      "63b520f302dbd1f055180f6b429e7a307af6d080be00ea36cff1c595529f7ba8",
+      "c2b0b861cb0ac2e0ec921d1c0c286249ca162d5821c678ff998c709afc09c0ac"
+    ],
+    "metrics": {
+      "BLEU-4": {
+        "baseline": 0.10248800557842531,
+        "proposed": 0.1029491886254845,
+        "delta": 0.0004611830470591799,
+        "relative": 0.0044998733701211106,
+        "interval": null
+      },
+      "METEOR": {
+        "baseline": 0.17367484775938022,
+        "proposed": 0.17430908504117118,
+        "delta": 0.0006342372817909614,
+        "relative": 0.0036518660587494664,
+        "interval": null
+      },
+      "ROUGE-L": {
+        "baseline": 0.3627361872950117,
+        "proposed": 0.36395457767185885,
+        "delta": 0.0012183903768471227,
+        "relative": 0.003358888414009301,
+        "interval": null
+      },
+      "CIDEr-D": {
+        "baseline": 0.9604518018444715,
+        "proposed": 0.9630356356792029,
+        "delta": 0.002583833834731375,
+        "relative": 0.0026902274843665524,
+        "interval": [
+          -0.009539712731721776,
+          0.014432817357145116
+        ]
+      }
+    }
+  },
+  "recheck_scst_rank": {
+    "n": 1993,
+    "paired_bootstrap": 5000,
+    "seed": 42,
+    "metric_files": [
+      "e8bc53d3bae478eb5959450e253a1ce60b2720476d6ff216e521e8e155bcf62d",
+      "2412387de86e56f4a9b321e5838c529b053750eaa48e392ec9f178fa662addc3"
+    ],
+    "metrics": {
+      "BLEU-4": {
+        "baseline": 0.1080021311552596,
+        "proposed": 0.10492405447494407,
+        "delta": -0.003078076680315525,
+        "relative": -0.028500147611815213,
+        "interval": null
+      },
+      "METEOR": {
+        "baseline": 0.17828650064589852,
+        "proposed": 0.1774038354811931,
+        "delta": -0.0008826651647054207,
+        "relative": -0.0049508244399194025,
+        "interval": null
+      },
+      "ROUGE-L": {
+        "baseline": 0.3751250126050396,
+        "proposed": 0.37248498293185556,
+        "delta": -0.0026400296731840522,
+        "relative": -0.007037732980934753,
+        "interval": null
+      },
+      "CIDEr-D": {
+        "baseline": 1.038429071290381,
+        "proposed": 1.010294297886837,
+        "delta": -0.028134773403543978,
+        "relative": -0.027093591831537346,
+        "interval": [
+          -0.04688006452040726,
+          -0.009109957505989212
+        ]
+      }
+    }
+  },
+  "recheck_scst_switch": {
+    "n": 1993,
+    "paired_bootstrap": 5000,
+    "seed": 42,
+    "metric_files": [
+      "e8bc53d3bae478eb5959450e253a1ce60b2720476d6ff216e521e8e155bcf62d",
+      "f080b8647d9e4739e179c8ac36a42f2b2b8abaef8c129acf86a9a213de46c838"
+    ],
+    "metrics": {
+      "BLEU-4": {
+        "baseline": 0.1080021311552596,
+        "proposed": 0.10683738317207325,
+        "delta": -0.0011647479831863455,
+        "relative": -0.010784490738538759,
+        "interval": null
+      },
+      "METEOR": {
+        "baseline": 0.17828650064589852,
+        "proposed": 0.1782092968797974,
+        "delta": -7.72037661011249e-05,
+        "relative": -0.0004330320345142798,
+        "interval": null
+      },
+      "ROUGE-L": {
+        "baseline": 0.3751250126050396,
+        "proposed": 0.3746864251891426,
+        "delta": -0.0004385874158970293,
+        "relative": -0.0011691766775328517,
+        "interval": null
+      },
+      "CIDEr-D": {
+        "baseline": 1.038429071290381,
+        "proposed": 1.0294616353163302,
+        "delta": -0.008967435974050808,
+        "relative": -0.008635578704386252,
+        "interval": [
+          -0.0201275162832402,
+          0.0016091721068816878
+        ]
+      }
+    }
+  },
+  "replicated": {
+    "n": 1993,
+    "paired_bootstrap": 5000,
+    "seed": 42,
+    "metric_files": [
+      "0e3d3f8ea8dacd8aa4f304db0bd2f8a203603e2ccbc635bc1f31bc7bfa23fbce",
+      "130ee5db9fdd0c0bef5eafe403452c4b57dbad943e7951f5c243adbff554217e"
+    ],
+    "metrics": {
+      "BLEU-4": {
+        "baseline": 0.10092202697069702,
+        "proposed": 0.10710208778470705,
+        "delta": 0.006180060814010027,
+        "relative": 0.06123599574356968,
+        "interval": null
+      },
+      "METEOR": {
+        "baseline": 0.1755426839394809,
+        "proposed": 0.17852636232558375,
+        "delta": 0.0029836783861028615,
+        "relative": 0.016996882576613092,
+        "interval": null
+      },
+      "ROUGE-L": {
+        "baseline": 0.3631891477530223,
+        "proposed": 0.37554186324060584,
+        "delta": 0.012352715487583543,
+        "relative": 0.03401179678414758,
+        "interval": null
+      },
+      "CIDEr-D": {
+        "baseline": 0.9735645882244957,
+        "proposed": 1.0389820228437934,
+        "delta": 0.06541743461929772,
+        "relative": 0.06719372850095183,
+        "interval": [
+          0.04291149420956083,
+          0.08795801620716236
+        ]
+      }
+    }
+  },
+  "single": {
+    "n": 1993,
+    "paired_bootstrap": 5000,
+    "seed": 42,
+    "metric_files": [
+      "c022db5625c5612882555febe1029b0cc338ca64ee4fff23210b58449fada3ef",
+      "11fbd13692a3a7ccd38f89328cd0bd4be1f660b7ee8138050cb66d4beb67b741"
+    ],
+    "metrics": {
+      "BLEU-4": {
+        "baseline": 0.10182481731806076,
+        "proposed": 0.1036711775805308,
+        "delta": 0.001846360262470037,
+        "relative": 0.018132713724422725,
+        "interval": null
+      },
+      "METEOR": {
+        "baseline": 0.1736061487753933,
+        "proposed": 0.17701864237209936,
+        "delta": 0.003412493596706062,
+        "relative": 0.0196565249605361,
+        "interval": null
+      },
+      "ROUGE-L": {
+        "baseline": 0.36333037763845394,
+        "proposed": 0.36356472291180897,
+        "delta": 0.00023434527335502997,
+        "relative": 0.0006449922378585816,
+        "interval": null
+      },
+      "CIDEr-D": {
+        "baseline": 0.9594877881413886,
+        "proposed": 0.9870913734811091,
+        "delta": 0.027603585339720516,
+        "relative": 0.028769084589592396,
+        "interval": [
+          -0.0016880250339050484,
+          0.05501289801228196
+        ]
+      }
+    }
+  },
+  "wide_average": {
+    "n": 1993,
+    "paired_bootstrap": 5000,
+    "seed": 42,
+    "metric_files": [
+      "11fbd13692a3a7ccd38f89328cd0bd4be1f660b7ee8138050cb66d4beb67b741",
+      "f12334ef1234890ebdbb9968e659584259d9e4106f5a55d4aaef9db026c6c617"
+    ],
+    "metrics": {
+      "BLEU-4": {
+        "baseline": 0.1036711775805308,
+        "proposed": 0.10689197880908585,
+        "delta": 0.003220801228555059,
+        "relative": 0.031067470281729664,
+        "interval": null
+      },
+      "METEOR": {
+        "baseline": 0.17701864237209936,
+        "proposed": 0.17748222286487983,
+        "delta": 0.0004635804927804743,
+        "relative": 0.002618823003997579,
+        "interval": null
+      },
+      "ROUGE-L": {
+        "baseline": 0.36356472291180897,
+        "proposed": 0.3630210545729099,
+        "delta": -0.0005436683388990726,
+        "relative": -0.0014953825402662952,
+        "interval": null
+      },
+      "CIDEr-D": {
+        "baseline": 0.9870913734811091,
+        "proposed": 0.9772560765119473,
+        "delta": -0.009835296969161744,
+        "relative": -0.009963917458295944,
+        "interval": [
+          -0.03829484351056584,
+          0.019643629264208123
+        ]
+      }
+    }
+  },
+  "wide_epoch-30": {
+    "n": 1993,
+    "paired_bootstrap": 5000,
+    "seed": 42,
+    "metric_files": [
+      "11fbd13692a3a7ccd38f89328cd0bd4be1f660b7ee8138050cb66d4beb67b741",
+      "86c1c7c217bb8c09e5abd384213e1659d9b5db7d0a064f1ea2ee826ddd246998"
+    ],
+    "metrics": {
+      "BLEU-4": {
+        "baseline": 0.1036711775805308,
+        "proposed": 0.1043561991998179,
+        "delta": 0.0006850216192871017,
+        "relative": 0.006607638065603947,
+        "interval": null
+      },
+      "METEOR": {
+        "baseline": 0.17701864237209936,
+        "proposed": 0.17720891009405249,
+        "delta": 0.00019026772195313013,
+        "relative": 0.0010748456738990278,
+        "interval": null
+      },
+      "ROUGE-L": {
+        "baseline": 0.36356472291180897,
+        "proposed": 0.36163389460714157,
+        "delta": -0.001930828304667398,
+        "relative": -0.005310824133879912,
+        "interval": null
+      },
+      "CIDEr-D": {
+        "baseline": 0.9870913734811091,
+        "proposed": 0.9794404010309901,
+        "delta": -0.007650972450119031,
+        "relative": -0.007751027570159851,
+        "interval": [
+          -0.03680010126856777,
+          0.02098101679710438
+        ]
+      }
+    }
+  }
+}

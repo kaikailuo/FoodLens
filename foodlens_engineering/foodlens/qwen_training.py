@@ -11,7 +11,19 @@ from .qwen import (QwenConfig, QwenCollator, QwenDataset, generate_qwen, inject_
                    load_qwen, parse_qwen_prediction, template_hash, processor_signature, load_qwen_config, QwenTrainConfig, training_config, load_qwen_train_config)
 from .runtime import environment, runtime, write_json, write_jsonl
 from .schema import TOTAL_FIELDS
+from .extensions import get_nutrition_prompt
 from .training import is_better
+
+
+def training_prompt_provenance(train_prompt_id="P0", validation_prompt_id="P0"):
+    train = {"prompt_id": train_prompt_id, "prompt_text": get_nutrition_prompt(train_prompt_id)}
+    validation = {"prompt_id": validation_prompt_id, "prompt_text": get_nutrition_prompt(validation_prompt_id)}
+    return {"training": train, "validation_loss": dict(train), "validation_generation": validation}
+
+
+def validate_prompt_resume(previous, current):
+    if previous.get("prompt_provenance", training_prompt_provenance()) != current:
+        raise ValueError("Qwen resume configuration/data/protocol mismatch: Prompt changed")
 
 
 def resolve_adapter(path):
@@ -38,27 +50,49 @@ def load_adapter(model, adapter, config, processor, *, trainable=False):
     return PeftModel.from_pretrained(model, adapter, is_trainable=trainable)
 
 
-def qwen_predict_file(config, manifest, data_root, out, adapter=None):
+def qwen_predict_file(config, manifest, data_root, out, adapter=None, *, prompt_id="P0", split=None):
+    prompt_text = get_nutrition_prompt(prompt_id)
+    destination = Path(out)
+    protocol_path = Path(str(destination) + ".protocol.json")
+    # Reject historical output before loading a model; exclusive opens also guard races.
+    if destination.exists() or protocol_path.exists():
+        raise FileExistsError(f"prediction/protocol already exists: {destination}")
+    resolved_adapter = resolve_adapter(adapter).resolve() if adapter else None
     seed_everything(config.seed)
     model, processor = load_qwen(config)
     if adapter:
-        model = load_adapter(model, adapter, config, processor)
+        model = load_adapter(model, resolved_adapter, config, processor)
     dataset = QwenDataset(manifest, data_root, split=None, inference=True)
-    destination = Path(out)
     destination.parent.mkdir(parents=True, exist_ok=True)
+    protocol = {"prompt_id": prompt_id, "prompt_text": prompt_text,
+        "prompt_status": "baseline" if prompt_id == "P0" else "candidate-unvalidated",
+        "model_id": config.model_id, "model_revision": config.revision,
+        "processor_revision": config.processor_revision,
+        "qwen_config": asdict(config), "chat_template_sha256": template_hash(processor),
+        "processor_signature": processor_signature(processor),
+        "manifest_sha256": sha256(manifest), "manifest": str(Path(manifest).resolve()),
+        "dataset_split": split, "adapter": bool(adapter),
+        "adapter_requested": str(adapter) if adapter else None,
+        "adapter_path": str(resolved_adapter) if resolved_adapter else None,
+        "generation_config": {"max_new_tokens": config.max_new_tokens, "do_sample": False,
+            "num_beams": 1, "use_cache": True,
+            "eos_token_id": processor.tokenizer.convert_tokens_to_ids("<|im_end|>"),
+            "pad_token_id": processor.tokenizer.pad_token_id},
+        "environment": environment()}
+    # Reserve prediction first, then protocol, before producing any sample.
     # Streaming preserves already-produced failures/results if a later item fails.
-    with destination.open("w", encoding="utf-8") as stream:
+    with destination.open("x", encoding="utf-8") as stream:
+        with protocol_path.open("x", encoding="utf-8") as protocol_stream:
+            json.dump(protocol, protocol_stream, ensure_ascii=False, indent=2, allow_nan=False)
         for index, row in enumerate(dataset.rows):
             try:
                 sample = dataset[index]
-                prediction = parse_qwen_prediction(generate_qwen(model, processor, [sample["image"]], config)[0])
+                prediction = parse_qwen_prediction(generate_qwen(model, processor, [sample["image"]], config, instruction=prompt_text)[0])
             except (OSError, RuntimeError, ValueError) as error:
                 prediction = {"raw": "", "status": "inference_failed", "error_type": type(error).__name__, "truncated": False}
             stream.write(json.dumps({"id": row["id"], **prediction}, ensure_ascii=False, allow_nan=False)+"\n")
             stream.flush()
-    write_json(str(destination)+".protocol.json", {"qwen_config": asdict(config), "chat_template_sha256": template_hash(processor),
-        "processor_signature": processor_signature(processor),
-        "manifest_sha256": sha256(manifest), "adapter": bool(adapter), "environment": environment()})
+
 
 
 # These public HF extension points are the only training customizations.
@@ -114,9 +148,11 @@ class StructuredSelection(TrainerCallback, ExportableState):
 
 class GenerationTrainer(Trainer):
     """Public evaluate override: full validation generation, no test labels."""
-    def __init__(self, *args, qconfig, statistics, text_metrics, **kwargs):
+    def __init__(self, *args, qconfig, statistics, text_metrics, validation_prompt_id="P0", **kwargs):
         super().__init__(*args, **kwargs)
         self.qconfig, self.statistics, self.text_metrics = qconfig, statistics, text_metrics
+        self.validation_prompt_id = validation_prompt_id
+        self.validation_prompt_text = get_nutrition_prompt(validation_prompt_id)
 
     def evaluate(self, eval_dataset=None, ignore_keys=None, metric_key_prefix="eval"):
         dataset = self.eval_dataset if eval_dataset is None else eval_dataset
@@ -136,7 +172,7 @@ class GenerationTrainer(Trainer):
                 for index, row in enumerate(dataset.rows):
                     try:
                         prediction = parse_qwen_prediction(generate_qwen(self.model, self.processing_class,
-                            [dataset[index]["image"]], self.qconfig)[0])
+                            [dataset[index]["image"]], self.qconfig, instruction=self.validation_prompt_text)[0])
                     except (OSError, RuntimeError, ValueError) as error:
                         prediction = {"raw": "", "status": "inference_failed", "error_type": type(error).__name__, "truncated": False}
                     predictions[row["dish_id"]] = prediction
@@ -154,6 +190,22 @@ class GenerationTrainer(Trainer):
             folder = Path(self.args.output_dir) / f"validation-{self.state.global_step}"
             write_json(folder / "metrics.json", result)
             write_jsonl(folder / "predictions.jsonl", ({"id": i, **p} for i, p in predictions.items()))
+            write_json(folder / "predictions.jsonl.protocol.json", {
+                "prompt_id": self.validation_prompt_id, "prompt_text": self.validation_prompt_text,
+                "model_id": self.qconfig.model_id, "model_revision": self.qconfig.revision,
+                "processor_revision": self.qconfig.processor_revision, "qwen_config": asdict(self.qconfig),
+                "processor_signature": processor_signature(self.processing_class),
+                "generation_config": {"max_new_tokens": self.qconfig.max_new_tokens, "do_sample": False,
+                    "num_beams": 1, "use_cache": True,
+                    "eos_token_id": self.processing_class.tokenizer.convert_tokens_to_ids("<|im_end|>"),
+                    "pad_token_id": self.processing_class.tokenizer.pad_token_id},
+                "dataset_split": "val", "adapter": True, "global_step": self.state.global_step,
+                "prediction_count": len(predictions), "model_eval_during_generation": True,
+                "image_manifest": [{"id": row["dish_id"], "image": row["image"]} for row in dataset.rows],
+                "generation_context": "Trainer compute_loss_context_manager, original evaluate path",
+                "accelerator_mixed_precision": self.accelerator.mixed_precision,
+                "model_forward_wrapped_by_accelerate": hasattr(self.model.forward, "__wrapped__"),
+                "environment": environment()})
             self.log(metrics)
             self.control = self.callback_handler.on_evaluate(self.args, self.state, self.control, metrics)
             return metrics
@@ -177,13 +229,27 @@ class ProtocolCheckpoint(TrainerCallback):
         folder = root / f"checkpoint-{state.global_step}"
         write_json(folder / "protocol.json", self.metadata["protocol"])
         write_json(folder / "run.json", self.metadata)
+        write_json(folder / "prompt_provenance.json", self.metadata["prompt_provenance"])
+        validation_protocol = root / f"validation-{state.global_step}" / "predictions.jsonl.protocol.json"
+        if validation_protocol.exists():
+            recorded = json.loads(validation_protocol.read_text(encoding="utf-8"))
+            recorded["adapter_path"] = str(folder.resolve())
+            recorded["checkpoint_binding"] = {"global_step": state.global_step,
+                "adapter_model_sha256": sha256(folder / "adapter_model.safetensors"),
+                "saved_after_same_step_evaluation_before_any_next_optimizer_update": True}
+            write_json(validation_protocol, recorded)
         selection = next(c for c in self.trainer.callback_handler.callbacks if isinstance(c, StructuredSelection))
         # Small compatibility aliases only. Trainer owns all training/callback state.
         write_json(root / "last.json", {"checkpoint": folder.name})
         write_json(root / "best.json", {"checkpoint": f"checkpoint-{selection.best_step}"})
 
 
-def run_qwen_training(qconfig, train_config, *, train_annotations, val_annotations, data_root, out, resume=None):
+def run_qwen_training(qconfig, train_config, *, train_annotations, val_annotations, data_root, out, resume=None,
+                      train_prompt_id="P0", validation_prompt_id="P0"):
+    prompt_provenance = training_prompt_provenance(train_prompt_id, validation_prompt_id)
+    if resume:
+        previous = json.loads((resolve_adapter(resume) / "run.json").read_text(encoding="utf-8"))
+        validate_prompt_resume(previous, prompt_provenance)
     config = training_config(train_config)
     check_metric_dependencies(config.metrics)
     if (config.seed, config.device, config.precision) != (qconfig.seed, qconfig.device, qconfig.precision):
@@ -208,7 +274,7 @@ def run_qwen_training(qconfig, train_config, *, train_annotations, val_annotatio
     protocol = {"qwen_config": asdict(qconfig), "chat_template_sha256": template_hash(processor),
                 "processor_signature": processor_signature(processor)}
     metadata = {"format": "foodlens.hf_trainer.v1", "protocol": protocol, "train_config": asdict(config),
-        "input_hashes": hashes, "scope": scope, "statistics": asdict(statistics), "environment": environment(),
+        "input_hashes": hashes, "prompt_provenance": prompt_provenance, "scope": scope, "statistics": asdict(statistics), "environment": environment(),
         "loss": "sum shifted assistant CE / accumulation-window supervised tokens",
         "scheduler": "Trainer constant; replaces legacy epoch StepLR explicitly",
         "selection": "validation F1 -> train-std-normalized five-field MAE -> Schema, tolerance at each stage"}
@@ -243,9 +309,9 @@ def run_qwen_training(qconfig, train_config, *, train_annotations, val_annotatio
             (device.index is not None and args.device.index != device.index)):
         raise ValueError("select one matching GPU with CUDA_VISIBLE_DEVICES; multi-GPU is unsupported")
     trainer = GenerationTrainer(model=model, args=args, train_dataset=train, eval_dataset=val,
-        data_collator=QwenCollator(processor, qconfig.max_length), processing_class=processor,
+        data_collator=QwenCollator(processor, qconfig.max_length, prompt_id=train_prompt_id), processing_class=processor,
         compute_loss_func=assistant_token_loss, callbacks=[StructuredSelection(config.patience, config.tolerance, config.monitor)],
-        qconfig=qconfig, statistics=statistics, text_metrics=config.metrics)
+        qconfig=qconfig, statistics=statistics, text_metrics=config.metrics, validation_prompt_id=validation_prompt_id)
     trainer.add_callback(ProtocolCheckpoint(trainer, metadata))
     write_json(destination / "run.json", metadata)
     trainer.train(resume_from_checkpoint=str(resume) if resume else None)
