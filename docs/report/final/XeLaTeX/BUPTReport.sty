@@ -1,0 +1,169 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% BUPTReport.sty -- adaptation for a BUPT course paper (not an official
+% BUPT-provided template).
+% Original: UCASReport.sty by jweihe, license CC BY 4.0
+%   https://github.com/jweihe/UCAS_Latex_Template
+%   https://www.overleaf.com/latex/templates/zhong-guo-ke-xue-yuan-da-xue-ke-cheng-lun-wen-mo-ban/nphpxhhqvnds
+% Original UCASReport also notes a prior adaptation from the Peking
+% University course-paper template by Shawn Wang:
+%   https://www.overleaf.com/latex/templates/bei-jing-da-xue-ke-cheng-lun-wen-mo-ban/yntmqcktrzfh
+% Adaptation: BUPT school fields, separate metadata, stable titlepage,
+% XeLaTeX font configuration, concise packages and citation settings.
+% For copyright/provenance, see TEMPLATE_CREDITS.md.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{BUPTReport}[2026/10/12 BUPT course paper adaptation]
+\RequirePackage[left=2.50cm,right=2.50cm,top=2.50cm,bottom=2.50cm,headheight=16pt]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage{amsmath,amssymb,amsthm,bm}
+\RequirePackage{graphicx}
+\RequirePackage{float}
+\RequirePackage{booktabs,tabularx,multirow}
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\RequirePackage{needspace}
+\RequirePackage[section]{placeins}
+\RequirePackage{fancyhdr}
+\RequirePackage{xcolor}
+\RequirePackage{xurl}
+\RequirePackage[numbers,sort&compress]{natbib}
+\RequirePackage{hyperref}
+
+% Times 风格西文；中文由 main.tex 选择 ctex 字体集，保持
+% 宋体正文、黑体标题、楷体封面个人信息、仿宋页眉的原有层次。
+% 随报告保留原模板字体；使用文件名避免各平台字体缓存差异。
+\IfFileExists{fonts/LiberationSerif-Regular.ttf}{%
+  \setmainfont{LiberationSerif}[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+  \setsansfont{LiberationSans}[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+  \setmonofont{DejaVuSansMono}[Path=fonts/,Extension=.ttf,UprightFont=*,ItalicFont=*-Oblique,BoldFont=*-Bold,BoldItalicFont=*-BoldOblique]
+}{%
+  \setmainfont{Liberation Serif}
+  \setsansfont{Liberation Sans}
+  \setmonofont{DejaVu Sans Mono}
+}
+\linespread{1.25}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+% 连续正文不强制章/节换页；图表可与正文混排，且不跨越章节。
+\raggedbottom
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.60}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.70}
+\setlength{\textfloatsep}{13pt plus 3pt minus 2pt}
+\setlength{\floatsep}{11pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\graphicspath{{figures/}{../figures/}}
+\definecolor{BUPTBlue}{HTML}{245B83}
+
+% 保持国科大模板的简洁排版气质，用 section 表示“章”，避免 book 类
+% 文档自动另起章页。正文引用仍用阿拉伯数字，以适应 1.1、1.2 编号。
+\ctexset{
+  section = {
+    name = {第,章},
+    number = \chinese{section},
+    format = \heiti\zihao{3}\color{BUPTBlue},
+    beforeskip = 2.5ex plus 1ex minus .2ex,
+    afterskip = 2ex plus .2ex,
+  },
+  subsection = {
+    format = \heiti\zihao{4},
+    beforeskip = 2ex plus .5ex,
+    afterskip = 1ex,
+  },
+  subsubsection = {
+    format = \heiti\normalsize,
+    beforeskip = 1ex,
+    afterskip = .6ex,
+  }
+}
+\numberwithin{equation}{section}
+
+
+
+\captionsetup{font=small,labelfont=bf,labelsep=quad,justification=justified,singlelinecheck=true,skip=6pt}
+\captionsetup[table]{position=top}
+\hypersetup{
+  unicode=true,bookmarksnumbered=true,
+  colorlinks=true,linkcolor=black,citecolor=black,urlcolor=BUPTBlue,
+  pdftitle={\ReportTitle},pdfauthor={\ReportAuthor},
+  pdfsubject={\ReportCourse\space\ReportType}
+}
+\renewcommand{\equationautorefname}{式}
+\renewcommand{\figureautorefname}{图}
+\renewcommand{\tableautorefname}{表}
+\renewcommand{\sectionautorefname}{章}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\fangsong\small \ReportHeader}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+
+% 固定封面位置；采用作者提供的横版校徽与校名素材。
+% 素材随工程放入 figures/bupt_logo.png；缺失时使用文字校名。
+\newcommand{\buptcoverlogo}{%
+  \IfFileExists{figures/bupt_logo.png}{%
+    \includegraphics[width=.66\textwidth,height=2.35cm,keepaspectratio]{figures/bupt_logo.png}%
+  }{%
+    {\heiti\fontsize{27pt}{34pt}\selectfont \ReportUniversity}\par\vspace{0.3em}%
+    {\footnotesize BEIJING UNIVERSITY OF POSTS AND TELECOMMUNICATIONS}%
+  }%
+}
+\newcommand{\coverinfo}[2]{%
+  \noindent\makebox[3.6em][l]{\kaishu\large #1}%
+  \rule[-2pt]{0pt}{0pt}%
+  \makebox[8.8cm][c]{\kaishu\large #2}%
+  \par\vspace{-0.45em}\hspace*{3.6em}\rule{8.8cm}{0.45pt}\par\vspace{0.55cm}%
+}
+\newcommand{\makebuptcover}{%
+  \begin{titlepage}
+    \thispagestyle{empty}
+    \centering
+    \vspace*{1.7cm}
+    \buptcoverlogo\par
+    \vspace{3.4cm}
+    {\heiti\fontsize{24pt}{30pt}\selectfont \ReportCourse}\par
+    \vspace{0.45cm}
+    {\heiti\fontsize{19pt}{26pt}\selectfont \ReportType}\par
+    \vspace{0.85cm}
+    {\heiti\fontsize{17pt}{26pt}\selectfont\parbox{0.95\textwidth}{\centering\ReportTitle}}\par
+    \ifx\ReportAssignment\empty\else
+      \vspace{0.35cm}
+      {\heiti\large\color{BUPTBlue}\ReportAssignment}\par
+    \fi
+    \vfill
+    \begin{minipage}{12cm}
+      \coverinfo{组\quad 员}{\ReportAuthor}
+      \coverinfo{集\quad 成}{罗开炜}
+      \coverinfo{学\quad 院}{\ReportCollege}
+      \coverinfo{项\quad 目}{FoodLens}
+    \end{minipage}\par
+    \vspace{0.25cm}
+    {\large \ReportDate}\par
+    \vspace*{0.8cm}
+  \end{titlepage}
+}
+\newcommand{\frontmatterbupt}{%
+   \pagestyle{fancy}\pagenumbering{Roman}\setcounter{page}{1}
+}
+\newcommand{\mainmatterbupt}{%
+   \pagestyle{fancy}\pagenumbering{arabic}\setcounter{page}{1}
+}
+
+% 只缩小超宽表格，不把原本能容纳的表格放大。
+\newsavebox{\ReportTableBox}
+\newcommand{\ReportTable}[1]{%
+  \sbox{\ReportTableBox}{\input{#1}}%
+  \ifdim\wd\ReportTableBox>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\ReportTableBox}}%
+  \else\usebox{\ReportTableBox}\fi
+}

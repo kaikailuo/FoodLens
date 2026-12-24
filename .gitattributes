@@ -12,6 +12,8 @@
 *.svg text eol=lf
 *.drawio text eol=lf
 *.pdf binary
+*.pptx binary
+*.ttf binary
 *.png binary
 *.jpg binary
 *.jpeg binary

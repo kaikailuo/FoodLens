@@ -55,6 +55,7 @@ runs/
 /docs/report/build/
 /docs/report/proposal/build/
 /docs/report/midterm/build/
+/docs/report/final/build/
 
 # Local configuration and OS files
 /.agents/

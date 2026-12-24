@@ -1,0 +1,28 @@
+\documentclass[tikz,border=0pt,multi=tikzpicture]{standalone}
+\usepackage{xeCJK}
+\setmainfont{Arial}
+\setCJKmainfont{Microsoft YaHei}
+\definecolor{ink}{HTML}{1E2635}
+\definecolor{sub}{HTML}{516175}
+\definecolor{azure}{HTML}{204B86}
+\definecolor{green}{HTML}{006C62}
+\definecolor{hot}{HTML}{B33E08}
+\definecolor{line}{HTML}{CBD4DE}
+\newcommand{\sz}[1]{\fontsize{#1}{#1}\selectfont}
+\newcommand{\plate}[7]{\begin{tikzpicture}[x=1mm,y=-1mm]
+\path[use as bounding box] (0,0) rectangle (258,164);
+\node[anchor=west,text=azure,font=\sz{10.5}\bfseries] at (9,8){FoodLens\quad / \quad #2};
+\node[anchor=east,text=sub,font=\sz{10}] at (249,8){报告图 #3\qquad #1\enspace / \enspace 05};
+\draw[line,line width=.75pt] (10,13.4)--(248,13.4);
+\node[anchor=west,text=ink,font=\sz{19.8}\bfseries] at (8.9,22.3) {#4};
+\node[inner sep=0pt] at (129,87.7) {\includegraphics[width=237mm,height=111mm,keepaspectratio]{../#5.pdf}};
+\draw[line,line width=.6pt] (10,148.1)--(248,148.1);
+\node[anchor=west,font=\sz{11.7},text=ink] at (9,155.5){\textbf{\color{green}#6}\qquad #7};
+\end{tikzpicture}}
+\begin{document}
+\plate{01}{研究问题}{1}{认出了胡萝卜，能估准多出来的热量吗？}{teaser}{从描述到估量}{右侧是两份相邻训练记录。59.0 千卡来自整餐热量标注相减。}
+\plate{02}{数据观察}{12}{同样是加胡萝卜，分量相差十倍}{carrot}{30 对训练样本}{新增克重从 14.0 到 147.9 克，热量差从 5.8 到 73.7 千卡。外圈标出完全重合的两对记录。}
+\plate{03}{方法动机}{14}{每一盘都错 20 千卡，为什么一组算对了增量，另一组少算了 40 千卡？}{intuition}{假设算例}{甲的两次高估相互抵消，乙的高估与低估叠加。蓝色数值用于说明原理。}
+\plate{04}{训练与推理}{13}{两餐一起训练，推理只需一张照片}{quantitynet}{差值监督}{横向对照每一餐的预测与标注，纵向约束两餐的变化。右表为原始标注，训练在标准化后计算。}
+\plate{05}{验证集复算}{15}{两组实验的平均误差都下降，有多少图对同时受益？}{validation}{239 对验证记录}{两组均改善 79 对，均退步 63 对，方向不同 97 对。热量增量 MAE 分别下降 1.39 和 0.72 千卡。}
+\end{document}
