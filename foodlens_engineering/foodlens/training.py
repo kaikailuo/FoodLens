@@ -284,7 +284,7 @@ def train_epoch(model, loader, optimizer, scaler, device, config, statistics, *,
 
 
 @torch.inference_mode()
-def validate(model, dataset, collator, config, vocab, statistics, device):
+def validate(model, dataset, collator, config, vocab, statistics, device, *, defer_hybrid_text=False):
     model.eval()
     numerator = denominator = 0.
     predictions, truth = {}, {}
@@ -317,7 +317,7 @@ def validate(model, dataset, collator, config, vocab, statistics, device):
     else:
         truth_records = {r["dish_id"]: r["target"] for r in dataset.rows}
         result["structured"] = evaluate_records(truth_records, predictions)
-        if config.metrics:
+        if config.metrics and not defer_hybrid_text:
             result["text"] = score_record_texts(truth_records, predictions, metrics=config.metrics)
     return result, predictions
 
@@ -345,7 +345,9 @@ def selection_value(result, config, statistics):
 
 
 def run_training(config, *, data_root, out, manifest=None, train_annotations=None, val_annotations=None,
-                 resume=None, initialize=None, df_cache=None):
+                 resume=None, initialize=None, df_cache=None, matched_hybrid=None):
+    if matched_hybrid and (config.task != "hybrid" or config.monitor != "hybrid" or resume):
+        raise ValueError("matched transfer requires fresh Hybrid runs and structured selection")
     if config.backend != "native":
         raise ValueError("use qwen-train for the Qwen backend")
     check_metric_dependencies(config.metrics)
@@ -369,8 +371,9 @@ def run_training(config, *, data_root, out, manifest=None, train_annotations=Non
     else:
         if train_annotations is None or val_annotations is None:
             raise ValueError("Hybrid requires --train-annotations and --val-annotations")
-        train = NutritionDataset(train_annotations, data_root, split="train", train_transform=True)
-        val = NutritionDataset(val_annotations, data_root, split="val")
+        dataset_type = matched_hybrid[0] if matched_hybrid else NutritionDataset
+        train = dataset_type(train_annotations, data_root, split="train", train_transform=True)
+        val = dataset_type(val_annotations, data_root, split="val")
         if {r["dish_id"] for r in train.rows} & {r["dish_id"] for r in val.rows}:
             raise ValueError("nutrition train/validation IDs overlap")
         hashes = {"train": sha256(train_annotations), "val": sha256(val_annotations)}
@@ -427,6 +430,8 @@ def run_training(config, *, data_root, out, manifest=None, train_annotations=Non
         if source is None:
             vocab.extend_training([r["caption"] for r in train.rows], split="train")
     statistics = TrainStatistics.fit(train.rows) if config.task == "hybrid" else None
+    if matched_hybrid:
+        seed_everything(config.seed)  # Discard source-model construction draws.
     model = build_model(config.family, len(vocab), config.model, loading=bool(saved or source))
     transfer = saved["metadata"].get("transfer") if saved else None
     if source is not None:
@@ -438,6 +443,8 @@ def run_training(config, *, data_root, out, manifest=None, train_annotations=Non
             model.load_state_dict(source.state_dict())
     if statistics:
         model.initialize_regression(statistics)
+    if matched_hybrid:
+        matched_hybrid[1](model)
     model.to(device)
     optimizer = torch.optim.AdamW(parameter_groups(model, config), weight_decay=config.weight_decay)
     scheduler = torch.optim.lr_scheduler.StepLR(optimizer, config.scheduler_step, config.scheduler_gamma)
@@ -497,7 +504,10 @@ def run_training(config, *, data_root, out, manifest=None, train_annotations=Non
             if device.type == "cuda":
                 torch.cuda.reset_peak_memory_stats(device)
             validation_start = time.perf_counter()
-            result, predictions = validate(model, val, collator, config, vocab, statistics, device)
+            result, predictions = validate(model, val, collator, config, vocab, statistics, device,
+                                           defer_hybrid_text=bool(matched_hybrid))
+            if matched_hybrid:
+                result["text_evaluation"] = "deferred to separate best-prediction evaluation (scripts.night_meals)"
             validation_seconds = time.perf_counter()-validation_start
             validation_peak = torch.cuda.max_memory_allocated(device) if device.type == "cuda" else None
         except Exception as error:
