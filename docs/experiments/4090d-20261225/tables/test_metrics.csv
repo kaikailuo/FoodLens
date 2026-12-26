@@ -1,0 +1,15 @@
+﻿split,n,group,seed,arm,vs,metric,unit,value,baseline,delta,lo95,hi95,status
+Test,4938,all,fixed,historical,,BLEU-4,raw,0.10617915061885419,,,,,archived predictions
+Test,4938,all,fixed,historical,,METEOR,raw,0.18211957121040742,,,,,archived predictions
+Test,4938,all,fixed,historical,,ROUGE-L,raw,0.3776177986932265,,,,,archived predictions
+Test,4938,all,fixed,historical,,CIDEr-D,raw,1.0394539722953557,,,,,archived predictions
+Test,4938,all,fixed,historical,,failed,rate,0.0,,,,,archived predictions
+Test,4938,all,fixed,historical,,truncated,rate,0.0,,,,,archived predictions
+Test,4938,all,fixed,historical,,repeat,rate,0.0,,,,,archived predictions
+Test,4938,all,fixed,retest,historical,BLEU-4,raw,0.10758374836943028,0.10617915061885419,0.0014045977505760948,,,sealed single retest
+Test,4938,all,fixed,retest,historical,METEOR,raw,0.18284328535126695,0.18211957121040742,0.0007237141408595327,,,sealed single retest
+Test,4938,all,fixed,retest,historical,ROUGE-L,raw,0.37886597408063954,0.3776177986932265,0.001248175387413064,0.0005152707498246821,0.0020017570560044383,sealed single retest
+Test,4938,all,fixed,retest,historical,CIDEr-D,raw,1.054535644097728,1.0394539722953557,0.015081671802372298,0.00948146535087351,0.021024477126901687,sealed single retest
+Test,4938,all,fixed,retest,historical,failed,rate,0.0,0.0,0.0,0.0,0.0,sealed single retest
+Test,4938,all,fixed,retest,historical,truncated,rate,0.0,0.0,0.0,0.0,0.0,sealed single retest
+Test,4938,all,fixed,retest,historical,repeat,rate,0.0,0.0,0.0,0.0,0.0,sealed single retest

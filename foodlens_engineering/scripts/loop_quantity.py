@@ -71,6 +71,10 @@ def estimate(net, image, grid, center, scale):
 
 
 def fit(args, cfg, seed, kinds, stats, data, labels, target, centers, pairs):
+    shuffle = None
+    if getattr(args, "shuffle_after", False):
+        from scripts.night_shuffle import Shuffler, differences
+        shuffle = Shuffler(args.shuffle_rows, seed)
     torch.manual_seed(seed)
     center, scale = centers
     (image, val), (local, patches) = data
@@ -109,9 +113,11 @@ def fit(args, cfg, seed, kinds, stats, data, labels, target, centers, pairs):
             )
             if args.differences:
                 before, after = pred[len(i) :].chunk(2, 0)
-                loss += cfg["pair_weight"] * F.smooth_l1_loss(
-                    after - before, target[b] - target[a], beta=0.25
-                )
+                if shuffle is not None:
+                    dp, dy = differences(before, after, target, a, b, shuffle(a, b, view))
+                else:
+                    dp, dy = after - before, target[b] - target[a]
+                loss += cfg["pair_weight"] * F.smooth_l1_loss(dp, dy, beta=0.25)
             opt.zero_grad(set_to_none=True)
             loss.backward()
             nn.utils.clip_grad_norm_(net.parameters(), 3.0, error_if_nonfinite=True)
@@ -121,6 +127,8 @@ def fit(args, cfg, seed, kinds, stats, data, labels, target, centers, pairs):
         if epoch % 10 == 0 or epoch == cfg["epochs"]:
             history.append([epoch, float(torch.stack(losses).mean()), time.monotonic() - start])
             print(seed, kinds, history[-1], flush=True)
+    if shuffle is not None:
+        write_json(args.out / f"shuffle-{seed}.json", dict(shuffle.stats))
     dest = args.out / f"seed-{seed}.pt"
     with dest.open("xb") as f:
         torch.save(
@@ -159,6 +167,11 @@ def main(args):
     args.out.mkdir(exist_ok=False, parents=True)
     (ids, query), arrays, hashes = inputs(args)
     train = train_rows(args, "nutrition", ids)
+    if getattr(args, "shuffle_after", False):
+        if not args.differences:
+            raise ValueError("--shuffle-after requires --differences")
+        args.shuffle_rows = train
+        cfg["shuffle_after"] = True
     names, y = targets(train, args.device)
     labels, _, target, stats = target_stats(y, len(names))
     pairs = torch.tensor(training_pairs(train), device=args.device)
@@ -198,4 +211,5 @@ if __name__ == "__main__":
     p.add_argument("--encoders", nargs="+", default=["dinov2", "siglip2"])
     p.add_argument("--device", default="cuda")
     p.add_argument("--differences", action="store_true")
+    p.add_argument("--shuffle-after", action="store_true")
     main(p.parse_args())

@@ -1,0 +1,10 @@
+﻿split,n,seed,contrast,unit,status,rate,batch,links,moved,fallback,self_pair,original,strict,invalid,cross_view
+Train,18400,2026,C vs D,links,4090D,1.0,1150,18400,18400,0,0,0,0,0,0
+Train,18400,123,C vs D,links,4090D,1.0,1150,18400,18400,0,0,0,0,0,0
+Train,18400,777,C vs D,links,4090D,1.0,1150,18400,18400,0,0,0,0,0,0
+Train,18400,19,C vs D,links,4090D,1.0,1150,18400,18400,0,0,0,0,0,4
+Train,18400,2027,C vs D,links,4090D,1.0,1150,18400,18400,0,0,0,0,0,0
+Train,18400,87,C vs D,links,4090D,1.0,1150,18400,18400,0,0,0,0,0,0
+Train,18400,314,C vs D,links,4090D,1.0,1150,18400,18400,0,0,0,0,0,0
+Train,18400,159,C vs D,links,4090D,1.0,1150,18400,18400,0,0,0,0,0,2
+Train,18400,265,C vs D,links,4090D,1.0,1150,18400,18400,0,0,0,0,0,2

@@ -1,5 +1,7 @@
 # FoodLens 工程入口
 
+12 月 25 日新增两轮 4090D 实验代码，见[交接说明、数据范围与离线核对](../docs/experiments/4090d-20261225/README.md)。`scripts/night_*.py` 和 `scripts/refine_*.py` 为该阶段专用入口，原训练和解码默认配置保留。
+
 [项目首页](../README.md) · [实验索引](../docs/experiments/README.md) · [实现与验收](IMPLEMENTATION_STATUS.md) · [结题报告](../docs/report/final/README.md)
 
 ## 选择复现范围

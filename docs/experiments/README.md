@@ -4,6 +4,7 @@
 
 | 阶段 | 研究问题与证据 |
 | --- | --- |
+| [12 月 25 日组员交接与两轮复核](4090d-20261225/README.md) | 4090D 真实与随机配对、迁移、SCST、评审、营养验证及 4,938 图冻结重排复测。含两轮汇总、四张图与核对入口 |
 | [中期基线](midterm-20261202/README.md) | 对比 A、B、B-global、Hybrid V2 与 Qwen 微调，保留早期正式训练和测试记录 |
 | [单采样 SCST](scst-20261203/README.md) | 研究整句奖励相对等步数交叉熵续训的影响 |
 | [奖励筛选](../../foodlens_engineering/scripts/scst_reward_screen/README.md) | 512 条开发样本上的四组试验，供后续实验设计参考 |

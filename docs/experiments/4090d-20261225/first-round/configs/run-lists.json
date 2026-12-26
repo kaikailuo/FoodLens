@@ -1,0 +1,28 @@
+{
+  "inputs": {
+    "manifest": "0ff20634dda9a31e20942845fa798b2e109e645bde2eee6abe0f7711221930d9",
+    "sources": [
+      "2d91cd967a9955b882ad3d9a6764b63f490cbbe28804b93a2050c67f3b58c7cf",
+      "b6772ccbfc82820a222300b5bf8f90b28db95bc87501fffa6556d07388f79165",
+      "feaf97ed5a38ee6cbe1dd12f36e8d7591347ed932db0f792e272d0194d165191",
+      "066fcf08a073daefb1d9d51bfa0f3b771d215f28dc07bafecae38832ba8f107a",
+      "7f46e1c19bbba615afca24a697b252ada3514c2f0fd3e2b40650d43f57b26795"
+    ],
+    "nut-neural": "61c87e67dc96c71e15807e66053e4c29ccf875450cfc96eb0bdae568d960ca9c",
+    "nut-large": "bbd24c5141054400dba39e7f7e1a65549f8c4deef6b633cf69f6f1bb2d5952ac",
+    "meal-original": "0f1adb74780fde306ef50685ae42f4128961017584d65f46cb64dd61c4c3b9db",
+    "meal-extra": "ac746defef43efbc323d42eea1822eaba568aec6f69cbefb0bf51ddcfcbd9202",
+    "quant-difference": "a801cea54f5f54d523edd088e28462ec8a312d9aa4744f44822b3b6cae33279c",
+    "ing-standard": "403cc223d64b45a43d64a613caf548440cba42c8c76813612c3c9d6e0a38f9be",
+    "ing-local": "b58863c2e5898e60257de8085a5b3afa72e49df897ff2d880962e7bfdba197f4"
+  },
+  "eligible": 163,
+  "count": "main",
+  "outputs": {
+    "base.jsonl": "2f99785095af18271d6b9f3457c9e0a5252c5bcb76d4c68366825910eaf60cda",
+    "threshold.jsonl": "c22e8a941aa560a4f000b78c53918cb57e34f4aff0cb7a36a021367e4ff51e74",
+    "minimum.jsonl": "07e6b1b11353e3dedc3840f32914ddc4375a271d952837cc0d1c4846ff4f3fcf",
+    "original.jsonl": "084fb6bc8b41b4e7013ac9233c272c47a344192f6c46e5df4572684eccaa9c7a",
+    "paired.jsonl": "4c7754c1290c1d00a6919ca599e7c7f92ae3048eb8c5af47fb2ba0497f19678a"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "samples": 1993,
+  "checkpoint": "b72bf55bf1fd95a78eb85ccbb93d230cdb5c824f815be7f27530036d039fa6dd",
+  "features": {
+    "dinov2-caption-val.pt": "418ad7dfb5f33b90f241ec4572cfc43983a501aab688c7a5fe4bbfe9b1ec49ef",
+    "siglip2-caption-val.pt": "93d1ff573be122edc9297b41b500940531b2bae58b06b1ceab6151211f9e3655"
+  },
+  "categories": "0265d94bb043fd33f4deb76efa45902760c9689375214e5a8e8790546e811058",
+  "threshold": 0.3,
+  "beams": 5,
+  "also": []
+}
