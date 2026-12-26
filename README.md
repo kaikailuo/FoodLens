@@ -2,6 +2,10 @@
 
 **从食物描述到单图膳食分量估计** · 北京邮电大学《神经网络与深度学习》课程设计
 
+**组员接手**　[12 月 25 日两轮实验、复核命令与分工建议](docs/experiments/4090d-20261225/README.md) · [23 页模型逐幕拆解](docs/report/final/model-walkthrough/FoodLens-Architecture.pdf) · [图册源文件与答辩提示](docs/report/final/model-walkthrough/README.md)
+
+下方报告和幻灯片沿用 12 月 23 日的正式结果。新增描述重排在同一批 4,938 图上复测，CIDEr-D 从 1.03945 升至 1.05454。营养改进只在验证集上评估，506 图正式成绩保持不变。
+
 [结题报告](docs/report/final/FoodLens.md) · [论文 PDF](docs/report/final/FoodLens.pdf) · [答辩幻灯片](docs/report/final/slides/FoodLens-Story.pdf) · [五页图册](docs/report/final/FoodLens-Figures.pdf) · [实验记录](docs/experiments/README.md) · [工程复现](foodlens_engineering/README.md)
 
 模型能写出牛肉饭里有胡萝卜丝。如果给一盘花椰菜再加一份胡萝卜，它能估准多了多少热量吗？

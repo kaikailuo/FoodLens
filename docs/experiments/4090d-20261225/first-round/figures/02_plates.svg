@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 690" width="1240" height="690">
+<title>复杂餐盘的漏报、误报与热量误差</title>
+<style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Heiti SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="1240" height="690" fill="#F8FAF9"/>
+<text x="54.0" y="44.0" font-size="16" fill="#097362" font-weight="700" text-anchor="start">FOODLENS    /    VAL     02</text>
+<text x="54.0" y="98.0" font-size="34" fill="#132D40" font-weight="700" text-anchor="start">复杂餐盘的漏报、误报与热量误差</text>
+<text x="54.0" y="138.0" font-size="19" fill="#506978" font-weight="400" text-anchor="start">按真实食材数做事后分组。只有预测数量达到 4.5 时，清单阈值才从 0.18 降到 0.16。</text>
+<line x1="54.0" y1="163.0" x2="1186.0" y2="163.0" stroke="#CFDDE0" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="54.0" y1="199.0" x2="82.0" y2="199.0" stroke="#196490" stroke-width="8" stroke-linecap="round"/>
+<text x="96.0" y="205.0" font-size="17" fill="#506978" font-weight="600" text-anchor="start">原清单</text>
+<line x1="202.0" y1="199.0" x2="230.0" y2="199.0" stroke="#AE542B" stroke-width="8" stroke-linecap="round"/>
+<text x="244.0" y="205.0" font-size="17" fill="#506978" font-weight="600" text-anchor="start">降低阈值</text>
+<line x1="375.0" y1="199.0" x2="403.0" y2="199.0" stroke="#097362" stroke-width="8" stroke-linecap="round"/>
+<text x="417.0" y="205.0" font-size="17" fill="#506978" font-weight="600" text-anchor="start">两种清单共用总量</text>
+<text x="54.0" y="260.0" font-size="20" fill="#132D40" font-weight="700" text-anchor="start">食材数 / 图数</text>
+<text x="234.0" y="260.0" font-size="20" fill="#132D40" font-weight="700" text-anchor="start">漏报  /  项</text>
+<text x="566.0" y="260.0" font-size="20" fill="#132D40" font-weight="700" text-anchor="start">误报  /  项</text>
+<text x="893.0" y="260.0" font-size="20" fill="#132D40" font-weight="700" text-anchor="start">热量 MAE  /  kcal</text>
+<line x1="54.0" y1="285.0" x2="1186.0" y2="285.0" stroke="#CFDDE0" stroke-width="1" stroke-linecap="round"/>
+<text x="54.0" y="322.0" font-size="21" fill="#132D40" font-weight="700" text-anchor="start">1 种</text>
+<text x="54.0" y="351.0" font-size="17" fill="#506978" font-weight="400" text-anchor="start">78 张</text>
+<rect x="234" y="313" width="2.333" height="14" rx="1" fill="#196490"/>
+<text x="248.3" y="326.0" font-size="17" fill="#196490" font-weight="600" text-anchor="start">5</text>
+<rect x="234" y="340" width="2.333" height="14" rx="1" fill="#AE542B"/>
+<text x="248.3" y="353.0" font-size="17" fill="#AE542B" font-weight="600" text-anchor="start">5</text>
+<rect x="566" y="313" width="9.800" height="14" rx="1" fill="#196490"/>
+<text x="587.8" y="326.0" font-size="17" fill="#196490" font-weight="600" text-anchor="start">21</text>
+<rect x="566" y="340" width="9.800" height="14" rx="1" fill="#AE542B"/>
+<text x="587.8" y="353.0" font-size="17" fill="#AE542B" font-weight="600" text-anchor="start">21</text>
+<rect x="893" y="325" width="66.211" height="14" rx="1" fill="#097362"/>
+<text x="971.2" y="338.0" font-size="17" fill="#097362" font-weight="600" text-anchor="start">25.85</text>
+<line x1="54.0" y1="388.0" x2="1186.0" y2="388.0" stroke="#CFDDE0" stroke-width="1" stroke-linecap="round"/>
+<text x="54.0" y="425.0" font-size="21" fill="#132D40" font-weight="700" text-anchor="start">2–4 种</text>
+<text x="54.0" y="454.0" font-size="17" fill="#506978" font-weight="400" text-anchor="start">165 张</text>
+<rect x="234" y="416" width="53.667" height="14" rx="1" fill="#196490"/>
+<text x="299.7" y="429.0" font-size="17" fill="#196490" font-weight="600" text-anchor="start">115</text>
+<rect x="234" y="443" width="53.200" height="14" rx="1" fill="#AE542B"/>
+<text x="299.2" y="456.0" font-size="17" fill="#AE542B" font-weight="600" text-anchor="start">114</text>
+<rect x="566" y="416" width="71.867" height="14" rx="1" fill="#196490"/>
+<text x="649.9" y="429.0" font-size="17" fill="#196490" font-weight="600" text-anchor="start">154</text>
+<rect x="566" y="443" width="72.333" height="14" rx="1" fill="#AE542B"/>
+<text x="650.3" y="456.0" font-size="17" fill="#AE542B" font-weight="600" text-anchor="start">155</text>
+<rect x="893" y="428" width="122.519" height="14" rx="1" fill="#097362"/>
+<text x="1027.5" y="441.0" font-size="17" fill="#097362" font-weight="600" text-anchor="start">47.84</text>
+<line x1="54.0" y1="491.0" x2="1186.0" y2="491.0" stroke="#CFDDE0" stroke-width="1" stroke-linecap="round"/>
+<text x="54.0" y="528.0" font-size="21" fill="#132D40" font-weight="700" text-anchor="start">至少 5 种</text>
+<text x="54.0" y="557.0" font-size="17" fill="#506978" font-weight="400" text-anchor="start">171 张</text>
+<rect x="234" y="519" width="208.600" height="14" rx="1" fill="#196490"/>
+<text x="454.6" y="532.0" font-size="17" fill="#196490" font-weight="600" text-anchor="start">447</text>
+<rect x="234" y="546" width="202.067" height="14" rx="1" fill="#AE542B"/>
+<text x="448.1" y="559.0" font-size="17" fill="#AE542B" font-weight="600" text-anchor="start">433</text>
+<rect x="566" y="519" width="168.000" height="14" rx="1" fill="#196490"/>
+<text x="746.0" y="532.0" font-size="17" fill="#196490" font-weight="600" text-anchor="start">360</text>
+<rect x="566" y="546" width="179.667" height="14" rx="1" fill="#AE542B"/>
+<text x="757.7" y="559.0" font-size="17" fill="#AE542B" font-weight="600" text-anchor="start">385</text>
+<rect x="893" y="531" width="190.120" height="14" rx="1" fill="#097362"/>
+<text x="1095.1" y="544.0" font-size="17" fill="#097362" font-weight="600" text-anchor="start">74.24</text>
+<line x1="54.0" y1="602.0" x2="1186.0" y2="602.0" stroke="#CFDDE0" stroke-width="1" stroke-linecap="round"/>
+<text x="54.0" y="644.0" font-size="18" fill="#132D40" font-weight="600" text-anchor="start">在至少 5 种食材的 171 张图上，少漏报 14 项，同时多误报 25 项。两份清单的五项整餐总量逐图相同。</text>
+</svg>

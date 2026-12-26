@@ -1,0 +1,5 @@
+{
+  "clip": {"repo": "openai/clip-vit-base-patch32", "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268", "file": "pytorch_model.bin", "sha256": "a63082132ba4f97a80bea76823f544493bffa8082296d62d71581a4feff1576f", "caption": 224, "nutrition": 224},
+  "dinov2": {"repo": "facebook/dinov2-large", "revision": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c", "file": "model.safetensors", "sha256": "399fba97a95f22c36834418bc69373364a99af3a1153da1c0fb31db567c92e23", "caption": 336, "nutrition": 448},
+  "siglip2": {"repo": "google/siglip2-so400m-patch14-384", "revision": "e8e487298228002f3d8a82e0cd5c8ea9c567f57f", "file": "model.safetensors", "sha256": "9f4f4a49f908ef0c979bce8ff5a5c0e88882dc6c5dc4304387cbbd152558e2c2", "caption": 384, "nutrition": 384}
+}

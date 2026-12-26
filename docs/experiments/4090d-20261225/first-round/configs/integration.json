@@ -1,0 +1,8 @@
+{
+ "base_recall":{"aux":null,"aux_weight":0.0,"threshold":0.18},
+ "with_count":{"aux":"quantity","aux_weight":0.15,"threshold":0.18},
+ "standard":{"aux":"standard","aux_weight":0.32,"threshold":0.18},
+ "local":{"aux":"local","aux_weight":0.32,"threshold":0.18},
+ "local_count":{"aux":"local","aux_weight":0.32,"threshold":0.20,"minimum":0.90},
+ "consensus":{"aux":"consensus","aux_weight":0.4,"threshold":0.18}
+}

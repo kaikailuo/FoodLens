@@ -1,0 +1,26 @@
+{
+  "samples": 1993,
+  "threshold": 0.3,
+  "beams": 10,
+  "checkpoint": "44d2ded16e3448340d75a0cef3ae0cb0754aa284e5adb1d7767aa6f49c5ddc1e",
+  "also": [
+    "50570281d59eb63523786e3e4bdc59c16ee508077237305c3c19f36f208de720",
+    "ea0c937d355b3e43e47de8ac46f0905b4a98161996e8339f98605e52e762a54e"
+  ],
+  "features": {
+    "final.pt1": {
+      "dinov2-caption-val.pt": "418ad7dfb5f33b90f241ec4572cfc43983a501aab688c7a5fe4bbfe9b1ec49ef",
+      "siglip2-caption-val.pt": "93d1ff573be122edc9297b41b500940531b2bae58b06b1ceab6151211f9e3655"
+    },
+    "final.pt2": {
+      "dinov2-caption-val.pt": "418ad7dfb5f33b90f241ec4572cfc43983a501aab688c7a5fe4bbfe9b1ec49ef",
+      "siglip2-caption-val.pt": "93d1ff573be122edc9297b41b500940531b2bae58b06b1ceab6151211f9e3655"
+    },
+    "final.pt3": {
+      "dinov2-caption-val.pt": "418ad7dfb5f33b90f241ec4572cfc43983a501aab688c7a5fe4bbfe9b1ec49ef",
+      "siglip2-caption-val.pt": "8d83288b1cc5e58d1f376c61e220003fb2e7499a88dde09b76f44ec054e28b65"
+    }
+  },
+  "categories": "0265d94bb043fd33f4deb76efa45902760c9689375214e5a8e8790546e811058",
+  "length_penalty": 0.85
+}
