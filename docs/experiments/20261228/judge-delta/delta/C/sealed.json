@@ -1,0 +1,15 @@
+{
+  "finished": "2026-12-28T14:50:15.462684+00:00",
+  "plan": "378e3cf9e8776f4ec9da4c5672d30a75668300511ca73049d9c7ec85b4fd9f76",
+  "seconds": 74.2109604680445,
+  "files": {
+    "shuffle-2026.json": "39aec606914d10c433894db2e5e99e27f00222a3612997c94ceefba89a9089e6",
+    "prediction-2026.json": "8bdff588dece4f5d48e57ef9d87883d365237eb7b8dab4356494b49ff06dce77",
+    "shuffle-777.json": "a866d9434303eb49653a44892d4a19f92b3b4473aa6f51705d512d2ad31945f4",
+    "prediction-777.json": "ab5fb1c00acbe3f5c530e68484001968aeb8ef48820ac30831d42dffb03df891",
+    "shuffle-123.json": "a866d9434303eb49653a44892d4a19f92b3b4473aa6f51705d512d2ad31945f4",
+    "prediction-123.json": "fa0ff2ce834e5851cfedc83a2adea6ca4cf77524a20aeafa932358449342f4d0",
+    "quantities.json": "ec530aed63250aea89fceaeb9450906c956f660c8402d3986f579972fc8ce10e",
+    "protocol.json": "d9dd5ecfd33f57b37cc620713b09ab9d32aaadafaa3fd0a348f8ff250a51bafb"
+  }
+}

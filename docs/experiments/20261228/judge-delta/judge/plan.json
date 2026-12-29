@@ -1,0 +1,27 @@
+{
+  "count": 60,
+  "old_changed": 14,
+  "common": 46,
+  "seed": 42,
+  "policy": "Judge all 60 final captions first. Then independently judge old captions for changed images only. Use one shared judgement for identical RGB-caption pairs for the matched comparison. No reference captions or scores in inputs.",
+  "time": "2026-12-28T14:45:22.014889+00:00",
+  "files": {
+    "/root/autodl-tmp/FoodLens-sync-20261222/foodlens_engineering/artifacts/all-4090-20261223-1233/judge/judge.json": "e0b4f30131abdab6ea26649ea156f16620c563b2814786d005e77a436095f7ea",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/formal-5f4f319-20261223/test/judge/locked.jsonl": "220ef0015574fb53ede2ddc280440c13084f17747d3d55e370848a53a2b7dcba",
+    "/root/autodl-tmp/FoodLens/foodlens_engineering/artifacts/foodlens-4090d-20261225-191100/locked-caption/candidate.jsonl": "2e2530b90f9f402d21f0021d3f31d93242cff070b085ce2eea6382ae93af7989",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/test-loop-0b9cbd9-20261223/phrases/full/balanced.jsonl": "4d0d9218cef6a4ae987ac836831c79f2f4770087c8faabc21191193e87b35dec",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/judge-final-20261228-2244/run_judge.py": "60be1eb5fc16290da35018eed2aee8712cfc9d950f43c3a67db596ab18eaba3d",
+    "foodlens/judge.py": "4c8302c3700c9e58cd18b3d2840c675763765d0bc2e255f1d8556a0faa04b532",
+    "foodlens/qwen.py": "f1bd714b2fbc006d15ddc582269beb1d3ef00b0424d0b68624255289584f47fb",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/judge-final-20261228-2244/final/blind/candidates.jsonl": "e3b38f8b42c33739b771bc4dcdcdab24f6b88cb907aa6aed116be6ad5dfacf87",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/judge-final-20261228-2244/previous/changed-inputs.jsonl": "f42debfe9adff792f593b1668fe7beff9f93caade065e82a45741f9b210eeaeb"
+  },
+  "git": "aef6c1b0d1edcad27297b82c9e960e3ca880e2d3",
+  "gpu": "name, driver_version\nNVIDIA GeForce RTX 5090, 595.71.05",
+  "dimensions": [
+    "semantic_correctness",
+    "detail_coverage",
+    "factual_reliability",
+    "language_fluency"
+  ]
+}

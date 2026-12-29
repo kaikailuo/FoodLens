@@ -1,0 +1,12 @@
+{
+  "finished": "2026-12-28T14:48:00.149717+00:00",
+  "plan": "378e3cf9e8776f4ec9da4c5672d30a75668300511ca73049d9c7ec85b4fd9f76",
+  "seconds": 60.53710531885736,
+  "files": {
+    "prediction-2026.json": "0f05e05e8c278de26838d7621e7129f676828c96a9d7e262376417fc3bb9b843",
+    "prediction-777.json": "f3d7fa1bc6a66a0b90c8ec0c4978f47de1e83289b0239fc53c7d7ac551ffdb05",
+    "prediction-123.json": "c86f6a46ff9f6cc92e35e7230e20ca26ab8a5aba77d4b4a41e934d6ea58aad29",
+    "quantities.json": "903bca92d399e26d4c19ba6f470f4141171cd14cbf87dbc49304f52472cc7178",
+    "protocol.json": "a9a5ae4e496c6ec2f86767a1a70816d17f2e14df0b5de1322850dd30a1e3fd2c"
+  }
+}
