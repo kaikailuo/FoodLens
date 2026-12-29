@@ -1,5 +1,14 @@
 # FoodLens 工程入口
 
+12 月 28 日任务二补充实验沿用服务器快照中的 [Hybrid B](foodlens/hybrid_b.py)、[迁移配置](configs/supp_transfer.json)和 [T6 低学习率配置](configs/supp_slow.json)。这些入口独立于原 Hybrid V2 默认训练。训练、融合、RGB 计时与复算分别由 `scripts/supp_train.sh`、`scripts/supp_fusion.sh`、`scripts/supp_rgb_bench.py` 和 `scripts/supp_metrics.py` 执行。训练需要 Linux GPU 和历史权重、特征缓存。绘图和渲染归档模板另需 [可选依赖](requirements-supp-report.txt) 和中文字体。
+
+在本目录激活 CPU 测试环境后运行以下命令。第一组使用合成输入，第二组包含原始任务二数据检查。
+
+~~~bash
+python -B -X utf8 -m unittest discover -s tests -p "test_supp*.py" -v
+python -B -X utf8 -m unittest discover -s tests -p "test_hybrid_v2.py" -v
+~~~
+
 12 月 25 日新增两轮 4090D 实验代码，见[交接说明、数据范围与离线核对](../docs/experiments/4090d-20261225/README.md)。`scripts/night_*.py` 和 `scripts/refine_*.py` 为该阶段专用入口，原训练和解码默认配置保留。
 
 [项目首页](../README.md) · [实验索引](../docs/experiments/README.md) · [实现与验收](IMPLEMENTATION_STATUS.md) · [结题报告](../docs/report/final/README.md)
