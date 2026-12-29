@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" viewBox="0 0 1160 182" width="1160" height="182" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif">
+<title>三个解码器共享一次束搜索</title><desc>三个独立训练的解码器根据相同的已生成文字预测下一词。每一步把三份概率分布逐词取平均后，只进行一次宽度为 10 的束搜索，得到十个完整的候选句。</desc><defs>
+<marker id="end0" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="9.5" markerHeight="9.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#39546D"/></marker>
+<marker id="end1" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="9.5" markerHeight="9.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#174882"/></marker>
+<marker id="end2" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="9.5" markerHeight="9.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#00675F"/></marker>
+<marker id="end3" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="9.5" markerHeight="9.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#99400A"/></marker>
+<marker id="end4" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="9.5" markerHeight="9.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#D36A23"/></marker>
+<marker id="end5" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="9.5" markerHeight="9.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#41617A"/></marker>
+<marker id="end6" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="9.5" markerHeight="9.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#218B86"/></marker>
+<marker id="end7" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="9.5" markerHeight="9.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#5288C1"/></marker>
+<marker id="end8" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="9.5" markerHeight="9.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#7494AE"/></marker>
+<marker id="end9" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="9.5" markerHeight="9.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#102E4A"/></marker>
+</defs>
+<rect x="0" y="0" width="1160" height="182" fill="#F7FBFF" stroke="none" stroke-width="0" rx="0" />
+<g id="three-decoders">
+<rect x="28" y="15.5" width="205" height="38" fill="#F0F6FF" stroke="#5288C1" stroke-width="1.8" rx="3" />
+<rect x="23" y="20.5" width="205" height="38" fill="#E2F0FF" stroke="#5288C1" stroke-width="1.8" rx="3" />
+<text x="125.5" y="46.44" font-size="19.5" fill="#174882" font-weight="700" text-anchor="middle" >320 维解码器</text>
+<path d="M237 37 L279 37" stroke="#39546D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#end0)"/>
+<rect x="286" y="25" width="9.875" height="24" fill="#91D5CD" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="298.875" y="25" width="9.875" height="24" fill="#D3F2ED" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="311.75" y="25" width="9.875" height="24" fill="#D3F2ED" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="324.625" y="25" width="9.875" height="24" fill="#91D5CD" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="337.5" y="25" width="9.875" height="24" fill="#D3F2ED" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="350.375" y="25" width="9.875" height="24" fill="#D3F2ED" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="363.25" y="25" width="9.875" height="24" fill="#91D5CD" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="376.125" y="25" width="9.875" height="24" fill="#D3F2ED" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<path d="M394 37 L449 37 L449 67 L481 73" stroke="#00675F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#end2)"/>
+<rect x="28" y="69.5" width="205" height="38" fill="#F0F6FF" stroke="#5288C1" stroke-width="1.8" rx="3" />
+<rect x="23" y="74.5" width="205" height="38" fill="#E2F0FF" stroke="#5288C1" stroke-width="1.8" rx="3" />
+<text x="125.5" y="100.44" font-size="19.5" fill="#174882" font-weight="700" text-anchor="middle" >384 维解码器</text>
+<path d="M237 91 L279 91" stroke="#39546D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#end0)"/>
+<rect x="286" y="79" width="9.875" height="24" fill="#91D5CD" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="298.875" y="79" width="9.875" height="24" fill="#D3F2ED" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="311.75" y="79" width="9.875" height="24" fill="#D3F2ED" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="324.625" y="79" width="9.875" height="24" fill="#91D5CD" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="337.5" y="79" width="9.875" height="24" fill="#D3F2ED" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="350.375" y="79" width="9.875" height="24" fill="#D3F2ED" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="363.25" y="79" width="9.875" height="24" fill="#91D5CD" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="376.125" y="79" width="9.875" height="24" fill="#D3F2ED" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<path d="M394 91 L476 91" stroke="#00675F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#end2)"/>
+<rect x="28" y="123.5" width="205" height="38" fill="#F0F6FF" stroke="#5288C1" stroke-width="1.8" rx="3" />
+<rect x="23" y="128.5" width="205" height="38" fill="#E2F0FF" stroke="#5288C1" stroke-width="1.8" rx="3" />
+<text x="125.5" y="154.44" font-size="19.5" fill="#174882" font-weight="700" text-anchor="middle" >前版续训解码器</text>
+<path d="M237 145 L279 145" stroke="#39546D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#end0)"/>
+<rect x="286" y="133" width="9.875" height="24" fill="#91D5CD" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="298.875" y="133" width="9.875" height="24" fill="#D3F2ED" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="311.75" y="133" width="9.875" height="24" fill="#D3F2ED" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="324.625" y="133" width="9.875" height="24" fill="#91D5CD" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="337.5" y="133" width="9.875" height="24" fill="#D3F2ED" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="350.375" y="133" width="9.875" height="24" fill="#D3F2ED" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="363.25" y="133" width="9.875" height="24" fill="#91D5CD" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="376.125" y="133" width="9.875" height="24" fill="#D3F2ED" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<path d="M394 145 L449 145 L449 115 L481 109" stroke="#00675F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#end2)"/>
+<circle cx="507" cy="91" r="28" fill="#FFFFFF" stroke="#00675F" stroke-width="1.9"/>
+<text x="507" y="101.13" font-size="31" fill="#00675F" font-weight="500" text-anchor="middle" >Σ</text>
+<text x="507" y="52.76" font-size="19" fill="#00675F" font-weight="700" text-anchor="middle" >逐词平均</text>
+<text x="507" y="146.41" font-size="18" fill="#00675F" font-weight="700" text-anchor="middle" >除以 3</text>
+<path d="M539 91 L589 91" stroke="#39546D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#end0)"/>
+<rect x="598.5" y="75" width="12" height="32" fill="#91D5CD" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="613.5" y="75" width="12" height="32" fill="#D3F2ED" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="628.5" y="75" width="12" height="32" fill="#D3F2ED" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="643.5" y="75" width="12" height="32" fill="#91D5CD" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="658.5" y="75" width="12" height="32" fill="#D3F2ED" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="673.5" y="75" width="12" height="32" fill="#D3F2ED" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="688.5" y="75" width="12" height="32" fill="#91D5CD" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<rect x="703.5" y="75" width="12" height="32" fill="#D3F2ED" stroke="#218B86" stroke-width="1.45" rx="1.4" />
+<text x="657" y="52.94" font-size="19.5" fill="#00675F" font-weight="700" text-anchor="middle" >下一词概率</text>
+<path d="M724 91 L777 91" stroke="#39546D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#end0)"/>
+</g>
+<g id="beam-10">
+<path d="M789 91 L833 66" stroke="#5288C1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M789 91 L833 116" stroke="#5288C1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M833 66 L876 48" stroke="#5288C1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M833 66 L876 77" stroke="#5288C1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M833 116 L876 104" stroke="#5288C1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M833 116 L876 132" stroke="#5288C1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M876 48 L919 37" stroke="#5288C1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M876 48 L919 49" stroke="#5288C1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M876 48 L919 61" stroke="#5288C1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M876 77 L919 73" stroke="#5288C1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M876 77 L919 85" stroke="#5288C1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M876 104 L919 97" stroke="#5288C1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M876 104 L919 109" stroke="#5288C1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M876 104 L919 121" stroke="#5288C1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M876 132 L919 133" stroke="#5288C1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M876 132 L919 145" stroke="#5288C1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<circle cx="789" cy="91" r="5.4" fill="#E2F0FF" stroke="#174882" stroke-width="1.55"/>
+<circle cx="833" cy="66" r="5.4" fill="#E2F0FF" stroke="#174882" stroke-width="1.55"/>
+<circle cx="833" cy="116" r="5.4" fill="#E2F0FF" stroke="#174882" stroke-width="1.55"/>
+<circle cx="876" cy="48" r="5.4" fill="#E2F0FF" stroke="#174882" stroke-width="1.55"/>
+<circle cx="876" cy="77" r="5.4" fill="#E2F0FF" stroke="#174882" stroke-width="1.55"/>
+<circle cx="876" cy="104" r="5.4" fill="#E2F0FF" stroke="#174882" stroke-width="1.55"/>
+<circle cx="876" cy="132" r="5.4" fill="#E2F0FF" stroke="#174882" stroke-width="1.55"/>
+<circle cx="919" cy="37" r="3.6" fill="#E2F0FF" stroke="#174882" stroke-width="1.55"/>
+<circle cx="919" cy="49" r="3.6" fill="#E2F0FF" stroke="#174882" stroke-width="1.55"/>
+<circle cx="919" cy="61" r="3.6" fill="#E2F0FF" stroke="#174882" stroke-width="1.55"/>
+<circle cx="919" cy="73" r="3.6" fill="#E2F0FF" stroke="#174882" stroke-width="1.55"/>
+<circle cx="919" cy="85" r="3.6" fill="#E2F0FF" stroke="#174882" stroke-width="1.55"/>
+<circle cx="919" cy="97" r="3.6" fill="#E2F0FF" stroke="#174882" stroke-width="1.55"/>
+<circle cx="919" cy="109" r="3.6" fill="#E2F0FF" stroke="#174882" stroke-width="1.55"/>
+<circle cx="919" cy="121" r="3.6" fill="#E2F0FF" stroke="#174882" stroke-width="1.55"/>
+<circle cx="919" cy="133" r="3.6" fill="#E2F0FF" stroke="#174882" stroke-width="1.55"/>
+<circle cx="919" cy="145" r="3.6" fill="#E2F0FF" stroke="#174882" stroke-width="1.55"/>
+<text x="841" y="25.94" font-size="19.5" fill="#174882" font-weight="700" text-anchor="middle" >一次束搜索</text>
+<text x="841" y="169.59" font-size="18.5" fill="#174882" font-weight="700" text-anchor="middle" >束宽 10</text>
+<path d="M940 91 L994 91" stroke="#39546D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#end0)"/>
+<rect x="1034.5" y="26.5" width="76" height="80" fill="#E2F0FF" stroke="#5288C1" stroke-width="1.7" rx="2" />
+<rect x="1029.5" y="31.5" width="76" height="80" fill="#E2F0FF" stroke="#5288C1" stroke-width="1.7" rx="2" />
+<rect x="1024.5" y="36.5" width="76" height="80" fill="#E2F0FF" stroke="#5288C1" stroke-width="1.7" rx="2" />
+<rect x="1019.5" y="41.5" width="76" height="80" fill="#FFFFFF" stroke="#5288C1" stroke-width="1.7" rx="2" />
+<path d="M1029.5 53.5 L1085.5 53.5" stroke="#174882" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M1029.5 72.16666666666667 L1085.5 72.16666666666667" stroke="#5288C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M1029.5 90.83333333333334 L1085.5 90.83333333333334" stroke="#5288C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M1029.5 109.5 L1064.98 109.5" stroke="#5288C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<text x="1065" y="156.48" font-size="21" fill="#174882" font-weight="700" text-anchor="middle" >10 个候选句</text>
+</g>
+</svg>

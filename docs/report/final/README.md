@@ -1,6 +1,8 @@
 # FoodLens 结题材料
 
-**后续补充**　[组内交接与新实验口径](../../experiments/4090d-20261225/README.md) · [23 页模型逐幕拆解](model-walkthrough/FoodLens-Architecture.pdf) · [八幕对应的改动位置](model-walkthrough/README.md)。现有报告与答辩主稿仍采用 12 月 23 日的正式结果。
+**12 月 29 日答辩稿**　[双分支系统 28 页 PPT](defense-20261229/FoodLens-S3.pptx) · [逐页结果来源与可编辑图稿](defense-20261229/README.md) · [补充实验](../../experiments/20261228/README.md)。以下讲稿、放映 PDF 和页码说明对应原版幻灯片。
+
+**后续补充**　[组内交接与新实验口径](../../experiments/4090d-20261225/README.md) · [23 页模型逐幕拆解](model-walkthrough/FoodLens-Architecture.pdf) · [八幕对应的改动位置](model-walkthrough/README.md)。正式报告与原版幻灯片仍采用 12 月 23 日的正式结果。
 
 [结题报告 Markdown](FoodLens.md) · [报告 PDF](FoodLens.pdf) · [五页图册](FoodLens-Figures.pdf) · [答辩 PPT](slides/FoodLens-Story.pptx) · [投影 PDF](slides/FoodLens-Story.pdf) · [逐页讲稿](slides/Talk.md) · [答辩问答](slides/QA.md)
 

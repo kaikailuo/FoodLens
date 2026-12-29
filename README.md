@@ -2,11 +2,15 @@
 
 **从食物描述到单图膳食分量估计** · 北京邮电大学《神经网络与深度学习》课程设计
 
+**12 月 29 日答辩稿**　[28 页 PPT 与备注](docs/report/final/defense-20261229/FoodLens-S3.pptx) · [逐页证据与插图](docs/report/final/defense-20261229/README.md) · [补充实验与离线核验](docs/experiments/20261228/README.md) · [任务二实验工作簿](docs/experiments/20261228/s3/FoodLens-S3.xlsx)
+
+新版答辩稿采用新重排和 S3 双分支系统。4,938 张描述测试图的 CIDEr-D 为 1.05454，506 张膳食测试图的食材 Micro F1 为 71.77%，热量 MAE 为 38.79 kcal。下方正式报告和原版幻灯片保留 12 月 23 日的口径。
+
 **组员接手**　[12 月 25 日两轮实验、复核命令与分工建议](docs/experiments/4090d-20261225/README.md) · [23 页模型逐幕拆解](docs/report/final/model-walkthrough/FoodLens-Architecture.pdf) · [图册源文件与答辩提示](docs/report/final/model-walkthrough/README.md)
 
-下方报告和幻灯片沿用 12 月 23 日的正式结果。新增描述重排在同一批 4,938 图上复测，CIDEr-D 从 1.03945 升至 1.05454。营养改进只在验证集上评估，506 图正式成绩保持不变。
+12 月 25 日的营养改进只在验证集上评估。12 月 28 日另行冻结 S3 进行测试，结果见[与原系统的配对比较](docs/experiments/20261228/s3/README.md)。
 
-[结题报告](docs/report/final/FoodLens.md) · [论文 PDF](docs/report/final/FoodLens.pdf) · [答辩幻灯片](docs/report/final/slides/FoodLens-Story.pdf) · [五页图册](docs/report/final/FoodLens-Figures.pdf) · [实验记录](docs/experiments/README.md) · [工程复现](foodlens_engineering/README.md)
+[结题报告](docs/report/final/FoodLens.md) · [论文 PDF](docs/report/final/FoodLens.pdf) · [原版答辩幻灯片](docs/report/final/slides/FoodLens-Story.pdf) · [五页图册](docs/report/final/FoodLens-Figures.pdf) · [实验记录](docs/experiments/README.md) · [工程复现](foodlens_engineering/README.md)
 
 模型能写出牛肉饭里有胡萝卜丝。如果给一盘花椰菜再加一份胡萝卜，它能估准多了多少热量吗？
 
