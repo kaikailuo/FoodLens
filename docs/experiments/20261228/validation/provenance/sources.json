@@ -1,0 +1,612 @@
+[
+  {
+    "file": "HYBRID_V2.md",
+    "sha256": "94f4c1c4bc243e2239bdc421b8562511a393aaee057cea3c416a473ab1bf1a61",
+    "supplement": false
+  },
+  {
+    "file": "THIRD_PARTY.md",
+    "sha256": "ef7bfaca0417084539ce4ba257ff4adf8120b12a085eb0adaece6f989ae2309c",
+    "supplement": false
+  },
+  {
+    "file": "configs/baseline.json",
+    "sha256": "f6b3b856f169ef2e51ef316f09dc57d74f8e96ff9a0abcc6f8ff389ddd8a7189",
+    "supplement": false
+  },
+  {
+    "file": "configs/engineering_cpu.json",
+    "sha256": "e5f175fc2a8c41cfb1c0e03219afe8ccb8a82d757907f5188385757cec8b121f",
+    "supplement": false
+  },
+  {
+    "file": "configs/judge_api.json",
+    "sha256": "f12038f8ff742b6509be7e3d97069db6e4c68413056f983b2c10deed0b700cd9",
+    "supplement": false
+  },
+  {
+    "file": "configs/judge_local.json",
+    "sha256": "be2e023af169506c4296089d3f79636bc91df683007d191d626adb2806486160",
+    "supplement": false
+  },
+  {
+    "file": "configs/loop/formal.json",
+    "sha256": "d13ab31a25fc5a48a25d221737c2c1c88ecabf2c42db6e69de5ea8450eed26d6",
+    "supplement": false
+  },
+  {
+    "file": "configs/loop/ingredient.json",
+    "sha256": "f5134a5768557ad572d2a53e781177ef9178ba0f9f3f42dfbc8680755fb41195",
+    "supplement": false
+  },
+  {
+    "file": "configs/loop/integration.json",
+    "sha256": "aab63ce1c8104b578228cd54da554592a2f42038d7b90bcfb97a275f97c11c85",
+    "supplement": false
+  },
+  {
+    "file": "configs/loop/meal.json",
+    "sha256": "f2019ea7e2aacb903b1a3d31088aceeb788fdd1ef807671d0b808f9356c07fd6",
+    "supplement": false
+  },
+  {
+    "file": "configs/loop/paired.json",
+    "sha256": "1acdf7bebf3dd7031d15e09d9f9b87d0630dc0f6875d7f37ee59528d011ea168",
+    "supplement": false
+  },
+  {
+    "file": "configs/loop/quantity-control.json",
+    "sha256": "69ae3abff365fc34e2f56755a371e3c2d3134b4cee2eb60e2e2b3b2c047201a4",
+    "supplement": false
+  },
+  {
+    "file": "configs/loop/quantity.json",
+    "sha256": "236f02b06a337358a8b40f043e217537203eb91fc727b8b1a0e7c5ac0688d768",
+    "supplement": false
+  },
+  {
+    "file": "configs/loop/records.json",
+    "sha256": "9b4421a7d272696507cac25af902c68a746a329245cc940f5f9aad8cf3b35916",
+    "supplement": false
+  },
+  {
+    "file": "configs/loop/regularized.json",
+    "sha256": "0a6ebc2ed1296422eb999d264a5d72afce250d9bf81d714429e26fb68461abc0",
+    "supplement": false
+  },
+  {
+    "file": "configs/loop/second.json",
+    "sha256": "93a4153ba61942a49225d1b59984fca6d56053394965bc33cc6cffaf5ab79f71",
+    "supplement": false
+  },
+  {
+    "file": "configs/loop/wide.json",
+    "sha256": "6fb8c4141317f2a269ad18cda416b6cd6928645ce727c0458bdc0f660d57543a",
+    "supplement": false
+  },
+  {
+    "file": "configs/qwen.json",
+    "sha256": "4efb5775567f1a1d852b74f9449c1269034baf5d209b64183122236abd57511c",
+    "supplement": false
+  },
+  {
+    "file": "configs/rgb/decoder.json",
+    "sha256": "6fec5374fe6e35ef3a641133c5259aa76464a9ce7a11c4af528b45ff55ea36aa",
+    "supplement": false
+  },
+  {
+    "file": "configs/rgb/dual.json",
+    "sha256": "705ff82f6bea0c2c1a554bc38d6b3fa91c49d17780ffd5c294e53ab34dfdd7a9",
+    "supplement": false
+  },
+  {
+    "file": "configs/rgb/encoders.json",
+    "sha256": "dfd7e8bdbdc7eba2c57f18e92abd71c78eaf9980583d597b6a724cd2e29b3ca1",
+    "supplement": false
+  },
+  {
+    "file": "configs/rgb/files.json",
+    "sha256": "12bb5afafcc5bf1008c4c1e3e9441c2cb7f5e8aca1f2e642c6dd91d0b5ff879b",
+    "supplement": false
+  },
+  {
+    "file": "configs/rgb/portions.json",
+    "sha256": "cae093be51129b6386dc0647584bea8df1b92ccc275014c52f65f358aff9ad51",
+    "supplement": false
+  },
+  {
+    "file": "configs/rgb/scst.json",
+    "sha256": "8b2165fe27c36be1ce56074389a9be6098d03bb01b54cdbb9216a0cfe86d627d",
+    "supplement": false
+  },
+  {
+    "file": "configs/supp_slow.json",
+    "sha256": "3446811db9d02fb92724c88e506d61b48172c2d1491e444b19a50f67f575772e",
+    "supplement": true
+  },
+  {
+    "file": "configs/supp_transfer.json",
+    "sha256": "d09ed081f80817ad9eee9439d2cf044fc9a9f2d96914fb3f542601c6151a7f9e",
+    "supplement": true
+  },
+  {
+    "file": "configs/train_caption_a.json",
+    "sha256": "0a84725d5db45c579183583b316614848cb6b4f719afb834e17a23884acb884b",
+    "supplement": false
+  },
+  {
+    "file": "configs/train_caption_a_cache.json",
+    "sha256": "944e489c38582a937b371230753e365c7a2992358f9d8ba6439991b1faee4717",
+    "supplement": false
+  },
+  {
+    "file": "configs/train_caption_a_visual.json",
+    "sha256": "95f03fbe0c683bbe70d2b5c3a7e280952de035a9466e0c8a179d9895edfb15d5",
+    "supplement": false
+  },
+  {
+    "file": "configs/train_caption_b.json",
+    "sha256": "db523a4343d7702e7cf1279b424896f348ea5f3685c1711e787e775671ce761a",
+    "supplement": false
+  },
+  {
+    "file": "configs/train_caption_b_cache.json",
+    "sha256": "ea173ee360d2ac037988be65966ad64d5eebb8836af5b6907695739651d75f0e",
+    "supplement": false
+  },
+  {
+    "file": "configs/train_caption_b_global.json",
+    "sha256": "052bb8e2f02e7809f5428d50b8ce936fc96f0a442d287494e3ac8dbd91862520",
+    "supplement": false
+  },
+  {
+    "file": "configs/train_caption_b_global_cache.json",
+    "sha256": "22b6d835ae9902076581f8bad197859ca55f7e8dcf8640ef7b6dc403845fe2e8",
+    "supplement": false
+  },
+  {
+    "file": "configs/train_caption_b_visual.json",
+    "sha256": "51d114e84c8661870b2f614ef5dc7835a5ebf60477321b72874ac5f7b2d91150",
+    "supplement": false
+  },
+  {
+    "file": "configs/train_ce_continue.json",
+    "sha256": "25f9b2e93d7125a9e7bedef1857aeca138c0a285ee74897543607ea0cabbbee3",
+    "supplement": false
+  },
+  {
+    "file": "configs/train_hybrid.json",
+    "sha256": "eba2d874e083262594b16984cf35a71488704c5bca93ca8f1ae4893b71fe6896",
+    "supplement": false
+  },
+  {
+    "file": "configs/train_hybrid_visual.json",
+    "sha256": "33b4a66c58c93a995e51c6a48649594f47c83057464ce1b67fb86211dd880d63",
+    "supplement": false
+  },
+  {
+    "file": "configs/train_paired_b_ce_continue.json",
+    "sha256": "f6be2e0414442824a8b71031901750bd227c0b8f0d1f77f07e013f7f0f771130",
+    "supplement": false
+  },
+  {
+    "file": "configs/train_paired_b_rloo4.json",
+    "sha256": "6f303a3cb1cf8b0c7de89190685ea276334d12b20b8afd2ec61945c0ff4b639b",
+    "supplement": false
+  },
+  {
+    "file": "configs/train_paired_b_scst.json",
+    "sha256": "442df26ad6bacaa400c275c93bf60c80c319d8b32a0c73c243a75dfe5299d321",
+    "supplement": false
+  },
+  {
+    "file": "configs/train_paired_b_scst4.json",
+    "sha256": "f4635d0a68b151cdf5331589d1f3f864a226179d4d92301f3472f5a4840c3eb1",
+    "supplement": false
+  },
+  {
+    "file": "configs/train_qwen.json",
+    "sha256": "61fb9a403e6ee389e0920f45eb63908164461347faf230f15bad407923bfe7fe",
+    "supplement": false
+  },
+  {
+    "file": "configs/train_scst.json",
+    "sha256": "034e0b224b7090856f69aa4968c35ff247ae75107232e134f41f17a3e8ebce75",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/__init__.py",
+    "sha256": "cfa3e62c33272602523e0b57bb40029260a7926d75c821fe32a1e99b2353874d",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/caption_metrics.py",
+    "sha256": "48bfb4b2c10148289de7bd3f63e9a7492505ff6a9e680b1439b85b92377970c2",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/checkpoint.py",
+    "sha256": "f276b5488beabc4d53292df2c056d6a6b98d31a768c983b1d4f509346d959e33",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/cli.py",
+    "sha256": "d6e37ce4a80a9cdb037ae8f71a625f3f22b32add56d27035fde20848b05507db",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/commands.py",
+    "sha256": "c1417819a08fb1c92d7edc3931e80e7a9e319251401a585ab987a3fe32beb635",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/config.py",
+    "sha256": "b69e964f005708cadb99ada35015139eed6a0488dfe0ee43ca315f55d67d2fd2",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/data.py",
+    "sha256": "1939ad6fb8da0b4140b01a95268dcdba060094e42865d27aedee0d73baaaecaf",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/decode.py",
+    "sha256": "de65d361ccfc0b4ce723b82b7b98b25b2b253c94876b88809aae5c9930dd6093",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/ensemble.py",
+    "sha256": "0d152c0f6b6fd63f02496a5cdaf9b954cb8b47c2afc6c346b0132f63786a061d",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/extensions.py",
+    "sha256": "3ed5740d75dbca03984a905c2ea9f59d238f6b92fbe1e235118a38071c791394",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/generation.py",
+    "sha256": "7c2c7a358f15f86e78de4ef914593aade563e3507ea9917d23f0fc24860058c4",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/hybrid_b.py",
+    "sha256": "8c1f2b4c92e39142f72eda431ec95e33c47eba356f07dc7b9dd6e87567d8b800",
+    "supplement": true
+  },
+  {
+    "file": "foodlens/incremental.py",
+    "sha256": "1cfa9c7131df2ccc7b92d5fb8fa22caa955fafdc6c423e7923a96546579fb5a9",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/ingredients.py",
+    "sha256": "08ba1dedd0ff528ff98d15699b04174523782fe67f1bee2bb3262e2906c12466",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/judge.py",
+    "sha256": "4c8302c3700c9e58cd18b3d2840c675763765d0bc2e255f1d8556a0faa04b532",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/judge_stats.py",
+    "sha256": "648297ad97110e307eed0a5b5427e0a3228d5f75dd219dc53e0b6ba02025eaf7",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/losses.py",
+    "sha256": "cde542a3f4055ac9f4445ad50a7dd4f2103eb39c79f3b27f0b936b478eb73550",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/meteor.py",
+    "sha256": "522a7c3157915d934a5b273976604793ead630693e3bda38faf8943131016e67",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/metrics.py",
+    "sha256": "7926638fd7ffd264fd85863c363736ecedffb22e85e65db38eea4f11fbf4fbba",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/models.py",
+    "sha256": "7214ba0272d176be41c35be573794293eb939a6638373ab2ee17d86d7cca80ec",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/qwen.py",
+    "sha256": "f1bd714b2fbc006d15ddc582269beb1d3ef00b0424d0b68624255289584f47fb",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/qwen_training.py",
+    "sha256": "96903eb9d862749aaebcec155751c78c675164a387cd1e14d741886f5beeeeb7",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/rgb.py",
+    "sha256": "386a1c136c439dc94e0872f980e89fed8000302be34b7aa5b058af019d235afb",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/runtime.py",
+    "sha256": "a7fa01e91b427ebc2ed034fbad416392fec0998cabfa2b7d02095a044d7595be",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/schema.py",
+    "sha256": "0d01ac9878e175e9f9e2342e3fd70cad16c83b172548acb391171b2d0b6f6c5c",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/scst.py",
+    "sha256": "15921dd948a57d9121767d48a2d0560d554458c48c800b4f9857dee34e7fa11e",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/text.py",
+    "sha256": "c35a91ec75e93cf7190c89b175c0db5d9a8a7fccf8097986de69508438f2a668",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/third_party/CIDEr-LICENSE.txt",
+    "sha256": "9f8590ca85ce66aa9c2635200c358cde5187c7891cc5b37798b354254a53b1d5",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/third_party/__init__.py",
+    "sha256": "bd3479c2c1cd1c871b26096a6e9fad79135c2193c1ae73e5f5d58d762f32add8",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/third_party/ciderD_scorer.py",
+    "sha256": "90d40fa9fd2edcf4c424de53d146d482f7136855ef60fcc506871cddbf218e24",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/training.py",
+    "sha256": "e11c19ee68267b8cdc1506e93b96b3805f1f554418dd344080222c4e2b5ece0a",
+    "supplement": false
+  },
+  {
+    "file": "foodlens/vit_caption.py",
+    "sha256": "e27a23259396ed288711310b6ee4edee181df7fa420be2f36273bf03fe697f55",
+    "supplement": false
+  },
+  {
+    "file": "requirements-cpu.txt",
+    "sha256": "63d19919b603dcf3368a510e5b26c6257b2b5772dc4ea8a1e67c6480e958bc00",
+    "supplement": false
+  },
+  {
+    "file": "requirements-data.txt",
+    "sha256": "e517a64d9e585cd169a52528179ea350d9d53a524286e863a5eddc79285b6829",
+    "supplement": false
+  },
+  {
+    "file": "requirements-lock-cpu.txt",
+    "sha256": "9c5f5ed2394cd58a996a78a38f307bebc837f5e41e0711daeee145934aa51693",
+    "supplement": false
+  },
+  {
+    "file": "requirements-lock-qwen-cpu.txt",
+    "sha256": "58e7e1d09fffaaeb5a91f62aeb639512caabdc4d01957a8f48eeab7adbcfe5db",
+    "supplement": false
+  },
+  {
+    "file": "requirements-lock-test-cpu.txt",
+    "sha256": "9a085c7c7e07a537deed712cf97079dab2a3a629dede52084c792675cb5d43bc",
+    "supplement": false
+  },
+  {
+    "file": "requirements-metrics.txt",
+    "sha256": "1fccbbb2f2f19429b62283a074c0619bab42042d7008d7de937301101f27512f",
+    "supplement": false
+  },
+  {
+    "file": "requirements-qwen.txt",
+    "sha256": "ffff65ad316d8d542ddb6750538a55faa50aed8c7f4e146335a762789f54c58c",
+    "supplement": false
+  },
+  {
+    "file": "scripts/check_visual_transfer.py",
+    "sha256": "2a77684e5f94c80a527b06797740036f0026e2dcde5e88bc7c1280dd570b238b",
+    "supplement": false
+  },
+  {
+    "file": "scripts/ensemble.py",
+    "sha256": "6f1e6b51ed4a71e8e01839ffa4d619a269bef02aced470a7769342f63583d50b",
+    "supplement": false
+  },
+  {
+    "file": "scripts/frozen_test.py",
+    "sha256": "eff9884fe31d8b081964c406e3bc3302452e71e941bd95d9d53d5cefd6b247cb",
+    "supplement": false
+  },
+  {
+    "file": "scripts/loop_formal_meal.py",
+    "sha256": "be9144c2668e82770065862f1f9d590070c82f80c7689eca35e24e86a2885bde",
+    "supplement": false
+  },
+  {
+    "file": "scripts/loop_integrate.py",
+    "sha256": "c7d67fcd36b9e81089ca30fb41d06d859e1771a61586d9b87470bbff789d56e5",
+    "supplement": false
+  },
+  {
+    "file": "scripts/loop_meal.py",
+    "sha256": "ad071e29fc7a89a5acafe3aa400d50e5001a3b9f5536024a553906461447cc98",
+    "supplement": false
+  },
+  {
+    "file": "scripts/loop_quantity.py",
+    "sha256": "e66b1661ea0c92247d83aff0c4e07137cdd5471c35a9d3d752dda7cef1b9ed11",
+    "supplement": false
+  },
+  {
+    "file": "scripts/loop_records.py",
+    "sha256": "159c0097d9369656b743a31dcad4bb091d85c86403d92fe28d7707b7637e2c4a",
+    "supplement": false
+  },
+  {
+    "file": "scripts/loop_views.py",
+    "sha256": "c0f5c1dbb2b29461a457b6606f857629125ff53dc8d760cdfcb144ce4f263bc4",
+    "supplement": false
+  },
+  {
+    "file": "scripts/night_shuffle.py",
+    "sha256": "9c02f6cd57c0b57b75717d42b9034257d5698d42f804be1d6520c0fccb970f23",
+    "supplement": false
+  },
+  {
+    "file": "scripts/rgb_features.py",
+    "sha256": "9e9f14577ad3b97ca2ebe2a99cdf3414920cfdb4a0a406aca7a47e14f676e95b",
+    "supplement": false
+  },
+  {
+    "file": "scripts/rgb_nutrition.py",
+    "sha256": "7be2f65e5d85bcafdf0aba07c84cc23aa6fb84075ad763d8290262083bcc45cd",
+    "supplement": false
+  },
+  {
+    "file": "scripts/rgb_portions.py",
+    "sha256": "c9d9a9712276de860d351e5b41f2b4208c70715e25a779e8a80b7b2bb5e38377",
+    "supplement": false
+  },
+  {
+    "file": "scripts/rgb_probe.py",
+    "sha256": "c3a46b9344f5af04bc4765f0187bc2c620b4b97bef0a412d0ec4d44075f304be",
+    "supplement": false
+  },
+  {
+    "file": "scripts/rgb_text.py",
+    "sha256": "ca04599f8d2f0bd3ae44a8cb59a885551c362bd1291878684c2dd8fd3e79722e",
+    "supplement": false
+  },
+  {
+    "file": "scripts/supp_figures.py",
+    "sha256": "e40463c22103bd363c2fb94f6d45eab76bcdf749b3d75d7daa7899ca3b653e19",
+    "supplement": true
+  },
+  {
+    "file": "scripts/supp_fusion.py",
+    "sha256": "76888a5b4e6f118a53e26265a506aff85521837e535ccd948434263ba5bfa412",
+    "supplement": true
+  },
+  {
+    "file": "scripts/supp_fusion.sh",
+    "sha256": "2c6f304b5934ac40217c2e4c21a8a2a669cffceb2084c28b4f63110901258c44",
+    "supplement": true
+  },
+  {
+    "file": "scripts/supp_fusion_heads.py",
+    "sha256": "12054f944d950c5f7e049d917ac921302e30353b3309bcfe26a5ad5bcc016d52",
+    "supplement": true
+  },
+  {
+    "file": "scripts/supp_fusion_index.py",
+    "sha256": "57d00019f863bee4b0373f20014a9352ba114b0adc2bfb40600ad53b2d38fa1a",
+    "supplement": true
+  },
+  {
+    "file": "scripts/supp_fusion_match.py",
+    "sha256": "648175483646e964b2bbbb1b774ac20abd2831a3b8f8e92aa1634d2a21ffe14c",
+    "supplement": true
+  },
+  {
+    "file": "scripts/supp_fusion_minimal.py",
+    "sha256": "80c9b4f7512fe8b6034c9ccc86c33aa65394cf3c38e6f342748615c38fe5e025",
+    "supplement": true
+  },
+  {
+    "file": "scripts/supp_fusion_transfer.py",
+    "sha256": "c8da1b31e8f58dc944a17e6c111bfe2ecf24358ed3ffa63aeae3e025009a15dd",
+    "supplement": true
+  },
+  {
+    "file": "scripts/supp_fusion_views.py",
+    "sha256": "dae392cddc1f1943fe941cf299fb9d1dccd5ed96ff40870ab177f05bd6040d10",
+    "supplement": true
+  },
+  {
+    "file": "scripts/supp_inventory.py",
+    "sha256": "47e10cc2a2693fe0d222c64c99d55e5882235d8c62312d34f532f6c294b583d6",
+    "supplement": true
+  },
+  {
+    "file": "scripts/supp_metrics.py",
+    "sha256": "ae609e6d0bb0622bfd238a8581b915d938068478692d751686457ea91996d7a5",
+    "supplement": true
+  },
+  {
+    "file": "scripts/supp_metrics_diagnostics.py",
+    "sha256": "52b3c87f23f808a3d6cb02536b9bf4c4894347decdc92e75d6117286bb92af89",
+    "supplement": true
+  },
+  {
+    "file": "scripts/supp_package.py",
+    "sha256": "666aed522d8c5e38591c5b8789d8545f5202b7a6fbbdaffcddf15ace2273ccee",
+    "supplement": true
+  },
+  {
+    "file": "scripts/supp_rgb_bench.py",
+    "sha256": "18fb30022fdf252c123dd1d67984ef0c0817ab5fc6e5ecf6eeb198b3a7ece9bf",
+    "supplement": true
+  },
+  {
+    "file": "scripts/supp_slow.sh",
+    "sha256": "0a7c96ed082c725ff402439afd4727e8c44237d6704d129c0fa1c13b03061343",
+    "supplement": true
+  },
+  {
+    "file": "scripts/supp_tables.py",
+    "sha256": "0287ce91cb268beae37423b173466cf5cc04a61db02aef3cfcc7866beb6b28da",
+    "supplement": true
+  },
+  {
+    "file": "scripts/supp_train.sh",
+    "sha256": "817e19a4285a4603fc83edab1af4595f3c8a49a526fea02089d00e08040e9d46",
+    "supplement": true
+  },
+  {
+    "file": "scripts/supp_transfer.py",
+    "sha256": "a6424de052cce1f7366d9200f7ea40c2a630a99d9dcd9e63a2dd92af3e44117e",
+    "supplement": true
+  },
+  {
+    "file": "scripts/supp_transfer_audit.py",
+    "sha256": "c1bdbb587fedd32cf9b51d8f6d64a3d3745172c11afb198b4a6fbfad6efcee61",
+    "supplement": true
+  },
+  {
+    "file": "tests/test_engineering.py",
+    "sha256": "d81336d42aa71f32fdca65fe1bd73e35f40ca1743000612aa2131f9b5b8f71cf",
+    "supplement": false
+  },
+  {
+    "file": "tests/test_hybrid_v2.py",
+    "sha256": "3873647553c0133da04a4c2c3356582fd083845b704fd8b1dbb891f6808c8895",
+    "supplement": false
+  },
+  {
+    "file": "tests/test_supp_fusion.py",
+    "sha256": "e664c5c27e5ddd9d05cd354f107d8b5a854aa67330eeac13b7a3b581e56a45b4",
+    "supplement": true
+  },
+  {
+    "file": "tests/test_supp_inventory.py",
+    "sha256": "8cfe286852432604e46334f4cd873597491f0b73e123ab28473417bca27f5380",
+    "supplement": true
+  },
+  {
+    "file": "tests/test_supp_metrics.py",
+    "sha256": "ffa9e3190a27576b4d950ce1dbf3aa3a56526bcd22725c0a2f841067071cc2b6",
+    "supplement": true
+  },
+  {
+    "file": "tests/test_supp_transfer.py",
+    "sha256": "a5cf2111d70fd64bc3b96347a7eccf1ff2d7952f6d09f1a122071a9425a6ed0e",
+    "supplement": true
+  }
+]

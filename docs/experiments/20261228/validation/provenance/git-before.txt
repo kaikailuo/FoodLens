@@ -1,0 +1,33 @@
+## exp/foodlens-4090d-20261225-173520
+ M foodlens/training.py
+ M scripts/loop_decode.py
+ M scripts/loop_ingredients.py
+ M scripts/loop_quantity.py
+?? scripts/night_audit.py
+?? scripts/night_candidates.py
+?? scripts/night_caption.py
+?? scripts/night_export.py
+?? scripts/night_extra.py
+?? scripts/night_figures.py
+?? scripts/night_judge.py
+?? scripts/night_lists.py
+?? scripts/night_mbr.py
+?? scripts/night_meals.py
+?? scripts/night_oof.py
+?? scripts/night_profile.py
+?? scripts/night_replay.py
+?? scripts/night_shuffle.py
+?? scripts/night_stats.py
+?? scripts/night_transfer.py
+?? scripts/refine_caption.py
+?? scripts/refine_density.py
+?? scripts/refine_folds.py
+?? scripts/refine_locked.py
+?? scripts/refine_more.py
+?? scripts/refine_score.py
+?? scripts/refine_stack.py
+?? scripts/refine_stats.py
+?? scripts/refine_views.py
+?? tests/test_night.py
+?? tests/test_refine.py
+aef6c1b0d1edcad27297b82c9e960e3ca880e2d3

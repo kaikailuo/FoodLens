@@ -1,0 +1,20 @@
+Splits, identifiers, RGB manifest, vocabulary and train-only statistics OK {'test': 506, 'train': 2338, 'val': 414} 151
+Verified 70380 raw rows and 6290 structural values, unique file hashes 159 distinct record sets 159 empty count histogram {6: 15, 0: 140, 4: 2, 5: 8, 7: 5}
+S3 RGB records equal 37 changed sets ['dish_1561576051', 'dish_1561576680', 'dish_1561578417', 'dish_1564170283', 'dish_1561753275', 'dish_1561753649']
+S4_123 RGB records equal 95 changed sets ['dish_1561580322', 'dish_1564170967']
+S3 S0 name_micro_f1 0.0018173 -0.0053134 0.0092875
+S3 S0 weight_union_mae 0.0879029 -0.2896225 0.4490179
+S3 S0 kcal_mae -1.1572464 -2.4694384 0.1326691
+S1 S0 name_micro_f1 -0.0029441 -0.0080314 0.0015222
+S1 S0 weight_union_mae 0.3755183 0.1595555 0.6059371
+S1 S0 kcal_mae 0.0 0.0 0.0
+T4_mean T1_mean name_micro_f1 0.0067637 -0.012815 0.0262443
+T4_mean T1_mean weight_union_mae -2.0445831 -3.0492348 -1.0828198
+T4_mean T1_mean kcal_mae -0.9429952 -1.7091143 -0.1101973
+V4_on2_avg A4_visual name_micro_f1 -0.0147502 -0.0233347 -0.0067495
+V4_on2_avg A4_visual weight_union_mae 0.2230897 -0.0779328 0.540107
+V4_on2_avg A4_visual kcal_mae 0.0 0.0 0.0
+Enc_dual_avg Enc_sig_avg name_micro_f1 0.002211 -0.0105957 0.0157534
+Enc_dual_avg Enc_sig_avg weight_union_mae -0.6129216 -1.1978309 -0.0269373
+Enc_dual_avg Enc_sig_avg kcal_mae 0.0 0.0 0.0
+PASS

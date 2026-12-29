@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1152pt" height="648pt" viewBox="0 0 1152 648" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.5, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 648
+L 1152 648
+L 1152 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 80.171136 418.82832
+L 196.373376 418.82832
+Q 217.501056 418.82832 217.501056 410.68944
+L 217.501056 316.685376
+Q 217.501056 308.546496 196.373376 308.546496
+L 80.171136 308.546496
+Q 59.043456 308.546496 59.043456 316.685376
+L 59.043456 410.68944
+Q 59.043456 418.82832 80.171136 418.82832
+z
+" clip-path="url(#p7dd66982a9)" style="fill: #f4f7f9; stroke: #142f40; stroke-width: 1.25; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 276.65856 430.629696
+L 517.514112 430.629696
+Q 538.641792 430.629696 538.641792 422.490816
+L 538.641792 305.290944
+Q 538.641792 297.152064 517.514112 297.152064
+L 276.65856 297.152064
+Q 255.53088 297.152064 255.53088 305.290944
+L 255.53088 422.490816
+Q 255.53088 430.629696 276.65856 430.629696
+z
+" clip-path="url(#p7dd66982a9)" style="fill: #eef5fc; stroke: #3267a5; stroke-width: 1.25; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 616.814208 328.486752
+L 823.865472 328.486752
+Q 844.993152 328.486752 844.993152 320.347872
+L 844.993152 209.659104
+Q 844.993152 201.520224 823.865472 201.520224
+L 616.814208 201.520224
+Q 595.686528 201.520224 595.686528 209.659104
+L 595.686528 320.347872
+Q 595.686528 328.486752 616.814208 328.486752
+z
+" clip-path="url(#p7dd66982a9)" style="fill: #eaf7f3; stroke: #00796e; stroke-width: 1.25; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 616.814208 525.040704
+L 823.865472 525.040704
+Q 844.993152 525.040704 844.993152 516.901824
+L 844.993152 406.213056
+Q 844.993152 398.074176 823.865472 398.074176
+L 616.814208 398.074176
+Q 595.686528 398.074176 595.686528 406.213056
+L 595.686528 516.901824
+Q 595.686528 525.040704 616.814208 525.040704
+z
+" clip-path="url(#p7dd66982a9)" style="fill: #fff5eb; stroke: #b85a1c; stroke-width: 1.25; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 922.109184 430.629696
+L 1073.172096 430.629696
+Q 1094.299776 430.629696 1094.299776 422.490816
+L 1094.299776 305.290944
+Q 1094.299776 297.152064 1073.172096 297.152064
+L 922.109184 297.152064
+Q 900.981504 297.152064 900.981504 305.290944
+L 900.981504 422.490816
+Q 900.981504 430.629696 922.109184 430.629696
+z
+" clip-path="url(#p7dd66982a9)" style="fill: #f4f7f9; stroke: #142f40; stroke-width: 1.25; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; text-anchor: middle; fill: #142f40" x="138.272256" y="351.878065" transform="rotate(-0 138.272256 351.878065)">单张 RGB</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12.2px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #142f40" transform="translate(107.772256 380.328932)">原图与裁剪</text>
+    <text style="font-size: 12.2px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #142f40" transform="translate(107.772256 397.203629)">镜像与旋转</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; text-anchor: middle; fill: #3267a5" x="397.086336" y="348.370208" transform="rotate(-0 397.086336 348.370208)">共享视觉特征</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12.2px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #142f40" transform="translate(345.670008 385.410195)">DINOv2 与 SigLIP2</text>
+    <text style="font-size: 12.2px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #142f40" transform="translate(338.781773 402.54033)">全局向量及 8×8 网格</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; text-anchor: middle; fill: #00796e" x="720.33984" y="250.524592" transform="rotate(-0 720.33984 250.524592)">PortionNet × 3</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 12.2px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #142f40" transform="translate(655.916215 285.1488)">四视角 · 训练集 151 类</text>
+    <text style="font-size: 12.2px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #142f40" transform="translate(659.33984 302.023496)">名称、数量和食材克重</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; text-anchor: middle; fill: #b85a1c" x="720.33984" y="447.109794" transform="rotate(-0 720.33984 447.109794)">QuantityNet × 3</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12.2px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #142f40" transform="translate(662.706277 481.702752)">前两视角 · 差值监督</text>
+    <text style="font-size: 12.2px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #142f40" transform="translate(653.23984 498.577448)">重量、热量和三大营养素</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; text-anchor: middle; fill: #142f40" x="997.64064" y="348.370208" transform="rotate(-0 997.64064 348.370208)">完整 JSON</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12.2px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #142f40" transform="translate(961.04064 385.403523)">合并两路预测</text>
+    <text style="font-size: 12.2px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #142f40" transform="translate(954.94064 402.27822)">校验字段和数值</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 219.50473 363.89088
+Q 235.461655 363.89088 249.406119 363.89088
+" style="fill: none; stroke: #53697a; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 243.006119 360.69088
+L 249.406119 363.89088
+L 243.006119 367.09088
+z
+" style="fill: #53697a; stroke: #53697a; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 539.605717 362.141361
+Q 566.106351 314.042826 591.635837 267.706921
+" style="fill: none; stroke: #53697a; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 585.744655 271.768199
+L 591.635837 267.706921
+L 591.35015 274.856634
+z
+" style="fill: #53697a; stroke: #53697a; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 845.945116 265.951289
+Q 871.931279 314.04086 896.960716 360.359929
+" style="fill: none; stroke: #53697a; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 896.733411 353.208122
+L 896.960716 360.359929
+L 891.102888 356.250689
+z
+" style="fill: #53697a; stroke: #53697a; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 539.622481 365.6345
+Q 566.108298 412.725088 591.607558 458.061621
+" style="fill: none; stroke: #53697a; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 591.259232 450.914687
+L 591.607558 458.061621
+L 585.681015 454.052122
+z
+" style="fill: #53697a; stroke: #53697a; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 845.958269 459.807859
+Q 871.9299 412.726052 896.929487 367.406383
+" style="fill: none; stroke: #53697a; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 891.036243 371.464668
+L 896.929487 367.406383
+L 896.640169 374.555949
+z
+" style="fill: #53697a; stroke: #53697a; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+  </g>
+  <g id="line2d_1">
+   <path d="M 59.904 579.312
+L 1094.4 579.312
+" style="fill: none; stroke: #dce5e9; stroke-linecap: square"/>
+  </g>
+  <g id="text_11">
+   <text style="font-weight: 700; font-size: 14px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; text-anchor: start; fill: #00796e" x="59.904" y="49.248" transform="rotate(-0 59.904 49.248)">FOODLENS   /   任务二补充实验      06     推荐结构</text>
+  </g>
+  <g id="text_12">
+   <text style="font-weight: 700; font-size: 27px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; text-anchor: start; fill: #142f40" x="59.904" y="110.808" transform="rotate(-0 59.904 110.808)">一张 RGB 图片，两条独立的预测路径</text>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 12.4px; font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', sans-serif; text-anchor: start; fill: #53697a" x="59.904" y="614.304" transform="rotate(-0 59.904 614.304)">V4 负责清单，QuantityNet 负责总量。两条路径共享图像特征。总量训练用相邻增量监督，实际推理只读一张图，不需要配对图或食材标签。</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7dd66982a9">
+   <rect x="49.536" y="152.28" width="1056.384" height="406.944"/>
+  </clipPath>
+ </defs>
+</svg>

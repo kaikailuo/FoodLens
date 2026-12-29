@@ -31,3 +31,7 @@ foodlens_engineering/scripts/food500_source_lock.json -text !eol whitespace=trai
 
 # Curated evidence hashes refer to the exact committed bytes.
 docs/experiments/midterm-20261202/evidence/** -text !eol
+
+# Keep supplemental tables stable across platforms.
+docs/experiments/20261228/**/*.csv text eol=lf
+*.xlsx binary

@@ -1,0 +1,19 @@
+﻿model,stage,split,samples,batch,seconds,allocated_peak_bytes,hardware,source,views,prompt,adapter,statuses,truncated,model_revision
+clip,features,train,2338,96,8.017336141318083,763734528,RTX 4090,/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/rgb-20261223/features/clip-nutrition-train.json,2,,,,,
+dinov2,features,train,2338,24,32.97320939600468,2230086656,RTX 4090,/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/rgb-20261223/features/dinov2-nutrition-train.json,2,,,,,
+siglip2,features,train,2338,24,32.11668033152819,3388057600,RTX 4090,/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/rgb-20261223/features/siglip2-nutrition-train.json,2,,,,,
+clip,features,val,414,96,2.4271474555134773,763734528,RTX 4090,/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/rgb-20261223/features/clip-nutrition-val.json,2,,,,,
+dinov2,features,val,414,24,6.616440199315548,2230086656,RTX 4090,/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/rgb-20261223/features/dinov2-nutrition-val.json,2,,,,,
+siglip2,features,val,414,24,6.271475110203028,3388057600,RTX 4090,/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/rgb-20261223/features/siglip2-nutrition-val.json,2,,,,,
+dinov2,large,train,2338,24,49.666903764009476,2240441344,RTX 4090,/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/rgb-20261223/large/dinov2-nutrition-train.json,2,,,,,
+siglip2,large,train,2338,24,44.60770087316632,3398674432,RTX 4090,/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/rgb-20261223/large/siglip2-nutrition-train.json,2,,,,,
+dinov2,large,val,414,24,11.539207078516483,2240441344,RTX 4090,/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/rgb-20261223/large/dinov2-nutrition-val.json,2,,,,,
+siglip2,large,val,414,24,9.012974638491869,3398674432,RTX 4090,/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/rgb-20261223/large/siglip2-nutrition-val.json,2,,,,,
+dinov2,novel,train,2338,16,59.95723382383585,,RTX 4090,/tmp/foodlens-loop-20261223/novel/dinov2-nutrition-train.json,2,,,,,
+siglip2,novel,train,2338,16,48.46885887533426,,RTX 4090,/tmp/foodlens-loop-20261223/novel/siglip2-nutrition-train.json,2,,,,,
+dinov2,novel,val,414,16,12.012024745345116,,RTX 4090,/tmp/foodlens-loop-20261223/novel/dinov2-nutrition-val.json,2,,,,,
+siglip2,novel,val,414,16,12.522398173809052,,RTX 4090,/tmp/foodlens-loop-20261223/novel/siglip2-nutrition-val.json,2,,,,,
+C,generation,val,414,16,330.6693174690008,10920792064,NVIDIA GeForce RTX 4090,/root/autodl-tmp/FoodLens-sync-20261222/foodlens_engineering/artifacts/all-4090-20261223-1233/nutrition/C.done.json,,P0,L0,"{""ok"": 412, ""parse_failed"": 2}",2,ebb281ec70b05090aa6165b016eac8ec08e71b17
+D,generation,val,414,16,357.14343962073326,11086412800,NVIDIA GeForce RTX 4090,/root/autodl-tmp/FoodLens-sync-20261222/foodlens_engineering/artifacts/all-4090-20261223-1233/nutrition/D.done.json,,P2-Completion,L0,"{""ok"": 412, ""parse_failed"": 2}",2,ebb281ec70b05090aa6165b016eac8ec08e71b17
+E,generation,val,414,16,359.6135302633047,10920792064,NVIDIA GeForce RTX 4090,/root/autodl-tmp/FoodLens-sync-20261222/foodlens_engineering/artifacts/all-4090-20261223-1233/nutrition/E.done.json,,P0,L1,"{""ok"": 413, ""parse_failed"": 1}",1,ebb281ec70b05090aa6165b016eac8ec08e71b17
+F,generation,val,414,16,381.3022298999131,11085880320,NVIDIA GeForce RTX 4090,/root/autodl-tmp/FoodLens-sync-20261222/foodlens_engineering/artifacts/all-4090-20261223-1233/nutrition/F.done.json,,P2-Completion,L1,"{""ok"": 412, ""parse_failed"": 2}",2,ebb281ec70b05090aa6165b016eac8ec08e71b17
