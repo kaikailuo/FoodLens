@@ -1,0 +1,218 @@
+{
+  "time": "2026-12-28T14:13:14.718513+00:00",
+  "split": "test",
+  "count": 4938,
+  "metrics": [
+    "BLEU-4",
+    "METEOR",
+    "ROUGE-L",
+    "CIDEr-D"
+  ],
+  "nodes": {
+    "3": {
+      "validation": {
+        "BLEU-4": 0.05780296021112429,
+        "METEOR": 0.12154359558552122,
+        "ROUGE-L": 0.28528457818320224,
+        "CIDEr-D": 0.4182336586610952
+      },
+      "epoch": 26,
+      "decoder": "greedy",
+      "checkpoint": "/root/autodl-tmp/FoodLens-sync-20261222/foodlens_engineering/artifacts/all-4090-20261223-1233/visual/b/best.pt"
+    },
+    "4": {
+      "validation": {
+        "BLEU-4": 0.09558785883438245,
+        "METEOR": 0.16749176000250976,
+        "ROUGE-L": 0.3539557978504057,
+        "CIDEr-D": 0.8712093896091441
+      },
+      "source": "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/loop-20261223/without-hint-ce/top.json",
+      "validation_protocol": {
+        "samples": 1993,
+        "checkpoint": "20a3b421f314a656e612559140a6cfd816a5ecb823fc129a3f719f3d1a7232d5",
+        "features": {
+          "dinov2-caption-val.pt": "418ad7dfb5f33b90f241ec4572cfc43983a501aab688c7a5fe4bbfe9b1ec49ef",
+          "siglip2-caption-val.pt": "93d1ff573be122edc9297b41b500940531b2bae58b06b1ceab6151211f9e3655"
+        },
+        "categories": "61228cbd058ceeb8f64742926d98c82929544016553c37621f94db933a5dc372",
+        "threshold": 0.3,
+        "beams": 5,
+        "also": []
+      },
+      "checkpoint": "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/loop-20261223/paired-ce/final.pt",
+      "cached_prediction": null
+    },
+    "5": {
+      "validation": {
+        "BLEU-4": 0.10248800557842531,
+        "METEOR": 0.17367484775938022,
+        "ROUGE-L": 0.3627361872950117,
+        "CIDEr-D": 0.9604518018444715
+      },
+      "source": "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/loop-20261223/decoded-ce/top.json",
+      "validation_protocol": {
+        "samples": 1993,
+        "checkpoint": "20a3b421f314a656e612559140a6cfd816a5ecb823fc129a3f719f3d1a7232d5",
+        "features": {
+          "dinov2-caption-val.pt": "418ad7dfb5f33b90f241ec4572cfc43983a501aab688c7a5fe4bbfe9b1ec49ef",
+          "siglip2-caption-val.pt": "93d1ff573be122edc9297b41b500940531b2bae58b06b1ceab6151211f9e3655"
+        },
+        "categories": "0265d94bb043fd33f4deb76efa45902760c9689375214e5a8e8790546e811058",
+        "threshold": 0.3,
+        "beams": 5,
+        "also": []
+      },
+      "checkpoint": "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/loop-20261223/paired-ce/final.pt",
+      "cached_prediction": null
+    },
+    "6": {
+      "validation": {
+        "BLEU-4": 0.1080021311552596,
+        "METEOR": 0.17828650064589852,
+        "ROUGE-L": 0.3751250126050396,
+        "CIDEr-D": 1.038429071290381
+      },
+      "source": "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/loop-20261223/decoded-scst/top.json",
+      "validation_protocol": {
+        "samples": 1993,
+        "checkpoint": "44d2ded16e3448340d75a0cef3ae0cb0754aa284e5adb1d7767aa6f49c5ddc1e",
+        "features": {
+          "dinov2-caption-val.pt": "418ad7dfb5f33b90f241ec4572cfc43983a501aab688c7a5fe4bbfe9b1ec49ef",
+          "siglip2-caption-val.pt": "93d1ff573be122edc9297b41b500940531b2bae58b06b1ceab6151211f9e3655"
+        },
+        "categories": "0265d94bb043fd33f4deb76efa45902760c9689375214e5a8e8790546e811058",
+        "threshold": 0.3,
+        "beams": 5,
+        "also": []
+      },
+      "checkpoint": "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/loop-20261223/paired-scst/final.pt",
+      "cached_prediction": null
+    },
+    "7": {
+      "validation": {
+        "BLEU-4": 0.10865846172622973,
+        "METEOR": 0.17790601732608086,
+        "ROUGE-L": 0.37606930052381043,
+        "CIDEr-D": 1.0484983355495074
+      },
+      "source": "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/loop-20261223/mix-new/top.json",
+      "validation_protocol": {
+        "samples": 1993,
+        "threshold": 0.3,
+        "beams": 10,
+        "checkpoint": "44d2ded16e3448340d75a0cef3ae0cb0754aa284e5adb1d7767aa6f49c5ddc1e",
+        "also": [
+          "50570281d59eb63523786e3e4bdc59c16ee508077237305c3c19f36f208de720",
+          "ea0c937d355b3e43e47de8ac46f0905b4a98161996e8339f98605e52e762a54e"
+        ],
+        "features": {
+          "final.pt1": {
+            "dinov2-caption-val.pt": "418ad7dfb5f33b90f241ec4572cfc43983a501aab688c7a5fe4bbfe9b1ec49ef",
+            "siglip2-caption-val.pt": "93d1ff573be122edc9297b41b500940531b2bae58b06b1ceab6151211f9e3655"
+          },
+          "final.pt2": {
+            "dinov2-caption-val.pt": "418ad7dfb5f33b90f241ec4572cfc43983a501aab688c7a5fe4bbfe9b1ec49ef",
+            "siglip2-caption-val.pt": "93d1ff573be122edc9297b41b500940531b2bae58b06b1ceab6151211f9e3655"
+          },
+          "final.pt3": {
+            "dinov2-caption-val.pt": "418ad7dfb5f33b90f241ec4572cfc43983a501aab688c7a5fe4bbfe9b1ec49ef",
+            "siglip2-caption-val.pt": "8d83288b1cc5e58d1f376c61e220003fb2e7499a88dde09b76f44ec054e28b65"
+          }
+        },
+        "categories": "0265d94bb043fd33f4deb76efa45902760c9689375214e5a8e8790546e811058",
+        "length_penalty": 0.85
+      },
+      "checkpoint": null,
+      "cached_prediction": "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/test-loop-0b9cbd9-20261223/full/beam-0.jsonl"
+    },
+    "8": {
+      "validation": {
+        "BLEU-4": 0.1126272032442856,
+        "METEOR": 0.18447884040062604,
+        "ROUGE-L": 0.37924235796150246,
+        "CIDEr-D": 1.059389520108491
+      },
+      "source": "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/loop-20261223/mix-new/rank.json",
+      "validation_protocol": {
+        "samples": 1993,
+        "threshold": 0.3,
+        "beams": 10,
+        "checkpoint": "44d2ded16e3448340d75a0cef3ae0cb0754aa284e5adb1d7767aa6f49c5ddc1e",
+        "also": [
+          "50570281d59eb63523786e3e4bdc59c16ee508077237305c3c19f36f208de720",
+          "ea0c937d355b3e43e47de8ac46f0905b4a98161996e8339f98605e52e762a54e"
+        ],
+        "features": {
+          "final.pt1": {
+            "dinov2-caption-val.pt": "418ad7dfb5f33b90f241ec4572cfc43983a501aab688c7a5fe4bbfe9b1ec49ef",
+            "siglip2-caption-val.pt": "93d1ff573be122edc9297b41b500940531b2bae58b06b1ceab6151211f9e3655"
+          },
+          "final.pt2": {
+            "dinov2-caption-val.pt": "418ad7dfb5f33b90f241ec4572cfc43983a501aab688c7a5fe4bbfe9b1ec49ef",
+            "siglip2-caption-val.pt": "93d1ff573be122edc9297b41b500940531b2bae58b06b1ceab6151211f9e3655"
+          },
+          "final.pt3": {
+            "dinov2-caption-val.pt": "418ad7dfb5f33b90f241ec4572cfc43983a501aab688c7a5fe4bbfe9b1ec49ef",
+            "siglip2-caption-val.pt": "8d83288b1cc5e58d1f376c61e220003fb2e7499a88dde09b76f44ec054e28b65"
+          }
+        },
+        "categories": "0265d94bb043fd33f4deb76efa45902760c9689375214e5a8e8790546e811058",
+        "length_penalty": 0.85
+      },
+      "checkpoint": null,
+      "cached_prediction": "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/test-loop-0b9cbd9-20261223/full/rank/similarity.jsonl"
+    }
+  },
+  "git": "aef6c1b0d1edcad27297b82c9e960e3ca880e2d3",
+  "cwd": "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering",
+  "command": "bash /root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/caption-test-p14-20261228-2212/run.sh",
+  "code": {
+    "foodlens/data.py": "1939ad6fb8da0b4140b01a95268dcdba060094e42865d27aedee0d73baaaecaf",
+    "foodlens/training.py": "7ce513b3d7af82964db5002669c703080915a6e4d37e5c0834b464aa92430e80",
+    "foodlens/runtime.py": "a7fa01e91b427ebc2ed034fbad416392fec0998cabfa2b7d02095a044d7595be",
+    "foodlens/decode.py": "de65d361ccfc0b4ce723b82b7b98b25b2b253c94876b88809aae5c9930dd6093",
+    "foodlens/caption_metrics.py": "48bfb4b2c10148289de7bd3f63e9a7492505ff6a9e680b1439b85b92377970c2",
+    "foodlens/commands.py": "c1417819a08fb1c92d7edc3931e80e7a9e319251401a585ab987a3fe32beb635",
+    "foodlens/vit_caption.py": "e27a23259396ed288711310b6ee4edee181df7fa420be2f36273bf03fe697f55",
+    "foodlens/models.py": "7214ba0272d176be41c35be573794293eb939a6638373ab2ee17d86d7cca80ec",
+    "scripts/vit_caption.py": "4e264b46e88ebe99f54d13c40e0f73e58dd22cd593e214411de32c933b287b21",
+    "scripts/rgb_text.py": "ca04599f8d2f0bd3ae44a8cb59a885551c362bd1291878684c2dd8fd3e79722e"
+  },
+  "files": {
+    "/root/autodl-tmp/FoodLens/data/caption_manifest.jsonl": "9d85e824a84a87e3c790dec34e8df8064586d1d368b3dc6d8a0ffc7d8d417485",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/formal-5f4f319-20261223/test/rgb/caption-test.jsonl": "f6b1b7d3750088d40dee876f0a31b41e4acb2050b15205cf6b01f90e9524d977",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/formal-5f4f319-20261223/test/categories.jsonl": "5d999c255b13896f18dece29c45e4a6bfcebc41b07b06665009a7e1ad9e516c7",
+    "/tmp/foodlens-test-5f4f319-20261223/grid/dinov2-caption-test.pt": "f5bf0e320e0b94c33ebd40eae56164b69599e30f3f85cbd9b1e8ce4a61ef4520",
+    "/tmp/foodlens-test-5f4f319-20261223/grid/siglip2-caption-test.pt": "89bca07e4e907bf82919ffa025d8d2eb66913ee7fdeb3563c80d70acf4de48e5",
+    "/root/autodl-tmp/FoodLens-sync-20261222/foodlens_engineering/artifacts/all-4090-20261223-1233/visual/b/best_validation.json": "a81e02d0947a7c33725ee202d81d1d1d932a19dd310ebe71ae1b8d6a3a8b719f",
+    "/root/autodl-tmp/FoodLens-sync-20261222/foodlens_engineering/artifacts/all-4090-20261223-1233/visual/b/run.json": "b8bfe372992da2590d18133a6e308001217c1a44ed6948c00c477341a8a7c987",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/test-loop-0b9cbd9-20261223/freeze.json": "5c1aba1791e93463a29a02ff10491881407cecbd52f53e62f059ce4dd7136646",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/caption-test-p14-20261228-2212/retest.py": "da60fafc22491bf2ae14c06e3a75c9db28041a07d5ada8109cb1f8da966156a0",
+    "/root/autodl-tmp/FoodLens-sync-20261222/foodlens_engineering/artifacts/all-4090-20261223-1233/visual/b/best.pt": "a951c78445a2b0afea5519439d29a65890c46f61ba44acde313e2f1fdfa08481",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/loop-20261223/paired-ce/final.pt": "20a3b421f314a656e612559140a6cfd816a5ecb823fc129a3f719f3d1a7232d5",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/loop-20261223/paired-scst/final.pt": "44d2ded16e3448340d75a0cef3ae0cb0754aa284e5adb1d7767aa6f49c5ddc1e",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/test-loop-0b9cbd9-20261223/full/beam-0.jsonl": "bc5c8e392ccde6b8cbdb03fbecf08f7b94e35a5708ef4c8a9e89c4c2b1ff744c",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/test-loop-0b9cbd9-20261223/full/rank/similarity.jsonl": "f487af0e6a96f13ea53e1a17ee217a214a4f863411f8750b73a9e602cc2cb050",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/loop-20261223/without-hint-ce/protocol.json": "373e6be4d7125019810c38787da21d4272c87da059865f4d2e00df3cb7abe00d",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/loop-20261223/without-hint-ce/top.json": "ce612deebc787878d482ea35a6c336dd6f5de0183351c3ffd49f1815e6d7f6d9",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/loop-20261223/decoded-ce/protocol.json": "26d0841cb6e62de604d71cfda8b1e2613b7240593468af557182b837b46e0a00",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/loop-20261223/decoded-ce/top.json": "63b520f302dbd1f055180f6b429e7a307af6d080be00ea36cff1c595529f7ba8",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/loop-20261223/decoded-scst/protocol.json": "ec44631d3f03a6278d0e4ae65cc3b177ea17ee056540fac678c9a8e1b6117e66",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/loop-20261223/decoded-scst/top.json": "e8bc53d3bae478eb5959450e253a1ce60b2720476d6ff216e521e8e155bcf62d",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/loop-20261223/mix-new/protocol.json": "03198c8035b1f390c64573e9364fbbe9ef52fcbf1a75775ec60c436a5aca21d5",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/loop-20261223/mix-new/top.json": "c176ad20d4425849d18f57e6e3bd62b6234fc41e224b8d68ee7172ee9f735455",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/loop-20261223/mix-new/rank.json": "9533eb6816d7d3acccb66352990bdf4656c050a1ce0d86e2469b2da303370c47",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/test-loop-0b9cbd9-20261223/full/beam-1.jsonl": "35719fe897a2402dda3c57b161f44dfdc9d96bb59967330e4707a6ec021f4d8b",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/test-loop-0b9cbd9-20261223/full/beam-2.jsonl": "18301972d099b3085505c67e24d88c475bd3b3847d6c0e3ed5778367a2b8c317",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/test-loop-0b9cbd9-20261223/full/beam-3.jsonl": "89dc1bd21bab0265e5777c9b399f6bd3da9547996d937bf653aab6c05257dff6",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/test-loop-0b9cbd9-20261223/full/beam-4.jsonl": "dfca4dd5125dff647dede287d44ab324bf0ea2d2de398b28506d0bb5ef16db0c",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/test-loop-0b9cbd9-20261223/full/beam-5.jsonl": "6750d454833f9a1ca05324283f8fb394c50e0dc7fb3058e9b69d797441be48e3",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/test-loop-0b9cbd9-20261223/full/beam-6.jsonl": "80965a5565edb500bd4fabc39eb47d67a0d3fb0a26e309ab75048449d5f49ff3",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/test-loop-0b9cbd9-20261223/full/beam-7.jsonl": "cfe6f0d82d8d8fb7a4a063de1d702477ad115feecab233b46938c5d7869c763c",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/test-loop-0b9cbd9-20261223/full/beam-8.jsonl": "8cf58d87590b2b6b72cbd0981ac9636b95240882250a0a1b7b7110fc00533350",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/test-loop-0b9cbd9-20261223/full/beam-9.jsonl": "59a84008fb2615ed23a76b1afe467a9ec1a46946852f80da2b4cf8bdba932504",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/test-loop-0b9cbd9-20261223/full/protocol.json": "21716215721346a42e2a4ee8aa2796813e3c5b34770c64ec9271f04ba11a32fe",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/test-loop-0b9cbd9-20261223/full/rank/protocol.json": "b34e0f9fd504b65cbc0e5dc7f5a4513d33eb83a0bfe6ec08646500591a6a2bd8"
+  }
+}

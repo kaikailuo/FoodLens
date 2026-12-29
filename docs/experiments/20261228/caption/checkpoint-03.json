@@ -1,0 +1,13 @@
+{
+  "checkpoint": "a951c78445a2b0afea5519439d29a65890c46f61ba44acde313e2f1fdfa08481",
+  "progress": {
+    "epoch": 26,
+    "step": 28860,
+    "best": 0.4182336586610952,
+    "bad_epochs": 0
+  },
+  "validation": "a81e02d0947a7c33725ee202d81d1d1d932a19dd310ebe71ae1b8d6a3a8b719f",
+  "step": 28860,
+  "source": "/root/autodl-tmp/FoodLens-sync-20261222/foodlens_engineering/artifacts/all-4090-20261223-1233/visual/b/best.pt",
+  "epoch": 26
+}
