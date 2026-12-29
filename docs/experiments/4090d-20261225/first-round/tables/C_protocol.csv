@@ -1,0 +1,4 @@
+﻿split,n,group,seed,arm,vs,metric,unit,value,baseline,delta,lo95,hi95,status
+Val,1993,all,fixed,word_v1 + Java,,METEOR,raw,0.18425974245786103,,,,,primary corpus
+Val,1993,all,fixed,PTB + Java,,METEOR,raw,0.18057802217674088,,,,,diagnostic corpus
+Val,1993,all,fixed,word_v1 + NLTK,,METEOR,raw,0.35007629148301767,,,,,diagnostic mean

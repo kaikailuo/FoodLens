@@ -1,0 +1,23 @@
+{
+  "device": "NVIDIA GeForce RTX 4080 SUPER",
+  "batch": 8,
+  "samples": 506,
+  "seconds": 51.2245396199869,
+  "ms_per_image": 101.23426802368952,
+  "images_per_second": 9.878078041380148,
+  "peak_allocated_bytes": 4031267840,
+  "peak_reserved_bytes": 4487905280,
+  "parameters": {
+    "dinov2": 304368640,
+    "siglip2": 1136008498,
+    "V4_42": 3336034,
+    "V4_777": 3336034,
+    "V4_123": 2156386,
+    "QuantityNet_2026": 2398883,
+    "QuantityNet_777": 2398883,
+    "QuantityNet_123": 1415843
+  },
+  "total_parameters": 1455419201,
+  "warmup": "first 8 validation images. All match historical fresh RGB.",
+  "scope": "Test file reads to in-memory JSON. Excludes model load, validation warmup, output writes, metrics. One measured pass."
+}

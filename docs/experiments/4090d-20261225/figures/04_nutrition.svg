@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="503" viewBox="0 0 1100 503" role="img"><title>六视角与训练集校准的收益集中在哪些字段？</title>
+<style>text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="28" y="42" fill="#132e43" font-size="27" font-weight="700" text-anchor="start">六视角与训练集校准的收益集中在哪些字段？</text>
+<text x="28" y="75" fill="#4a6473" font-size="17" font-weight="400" text-anchor="start">验证集 414 份餐盘，其中 171 份至少有五种食材。所有对照固定食材和克重，仅改变整餐总量。</text>
+<text x="28" y="116" fill="#4a6473" font-size="16" font-weight="600" text-anchor="start">对照</text>
+<text x="522" y="116" fill="#4a6473" font-size="16" font-weight="600" text-anchor="middle">MAE 差值，向左更好</text>
+<text x="800" y="116" fill="#4a6473" font-size="16" font-weight="600" text-anchor="start">差值与 95% 区间</text>
+<line x1="28" y1="128" x2="1070" y2="128" stroke="#abc4cc" stroke-width="1" stroke-linecap="round"/>
+<line x1="285.0" y1="135" x2="285.0" y2="403" stroke="#e2eaed" stroke-width="1" stroke-linecap="round"/>
+<text x="285.0" y="426" fill="#566c7b" font-size="14" font-weight="400" text-anchor="middle">-5</text>
+<line x1="344.0" y1="135" x2="344.0" y2="403" stroke="#e2eaed" stroke-width="1" stroke-linecap="round"/>
+<text x="344.0" y="426" fill="#566c7b" font-size="14" font-weight="400" text-anchor="middle">-4</text>
+<line x1="403.0" y1="135" x2="403.0" y2="403" stroke="#e2eaed" stroke-width="1" stroke-linecap="round"/>
+<text x="403.0" y="426" fill="#566c7b" font-size="14" font-weight="400" text-anchor="middle">-3</text>
+<line x1="462.0" y1="135" x2="462.0" y2="403" stroke="#e2eaed" stroke-width="1" stroke-linecap="round"/>
+<text x="462.0" y="426" fill="#566c7b" font-size="14" font-weight="400" text-anchor="middle">-2</text>
+<line x1="521.0" y1="135" x2="521.0" y2="403" stroke="#e2eaed" stroke-width="1" stroke-linecap="round"/>
+<text x="521.0" y="426" fill="#566c7b" font-size="14" font-weight="400" text-anchor="middle">-1</text>
+<line x1="580.0" y1="135" x2="580.0" y2="403" stroke="#718896" stroke-width="2" stroke-linecap="round"/>
+<text x="580.0" y="426" fill="#566c7b" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<line x1="639.0" y1="135" x2="639.0" y2="403" stroke="#e2eaed" stroke-width="1" stroke-linecap="round"/>
+<text x="639.0" y="426" fill="#566c7b" font-size="14" font-weight="400" text-anchor="middle">1</text>
+<line x1="698.0" y1="135" x2="698.0" y2="403" stroke="#e2eaed" stroke-width="1" stroke-linecap="round"/>
+<text x="698.0" y="426" fill="#566c7b" font-size="14" font-weight="400" text-anchor="middle">2</text>
+<line x1="757.0" y1="135" x2="757.0" y2="403" stroke="#e2eaed" stroke-width="1" stroke-linecap="round"/>
+<text x="757.0" y="426" fill="#566c7b" font-size="14" font-weight="400" text-anchor="middle">3</text>
+<text x="28" y="171" fill="#132e43" font-size="18" font-weight="560" text-anchor="start">全部 · 重量（g）</text>
+<line x1="437.91" y1="165" x2="561.62" y2="165" stroke="#14665e" stroke-width="3" stroke-linecap="round"/>
+<line x1="437.91" y1="158" x2="437.91" y2="172" stroke="#14665e" stroke-width="2" stroke-linecap="round"/>
+<line x1="561.62" y1="158" x2="561.62" y2="172" stroke="#14665e" stroke-width="2" stroke-linecap="round"/>
+<circle cx="499.05" cy="165" r="6.8" fill="#14665e" stroke="white" stroke-width="1.6"/>
+<text x="800" y="171" fill="#14665e" font-size="17" font-weight="600" text-anchor="start">-1.37  [-2.41, -0.31]</text>
+<text x="28" y="237" fill="#132e43" font-size="18" font-weight="560" text-anchor="start">复杂盘 · 重量（g）</text>
+<line x1="348.32" y1="231" x2="553.11" y2="231" stroke="#14665e" stroke-width="3" stroke-linecap="round"/>
+<line x1="348.32" y1="224" x2="348.32" y2="238" stroke="#14665e" stroke-width="2" stroke-linecap="round"/>
+<line x1="553.11" y1="224" x2="553.11" y2="238" stroke="#14665e" stroke-width="2" stroke-linecap="round"/>
+<circle cx="447.85" cy="231" r="6.8" fill="#14665e" stroke="white" stroke-width="1.6"/>
+<text x="800" y="237" fill="#14665e" font-size="17" font-weight="600" text-anchor="start">-2.24  [-3.93, -0.46]</text>
+<text x="28" y="303" fill="#132e43" font-size="18" font-weight="560" text-anchor="start">全部 · 热量（kcal）</text>
+<line x1="441.4" y1="297" x2="608.36" y2="297" stroke="#4f6585" stroke-width="3" stroke-linecap="round"/>
+<line x1="441.4" y1="290" x2="441.4" y2="304" stroke="#4f6585" stroke-width="2" stroke-linecap="round"/>
+<line x1="608.36" y1="290" x2="608.36" y2="304" stroke="#4f6585" stroke-width="2" stroke-linecap="round"/>
+<circle cx="525.06" cy="297" r="6.8" fill="#4f6585" stroke="white" stroke-width="1.6"/>
+<text x="800" y="303" fill="#4f6585" font-size="17" font-weight="600" text-anchor="start">-0.93  [-2.35, +0.48]</text>
+<text x="28" y="369" fill="#132e43" font-size="18" font-weight="560" text-anchor="start">复杂盘 · 热量（kcal）</text>
+<line x1="327.26" y1="363" x2="695.91" y2="363" stroke="#4f6585" stroke-width="3" stroke-linecap="round"/>
+<line x1="327.26" y1="356" x2="327.26" y2="370" stroke="#4f6585" stroke-width="2" stroke-linecap="round"/>
+<line x1="695.91" y1="356" x2="695.91" y2="370" stroke="#4f6585" stroke-width="2" stroke-linecap="round"/>
+<circle cx="512.93" cy="363" r="6.8" fill="#4f6585" stroke="white" stroke-width="1.6"/>
+<text x="800" y="369" fill="#4f6585" font-size="17" font-weight="600" text-anchor="start">-1.14  [-4.28, +1.96]</text>
+<text x="28" y="471" fill="#405871" font-size="15" font-weight="400" text-anchor="start">差值均为新方案减原版。原顺序循环分块，块长 10，重采样 5,000 次。重量和热量的数值使用不同单位。</text>
+</svg>

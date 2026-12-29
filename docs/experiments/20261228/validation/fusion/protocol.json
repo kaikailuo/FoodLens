@@ -1,0 +1,2918 @@
+{
+  "inputs": {
+    "sha256": {
+      "manifest": "0ff20634dda9a31e20942845fa798b2e109e645bde2eee6abe0f7711221930d9",
+      "sources": [
+        "2d91cd967a9955b882ad3d9a6764b63f490cbbe28804b93a2050c67f3b58c7cf",
+        "b6772ccbfc82820a222300b5bf8f90b28db95bc87501fffa6556d07388f79165",
+        "feaf97ed5a38ee6cbe1dd12f36e8d7591347ed932db0f792e272d0194d165191",
+        "066fcf08a073daefb1d9d51bfa0f3b771d215f28dc07bafecae38832ba8f107a",
+        "7f46e1c19bbba615afca24a697b252ada3514c2f0fd3e2b40650d43f57b26795"
+      ],
+      "nut-neural": "61c87e67dc96c71e15807e66053e4c29ccf875450cfc96eb0bdae568d960ca9c",
+      "nut-large": "bbd24c5141054400dba39e7f7e1a65549f8c4deef6b633cf69f6f1bb2d5952ac",
+      "meal-original": "0f1adb74780fde306ef50685ae42f4128961017584d65f46cb64dd61c4c3b9db",
+      "meal-extra": "ac746defef43efbc323d42eea1822eaba568aec6f69cbefb0bf51ddcfcbd9202",
+      "quant-difference": "a801cea54f5f54d523edd088e28462ec8a312d9aa4744f44822b3b6cae33279c",
+      "ing-standard": "403cc223d64b45a43d64a613caf548440cba42c8c76813612c3c9d6e0a38f9be",
+      "ing-local": "b58863c2e5898e60257de8085a5b3afa72e49df897ff2d880962e7bfdba197f4"
+    },
+    "source_names": [
+      "C",
+      "D",
+      "E",
+      "F",
+      "H"
+    ],
+    "sources": {
+      "C": {
+        "n": 414,
+        "status": {
+          "ok": 412,
+          "parse_failed": 2
+        },
+        "truncated": 2,
+        "empty_or_no_usable_vote": 2
+      },
+      "D": {
+        "n": 414,
+        "status": {
+          "ok": 412,
+          "parse_failed": 2
+        },
+        "truncated": 2,
+        "empty_or_no_usable_vote": 2
+      },
+      "E": {
+        "n": 414,
+        "status": {
+          "ok": 413,
+          "parse_failed": 1
+        },
+        "truncated": 1,
+        "empty_or_no_usable_vote": 1
+      },
+      "F": {
+        "n": 414,
+        "status": {
+          "ok": 412,
+          "parse_failed": 2
+        },
+        "truncated": 2,
+        "empty_or_no_usable_vote": 2
+      },
+      "H": {
+        "n": 414,
+        "status": {
+          "ok": 414
+        },
+        "truncated": 0,
+        "empty_or_no_usable_vote": 0
+      }
+    },
+    "config": {
+      "policy": "base_recall",
+      "head_weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "total_weights": [
+        0.35,
+        0.65
+      ],
+      "threshold": 0.18,
+      "minimum": 0.75,
+      "vote": 0.08,
+      "portion": 0.2,
+      "shrink": 0.45,
+      "views_batch": 16
+    },
+    "samples": 414,
+    "historical_output_sha256": "2f99785095af18271d6b9f3457c9e0a5252c5bcb76d4c68366825910eaf60cda",
+    "vocabulary": [
+      "almonds",
+      "apple",
+      "artichokes",
+      "arugula",
+      "asparagus",
+      "avocado",
+      "baby carrots",
+      "bacon",
+      "bagels",
+      "banana with peel",
+      "beef",
+      "beets",
+      "bell peppers",
+      "berries",
+      "black beans",
+      "blackberries",
+      "blue cheese",
+      "blueberries",
+      "bok choy",
+      "broccoli",
+      "brown rice",
+      "brownies",
+      "brussels sprouts",
+      "bulgur",
+      "cabbage",
+      "caesar salad",
+      "cantaloupe",
+      "carrot",
+      "cauliflower",
+      "celery",
+      "celery root",
+      "cereal",
+      "chard",
+      "chayote squash",
+      "cheese",
+      "cheese pizza",
+      "cherry tomatoes",
+      "chia seeds",
+      "chicken",
+      "chicken apple sausage",
+      "chicken breast",
+      "chicken salad",
+      "chicken thighs",
+      "chickpeas",
+      "chilaquiles",
+      "chili",
+      "cod",
+      "cookies",
+      "corn",
+      "corn on the cob",
+      "cottage cheese",
+      "country rice",
+      "couscous",
+      "cranberries",
+      "cream cheese",
+      "croutons",
+      "cucumbers",
+      "egg whites",
+      "eggplant",
+      "eggs",
+      "feta cheese",
+      "figs",
+      "fish",
+      "fried rice",
+      "frozen yogurt",
+      "fruit salad",
+      "garden salad",
+      "goat cheese",
+      "granola",
+      "grapefruit juice",
+      "grapes",
+      "greek salad",
+      "greek yogurt",
+      "green beans",
+      "grilled chicken",
+      "ground turkey",
+      "hash browns",
+      "hominy",
+      "honeydew melons",
+      "ice cream cones",
+      "jalapenos",
+      "jicama",
+      "kale",
+      "kimchi",
+      "lentils",
+      "lettuce",
+      "lime",
+      "mandarin oranges",
+      "mangos",
+      "millet",
+      "mixed greens",
+      "mozzarella cheese",
+      "mushroom",
+      "mustard greens",
+      "nopales",
+      "oatmeal",
+      "olives",
+      "onions",
+      "orange",
+      "orange with peel",
+      "parmesan cheese",
+      "parsnips",
+      "pasta",
+      "pasta salad",
+      "pears",
+      "pecans",
+      "pepperoni pizza",
+      "pineapple",
+      "pizza",
+      "pork",
+      "potatoes",
+      "pumpkin seeds",
+      "quinoa",
+      "radishes",
+      "raisins",
+      "raspberries",
+      "rice noodles",
+      "roasted potatoes",
+      "salmon",
+      "sausage",
+      "scrambled eggs",
+      "snow peas",
+      "spinach (cooked)",
+      "spinach (raw)",
+      "squash",
+      "steak",
+      "strawberries",
+      "succotash",
+      "sun dried tomatoes",
+      "sunflower seeds",
+      "sweet potato",
+      "tatsoi",
+      "tempeh",
+      "tofu",
+      "tomatillo",
+      "tomatoes",
+      "tortilla chips",
+      "tuna",
+      "turkey bacon",
+      "turnips",
+      "waffles",
+      "walnuts",
+      "watermelon",
+      "wheat berry",
+      "wheat bread",
+      "white beans",
+      "white rice",
+      "wild rice",
+      "yam",
+      "yogurt",
+      "zucchini"
+    ]
+  },
+  "candidates": {
+    "S0": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "2f99785095af18271d6b9f3457c9e0a5252c5bcb76d4c68366825910eaf60cda",
+      "details": null
+    },
+    "S1": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "61daf141932888fc33e0b823916c3421243775eafb258e6450f9fd83e342ebf5",
+      "details": null
+    },
+    "S2": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "49bfcda34f2e351ccab7f5f840af2d76acb33eac323c8fcee805a36589d307f2",
+      "details": null
+    },
+    "S3": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "f0d3922024a80360deb7477f302a616fa8b3f5d0a410db0fb5afb4f2a3a9d33e",
+      "details": null
+    },
+    "A1_pure": {
+      "visual": "1",
+      "weights": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 5,
+      "sha256": "4af85edfe30bbc57015e330a29f7a25398c86f410cd25dd667447bd5a1d54f3f",
+      "details": null
+    },
+    "A1_five": {
+      "visual": "1",
+      "weights": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 6,
+      "sha256": "3b37b28c20b687bd0b33b9ca1e43772c6f20f5a42cff6dc707c0d8fbaab2bced",
+      "details": null
+    },
+    "A1_visual": {
+      "visual": "1",
+      "weights": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "sum of selected visual probabilities before voting",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "cf85f73e59f770fcc6bc97dad422b69309e64517dac8cb181815e2eb97fe5290",
+      "details": null
+    },
+    "A1_system": {
+      "visual": "1",
+      "weights": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "sum of selected visual probabilities before voting",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "5a6ecbf12d518982b753e62526464ebb2f62dd8d251c0f792d0c417d4ca03842",
+      "details": null
+    },
+    "A2_pure": {
+      "visual": "2",
+      "weights": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 6,
+      "sha256": "6ab7adac0e1760686579ccfd1f862f88a391921538c03c7c55e3d3e1e8144a62",
+      "details": null
+    },
+    "A2_five": {
+      "visual": "2",
+      "weights": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 6,
+      "sha256": "c2c016b2df7809829d727666dff207e3dc8dc2deb4e591a0205f20e1e664dbf4",
+      "details": null
+    },
+    "A2_visual": {
+      "visual": "2",
+      "weights": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "sum of selected visual probabilities before voting",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "9fd4e4a9a541267ba81ca942b955418c439abb4baf4f2cf5e60335d9ad88e687",
+      "details": null
+    },
+    "A2_system": {
+      "visual": "2",
+      "weights": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "sum of selected visual probabilities before voting",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "9ba58d861f4e35ed20e457977903b3413528bfdeda868153872b739492f03000",
+      "details": null
+    },
+    "A3_pure": {
+      "visual": "3",
+      "weights": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 7,
+      "sha256": "ce9db833fd499b8f457961e798d299487c48da8562896dc80e397a0d74c34aa0",
+      "details": null
+    },
+    "A3_five": {
+      "visual": "3",
+      "weights": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 7,
+      "sha256": "5cfddc18182f24bb7a5038a9bd01e1d3a274ddd0cd9d493af4979d800efd6bb0",
+      "details": null
+    },
+    "A3_visual": {
+      "visual": "3",
+      "weights": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "9b243ccd3c9b191437e3de0ec455c41c6deae516186c23b53e9533b06d44d867",
+      "details": null
+    },
+    "A3_system": {
+      "visual": "3",
+      "weights": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "f8a9c8df3bef57ee81b22408534661c6f2808698f12194b810e065ea2739806f",
+      "details": null
+    },
+    "A4_pure": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 5,
+      "sha256": "f503b67d316507638d453be23faad630b9a557c8a26b3bdee276f9be4789cc44",
+      "details": null
+    },
+    "A4_five": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 4,
+      "sha256": "ed9bb13484561a8f61ef92d1041f030aba273725620605f500c46576595c632e",
+      "details": null
+    },
+    "A4_visual": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "49bfcda34f2e351ccab7f5f840af2d76acb33eac323c8fcee805a36589d307f2",
+      "details": null
+    },
+    "A4_system": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "07310fc6781c4bbaa8d481467daa653f4289cd58718c6a14157b2458581ffb4f",
+      "details": null
+    },
+    "A5_pure": {
+      "visual": "12",
+      "weights": [
+        0.5,
+        0.5,
+        0.0,
+        0.0
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 6,
+      "sha256": "316d5575b65e60d5d19eb77bcee0c8b76738d91bb2caca2c62d27bcfa1d40d20",
+      "details": null
+    },
+    "A5_five": {
+      "visual": "12",
+      "weights": [
+        0.5,
+        0.5,
+        0.0,
+        0.0
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 6,
+      "sha256": "1e802369adb46ba9b22fe0b07dcd16db12180bc557b55d80a4fc08e7a469c41a",
+      "details": null
+    },
+    "A5_visual": {
+      "visual": "12",
+      "weights": [
+        0.5,
+        0.5,
+        0.0,
+        0.0
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "sum of selected visual probabilities before voting",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "2e0fd40d3aae804e47105a08320f0d8d333ae4b208842abdb9eb1cf2738b68f3",
+      "details": null
+    },
+    "A5_system": {
+      "visual": "12",
+      "weights": [
+        0.5,
+        0.5,
+        0.0,
+        0.0
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "sum of selected visual probabilities before voting",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "eb9ccae73c80dfd7a74198143c66effee6380bfc676f3c1cef01cd8067408752",
+      "details": null
+    },
+    "A6_pure": {
+      "visual": "34",
+      "weights": [
+        0.0,
+        0.0,
+        0.4285714285714286,
+        0.5714285714285715
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 7,
+      "sha256": "e7a0c5ec577c8c0b4a970356e9b447605d2536f868e4d79305702934d13ef128",
+      "details": null
+    },
+    "A6_five": {
+      "visual": "34",
+      "weights": [
+        0.0,
+        0.0,
+        0.4285714285714286,
+        0.5714285714285715
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 5,
+      "sha256": "57071fc2632ae47274ee3e7a521f9c24ac149e024d6298afddbc4788242a1ab3",
+      "details": null
+    },
+    "A6_visual": {
+      "visual": "34",
+      "weights": [
+        0.0,
+        0.0,
+        0.4285714285714286,
+        0.5714285714285715
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "778cd6d3f00392dcf3ab2c2ff5deacaa62512162a466142728a1e07f5b4062b5",
+      "details": null
+    },
+    "A6_system": {
+      "visual": "34",
+      "weights": [
+        0.0,
+        0.0,
+        0.4285714285714286,
+        0.5714285714285715
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "c7fd749110c4decaffe54e499779b68bcae5a9124ef8d70a5b9c533c47e6b4c1",
+      "details": null
+    },
+    "A7_pure": {
+      "visual": "123",
+      "weights": [
+        0.25,
+        0.25,
+        0.5,
+        0.0
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 6,
+      "sha256": "edf217f43856a291cbd281ec22a8ee18cba975eef45939377b9c900c3ae7b23b",
+      "details": null
+    },
+    "A7_five": {
+      "visual": "123",
+      "weights": [
+        0.25,
+        0.25,
+        0.5,
+        0.0
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 6,
+      "sha256": "75b417019a32d1916e6293a060b8b3196cc1e6b80d7a46bfe3fb5ed0b1c8307f",
+      "details": null
+    },
+    "A7_visual": {
+      "visual": "123",
+      "weights": [
+        0.25,
+        0.25,
+        0.5,
+        0.0
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "acfac3e6e4153f3a68bae66a121ef938273d8e5629a76f4649c70b82229bbfbf",
+      "details": null
+    },
+    "A7_system": {
+      "visual": "123",
+      "weights": [
+        0.25,
+        0.25,
+        0.5,
+        0.0
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "64c15f142fcafc11db081e0afe0772843ee6b4feba19f1bbe34daea13542cb9e",
+      "details": null
+    },
+    "A8_pure": {
+      "visual": "124",
+      "weights": [
+        0.2142857142857143,
+        0.2142857142857143,
+        0.0,
+        0.5714285714285715
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 5,
+      "sha256": "c6662666fb8a456189cef694e441ad63cc78ae88b55cd179f37dc31df1c15d7c",
+      "details": null
+    },
+    "A8_five": {
+      "visual": "124",
+      "weights": [
+        0.2142857142857143,
+        0.2142857142857143,
+        0.0,
+        0.5714285714285715
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 5,
+      "sha256": "55ef2cf0a5849e6f96bd28f9c9f4a6f96bfbd3067fbc0fb7491d18d725b5b634",
+      "details": null
+    },
+    "A8_visual": {
+      "visual": "124",
+      "weights": [
+        0.2142857142857143,
+        0.2142857142857143,
+        0.0,
+        0.5714285714285715
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "8de8413b46007cd0b418e98136988a111dbca15fabd47e84a3b7935eb392d553",
+      "details": null
+    },
+    "A8_system": {
+      "visual": "124",
+      "weights": [
+        0.2142857142857143,
+        0.2142857142857143,
+        0.0,
+        0.5714285714285715
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "d020d4dace08dea3842a7411b46ba54d493b971eb17de3597a6d9921d424faea",
+      "details": null
+    },
+    "A9_pure": {
+      "visual": "134",
+      "weights": [
+        0.17647058823529413,
+        0.0,
+        0.35294117647058826,
+        0.4705882352941177
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 6,
+      "sha256": "6bda741a5b08c179c694533a5dd96b6d0fc28d5f9a6985f9c1eda847e6f05501",
+      "details": null
+    },
+    "A9_five": {
+      "visual": "134",
+      "weights": [
+        0.17647058823529413,
+        0.0,
+        0.35294117647058826,
+        0.4705882352941177
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 6,
+      "sha256": "c8fb8656fec970b5e4f72c78222aa82ecb08d9d2f2173a7a39697203ae98a497",
+      "details": null
+    },
+    "A9_visual": {
+      "visual": "134",
+      "weights": [
+        0.17647058823529413,
+        0.0,
+        0.35294117647058826,
+        0.4705882352941177
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "4b84a94536130f057df42c09b4106a820976ae597fb7b18624e3a1e34af2d964",
+      "details": null
+    },
+    "A9_system": {
+      "visual": "134",
+      "weights": [
+        0.17647058823529413,
+        0.0,
+        0.35294117647058826,
+        0.4705882352941177
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "cd0ec416fc54f98fd75a578189dbf4ae1623269679747e69a0a39a2ebd56956a",
+      "details": null
+    },
+    "A10_pure": {
+      "visual": "234",
+      "weights": [
+        0.0,
+        0.17647058823529413,
+        0.35294117647058826,
+        0.4705882352941177
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 6,
+      "sha256": "6c1638db910376c91aef2ec3b3b1490061e5659e2e9f7e76aabf9978eab3665f",
+      "details": null
+    },
+    "A10_five": {
+      "visual": "234",
+      "weights": [
+        0.0,
+        0.17647058823529413,
+        0.35294117647058826,
+        0.4705882352941177
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 6,
+      "sha256": "9680b27ac0f503cf0d85de6e388de2b61e5470a9a4145748f87de710dd1cbe91",
+      "details": null
+    },
+    "A10_visual": {
+      "visual": "234",
+      "weights": [
+        0.0,
+        0.17647058823529413,
+        0.35294117647058826,
+        0.4705882352941177
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "e48b3120979678f4c04a2a64308ed8080960e16f684aea6ed753647407275f52",
+      "details": null
+    },
+    "A10_system": {
+      "visual": "234",
+      "weights": [
+        0.0,
+        0.17647058823529413,
+        0.35294117647058826,
+        0.4705882352941177
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "374efdd70c44b3e09d5b6df849fb4df295dca5008eebfb857412b8bff514460b",
+      "details": null
+    },
+    "A11_pure": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 6,
+      "sha256": "0cf32a49b57e37fd8f379a4b2549f868153ff347ac078dcf1ec526f83128d049",
+      "details": null
+    },
+    "A11_five": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 6,
+      "sha256": "5a20944818f102fbbf2698d788fd5b114c6a57be9120d848d3b4889efd5cdcc8",
+      "details": null
+    },
+    "A11_visual": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "61daf141932888fc33e0b823916c3421243775eafb258e6450f9fd83e342ebf5",
+      "details": null
+    },
+    "A11_system": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "2f99785095af18271d6b9f3457c9e0a5252c5bcb76d4c68366825910eaf60cda",
+      "details": null
+    },
+    "A12_pure": {
+      "visual": "13",
+      "weights": [
+        0.33333333333333337,
+        0.0,
+        0.6666666666666667,
+        0.0
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 6,
+      "sha256": "1be0e0f9250b4ee14408919d0ede37f47ab78b87e74afa119a4df713d217b485",
+      "details": null
+    },
+    "A12_five": {
+      "visual": "13",
+      "weights": [
+        0.33333333333333337,
+        0.0,
+        0.6666666666666667,
+        0.0
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 6,
+      "sha256": "3aceb1b8031919810be73da83b42a6e565d2fe144ea339bb6e6c536dc246bbaa",
+      "details": null
+    },
+    "A12_visual": {
+      "visual": "13",
+      "weights": [
+        0.33333333333333337,
+        0.0,
+        0.6666666666666667,
+        0.0
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "bd2adc163eee29e1ad26dc7e911e80c6ea93dd9a8e0f75bd43bfc1091b3acfa5",
+      "details": null
+    },
+    "A12_system": {
+      "visual": "13",
+      "weights": [
+        0.33333333333333337,
+        0.0,
+        0.6666666666666667,
+        0.0
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "bc5d492dad10b177f91e27fc464f5302bd30877d9a4f534c5d969e5e4e9254c1",
+      "details": null
+    },
+    "A13_pure": {
+      "visual": "14",
+      "weights": [
+        0.2727272727272727,
+        0.0,
+        0.0,
+        0.7272727272727273
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 5,
+      "sha256": "f0ab8d1e73edbe79272b7b11763b544554a035a3f549d0b17033ede03b1d835f",
+      "details": null
+    },
+    "A13_five": {
+      "visual": "14",
+      "weights": [
+        0.2727272727272727,
+        0.0,
+        0.0,
+        0.7272727272727273
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 4,
+      "sha256": "4fdfb8c376cd21f57b452c46e40484137bf3aadd6eeafddd2293cc0425e711ca",
+      "details": null
+    },
+    "A13_visual": {
+      "visual": "14",
+      "weights": [
+        0.2727272727272727,
+        0.0,
+        0.0,
+        0.7272727272727273
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "c5596bcd0ddead19fea427161e9b790fcb77084c9cd8aabf640cbe93abe9ae9a",
+      "details": null
+    },
+    "A13_system": {
+      "visual": "14",
+      "weights": [
+        0.2727272727272727,
+        0.0,
+        0.0,
+        0.7272727272727273
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "7656dc6da2c8f64c827a03fb62298ac723ad35b67d6fd8ad9f55246ba160ecc0",
+      "details": null
+    },
+    "A14_pure": {
+      "visual": "23",
+      "weights": [
+        0.0,
+        0.33333333333333337,
+        0.6666666666666667,
+        0.0
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 7,
+      "sha256": "c9ada51b8aa2e9af5a420949a43e5ca2abd52bdd3a916e0a97afc7adfdb83335",
+      "details": null
+    },
+    "A14_five": {
+      "visual": "23",
+      "weights": [
+        0.0,
+        0.33333333333333337,
+        0.6666666666666667,
+        0.0
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 7,
+      "sha256": "2277f99d71e2126a26566cde865535ba9e38c8cbd3e34bc672772b090f69bbb8",
+      "details": null
+    },
+    "A14_visual": {
+      "visual": "23",
+      "weights": [
+        0.0,
+        0.33333333333333337,
+        0.6666666666666667,
+        0.0
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "e1b3648920e041422e19713573e7568ff5bd184f476f9b7d59c1836ef018ca62",
+      "details": null
+    },
+    "A14_system": {
+      "visual": "23",
+      "weights": [
+        0.0,
+        0.33333333333333337,
+        0.6666666666666667,
+        0.0
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "a9c6fa4027e965b45378baea40b184872dd723d2f5e58960758178107b366167",
+      "details": null
+    },
+    "A15_pure": {
+      "visual": "24",
+      "weights": [
+        0.0,
+        0.2727272727272727,
+        0.0,
+        0.7272727272727273
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 5,
+      "sha256": "568760bca0f060da0fa46084fdfe2bcc7b1834330bef7335efbcdb0ba7914190",
+      "details": null
+    },
+    "A15_five": {
+      "visual": "24",
+      "weights": [
+        0.0,
+        0.2727272727272727,
+        0.0,
+        0.7272727272727273
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "threshold only, empty allowed",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.0,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 5,
+      "sha256": "3814646efa4a460237b471d756eeda02b401a153094954de9c01ffee57727321",
+      "details": null
+    },
+    "A15_visual": {
+      "visual": "24",
+      "weights": [
+        0.0,
+        0.2727272727272727,
+        0.0,
+        0.7272727272727273
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "e1fe3eb4e8c52a5207dc4acbfcee74d41b24cadb0593050c66dfa7da88dbfaf1",
+      "details": null
+    },
+    "A15_system": {
+      "visual": "24",
+      "weights": [
+        0.0,
+        0.2727272727272727,
+        0.0,
+        0.7272727272727273
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "3be4931be70d27e0a7f326ec8a065b5466da6608c8726831ef008be850f38dc7",
+      "details": null
+    },
+    "Full_B0": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "61daf141932888fc33e0b823916c3421243775eafb258e6450f9fd83e342ebf5",
+      "details": null
+    },
+    "Full_B1": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "H",
+      "denominator": 1,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "2cb4f39d04f0faa15d1a88c69022eb57f750a619887fced4e7a3e0d824622f93",
+      "details": null
+    },
+    "Full_B1_div5": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "H",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "3982cdcb4b9cb0aa3c4e2b644da44dbca7c1f9179e6c74fa462dce389f52a990",
+      "details": null
+    },
+    "Full_B2_C": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "C",
+      "denominator": 1,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "8fdbf8d97052535807cb8a1e8c10bb96a0d9817e6802ef546efc79d81ef26197",
+      "details": null
+    },
+    "Full_B2_C_div5": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "C",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "d7bcd2749e7e163504cc97969d3ae3881d86ab6df9e4658d51a09a39387281da",
+      "details": null
+    },
+    "Full_B2_D": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "D",
+      "denominator": 1,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "7180f02dcebdec0d2f694f2d0fcf9523ecab83fb3cb1a08ff74a5ad037d0f849",
+      "details": null
+    },
+    "Full_B2_D_div5": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "D",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "437b2b47828f033f4651e6de3b0f57d30b16e3fbbaf9a0f076be9bd8d365d054",
+      "details": null
+    },
+    "Full_B2_E": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "E",
+      "denominator": 1,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "d60e0cde9a145bcf315c5e0e01cd2067f43d17cf7e9081b2f71d03e846ec4621",
+      "details": null
+    },
+    "Full_B2_E_div5": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "E",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "95aabbf6c5d28a8794ccb88e345bc1cfb6d32fc7a1e6555b005647f736642467",
+      "details": null
+    },
+    "Full_B2_F": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "F",
+      "denominator": 1,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "49b22b52ff422ac522786bbea20c62e2a4c9abf344418ba29e1ab0b58cb2979a",
+      "details": null
+    },
+    "Full_B2_F_div5": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "F",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "504c4ae4e8c01a49b63795444648782dca848706f32ca72b9a8d6b45171b68a6",
+      "details": null
+    },
+    "Full_B3": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "CDEF",
+      "denominator": 4,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "68af2d1fc515ed1315ced9db0f57a9e5299f5102a21fb9a58a8d9cf7c8118909",
+      "details": null
+    },
+    "Full_B3_div5": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "CDEF",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "deb04fd67d9d646726dae05a4cadf3c9040822469ac043e9f0ec4e7754d12e59",
+      "details": null
+    },
+    "Full_B4_C": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "CH",
+      "denominator": 2,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "4bcaa54ac2da70b81c0de42729a88a91b62f7e23503afc890ac715b0f59d6cf8",
+      "details": null
+    },
+    "Full_B4_C_div5": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "CH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "74f6731d85186deb7d9b6cdc8f463c0a3dc815a7772ea81bc01149a8df04d57e",
+      "details": null
+    },
+    "Full_B4_D": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "DH",
+      "denominator": 2,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "9c57053f08307cacb3563a0abc133bbf7424374bd2ecf79d84f5af4d044f0ac2",
+      "details": null
+    },
+    "Full_B4_D_div5": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "DH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "d61b6b2de3b89b405ee637899bd69f01fc85aa803523ead18bdfafda0ef1161c",
+      "details": null
+    },
+    "Full_B4_E": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "EH",
+      "denominator": 2,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "bbe94dc906678e3e8f32210d5be01e9d48ad485d1c682ca280656edfda76e9a9",
+      "details": null
+    },
+    "Full_B4_E_div5": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "EH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "b7169352b621437c6e9ade670e9303dc0d1cd9ed07cd4f242636d562c4009c00",
+      "details": null
+    },
+    "Full_B4_F": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "FH",
+      "denominator": 2,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "8ce8bbd5657d0cde3b66ee5d03a8b5494de8ab858e1c6e5367d735b8019dfb0e",
+      "details": null
+    },
+    "Full_B4_F_div5": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "FH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "9f78064a649caf9ef3dcb4b493aa5a73e3e75bb74386ea8479fda79949a61470",
+      "details": null
+    },
+    "Full_B5": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "2f99785095af18271d6b9f3457c9e0a5252c5bcb76d4c68366825910eaf60cda",
+      "details": null
+    },
+    "Full_C0": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "61daf141932888fc33e0b823916c3421243775eafb258e6450f9fd83e342ebf5",
+      "details": null
+    },
+    "Full_C1": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "898230b7d05cd59ad9235e09d086f909b1f930178bfc4f21d5239dc2b4b7e122",
+      "details": null
+    },
+    "Full_C2": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "3dbab1a7670b14983f3cdff710b9546d93749ddb52ed24e76f9bab5b20e52e1b",
+      "details": null
+    },
+    "Full_C3": {
+      "visual": "1234",
+      "weights": [
+        0.15,
+        0.15,
+        0.3,
+        0.4
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "2f99785095af18271d6b9f3457c9e0a5252c5bcb76d4c68366825910eaf60cda",
+      "details": null
+    },
+    "V4_B0": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "49bfcda34f2e351ccab7f5f840af2d76acb33eac323c8fcee805a36589d307f2",
+      "details": null
+    },
+    "V4_B1": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "H",
+      "denominator": 1,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "5570e7a936acc10bf6e6c3abc69a99c41ef340274c4b12623ef7ecd10edbed1b",
+      "details": null
+    },
+    "V4_B1_div5": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "H",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "0533a8add1bfb9b75a753fb4630e2dda67244a98b4e630c4278dfd63d505b3b7",
+      "details": null
+    },
+    "V4_B2_C": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "C",
+      "denominator": 1,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "f7940e4642e3c3fcd2bdf3031b562497b965c903628224f17c8b7463500720ad",
+      "details": null
+    },
+    "V4_B2_C_div5": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "C",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "2988b4cbc53856708b727e1a825adef73483412cc64bf27fd1d636b45e8f57c1",
+      "details": null
+    },
+    "V4_B2_D": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "D",
+      "denominator": 1,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "530eebf4cfc42bc44185c9d7e781a0a55ad9c4d873a92f3ed98f6f78043eb1c4",
+      "details": null
+    },
+    "V4_B2_D_div5": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "D",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "a772af945e92e9806fd3eacf84f478c397aad250608f6ce761b6add4f6f63a1f",
+      "details": null
+    },
+    "V4_B2_E": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "E",
+      "denominator": 1,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "ab3f35d01ceb22790f77486651cf038b89f2448dc01aab6fd1b017b0804904a2",
+      "details": null
+    },
+    "V4_B2_E_div5": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "E",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "f3edd0ca4b4ed7cc18e3f36140a5a71d3effbc8ae9bd4a1993acb2c57b504798",
+      "details": null
+    },
+    "V4_B2_F": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "F",
+      "denominator": 1,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "5ad9bfc5f3ccbb64e9e4d300cd418263d44effd4d8275b0f19c300b314ed506e",
+      "details": null
+    },
+    "V4_B2_F_div5": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "F",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "f6fdf58fd089db9f882f46e7ce4ed50355296ed77a6333c7df891507ed82c68c",
+      "details": null
+    },
+    "V4_B3": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "CDEF",
+      "denominator": 4,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "7bfa4575788b603b562607103d2d0e8681b58523cebce1dd321a00db1f63f05b",
+      "details": null
+    },
+    "V4_B3_div5": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "CDEF",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "dc37321c287e70690ab177d89a248b5bb45fcf7f4f3e8d76c251be7e4b56f5b6",
+      "details": null
+    },
+    "V4_B4_C": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "CH",
+      "denominator": 2,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "8980529e8c6799941c5d81e55a0489177bbcf6b29b64a69315162ee8ebe89d28",
+      "details": null
+    },
+    "V4_B4_C_div5": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "CH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "b84a171ad404f4ff2824e4fe9be20810e3870d5a57703ffee401ee01116aa53e",
+      "details": null
+    },
+    "V4_B4_D": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "DH",
+      "denominator": 2,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "24dcdc6f24560a115777459ecdb5e68d5e2b1d5fffd74e455f47a66ec2b57d2a",
+      "details": null
+    },
+    "V4_B4_D_div5": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "DH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "c8c55a92a9d031bb7d38a189ab4c49585ac461c36f8f3c78c2b1ca492065b17f",
+      "details": null
+    },
+    "V4_B4_E": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "EH",
+      "denominator": 2,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "f7c92931c9c53b15a01389865ac95ee287496652fe4ca85815498d9a6fde34f9",
+      "details": null
+    },
+    "V4_B4_E_div5": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "EH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "24d94f1206698e5758bb196cbed462b913a10eb53568a9db1106c0003c18aeb3",
+      "details": null
+    },
+    "V4_B4_F": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "FH",
+      "denominator": 2,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "529034c1358deddde7c0db96c2749100d74bc7c26788df34567992c19b5f6ff4",
+      "details": null
+    },
+    "V4_B4_F_div5": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "FH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "2fe809dd33d7e41c36b42ba17fecd9fd17241b8172f8d72eeb966038e940064e",
+      "details": null
+    },
+    "V4_B5": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "07310fc6781c4bbaa8d481467daa653f4289cd58718c6a14157b2458581ffb4f",
+      "details": null
+    },
+    "V4_C0": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "",
+      "denominator": 0,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "49bfcda34f2e351ccab7f5f840af2d76acb33eac323c8fcee805a36589d307f2",
+      "details": null
+    },
+    "V4_C1": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.0
+      },
+      "empty": 0,
+      "sha256": "4a6ed844c817bbdb66318d0b5b3e3982b62ea437e72e3c12111d27d35ac7f0a6",
+      "details": null
+    },
+    "V4_C2": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.0,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "48f3892f5e82f8e88f5a30bdd2795efd95f90a7acd4cb556d34e34a940aea0c9",
+      "details": null
+    },
+    "V4_C3": {
+      "visual": "4",
+      "weights": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sources": "CDEFH",
+      "denominator": 5,
+      "count_mode": "selected PortionNet counts only, weights renormalized",
+      "totals": "0.175 V1 + 0.175 V2 + 0.65 QuantityNet",
+      "rule": {
+        "threshold": 0.18,
+        "shrink": 0.45,
+        "minimum": 0.75,
+        "vote": 0.08,
+        "portion": 0.2
+      },
+      "empty": 0,
+      "sha256": "07310fc6781c4bbaa8d481467daa653f4289cd58718c6a14157b2458581ffb4f",
+      "details": null
+    }
+  }
+}

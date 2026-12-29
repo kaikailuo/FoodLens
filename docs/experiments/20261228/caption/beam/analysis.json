@@ -1,0 +1,160 @@
+{
+  "n": 4938,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "git": "aef6c1b0d1edcad27297b82c9e960e3ca880e2d3",
+  "reference_equal": true,
+  "bootstrap": {
+    "n": 5000,
+    "seed": 42,
+    "unit": "image",
+    "fixed_reference_df": true,
+    "quantiles": [
+      0.025,
+      0.975
+    ]
+  },
+  "arms": {
+    "A": {
+      "width": 1,
+      "no_repeat_trigram": false,
+      "scores": {
+        "BLEU-4": 0.08715358769633136,
+        "METEOR": 0.16315252567356417,
+        "ROUGE-L": 0.34726406843685936,
+        "CIDEr-D": 0.7933524143160211
+      },
+      "repeated": 921,
+      "repeated_token_ids": 921,
+      "truncated": 4,
+      "missing": 0,
+      "failed": 0,
+      "elapsed": 9.249302607960999
+    },
+    "B": {
+      "width": 1,
+      "no_repeat_trigram": true,
+      "scores": {
+        "BLEU-4": 0.08593740113796189,
+        "METEOR": 0.16327675098385272,
+        "ROUGE-L": 0.34675740838029434,
+        "CIDEr-D": 0.7979712384977816
+      },
+      "repeated": 0,
+      "repeated_token_ids": 0,
+      "truncated": 0,
+      "missing": 0,
+      "failed": 0,
+      "elapsed": 9.175177966011688
+    },
+    "C": {
+      "width": 5,
+      "no_repeat_trigram": false,
+      "scores": {
+        "BLEU-4": 0.09008934823994734,
+        "METEOR": 0.1657104971670029,
+        "ROUGE-L": 0.3500260114174032,
+        "CIDEr-D": 0.8273865827292162
+      },
+      "repeated": 682,
+      "repeated_token_ids": 682,
+      "truncated": 3,
+      "missing": 0,
+      "failed": 0,
+      "elapsed": 12.112878972897306
+    },
+    "D": {
+      "width": 5,
+      "no_repeat_trigram": true,
+      "scores": {
+        "BLEU-4": 0.08900292895793092,
+        "METEOR": 0.1657710482724532,
+        "ROUGE-L": 0.3496200509942466,
+        "CIDEr-D": 0.8353501440964197
+      },
+      "repeated": 0,
+      "repeated_token_ids": 0,
+      "truncated": 0,
+      "missing": 0,
+      "failed": 0,
+      "elapsed": 12.711374342208728
+    }
+  },
+  "contrasts": {
+    "B-A": {
+      "delta": 0.004618824181760474,
+      "interval": [
+        0.0006839751670795223,
+        0.00878830044168528
+      ],
+      "counts": [
+        537,
+        384,
+        4017
+      ]
+    },
+    "D-C": {
+      "delta": 0.007963561367203597,
+      "interval": [
+        0.0030383603726065337,
+        0.012758769721211023
+      ],
+      "counts": [
+        522,
+        391,
+        4025
+      ]
+    },
+    "C-A": {
+      "delta": 0.03403416841319492,
+      "interval": [
+        0.017649909944117005,
+        0.050181599995258785
+      ],
+      "counts": [
+        2326,
+        2140,
+        472
+      ]
+    },
+    "D-B": {
+      "delta": 0.03737890559863804,
+      "interval": [
+        0.02116559783052359,
+        0.05355847189412829
+      ],
+      "counts": [
+        2320,
+        2149,
+        469
+      ]
+    },
+    "D-A": {
+      "delta": 0.041997729780398514,
+      "interval": [
+        0.025445977001772705,
+        0.0582159078248469
+      ],
+      "counts": [
+        2367,
+        2148,
+        423
+      ]
+    },
+    "D-C-B+A": {
+      "delta": 0.003344737185443124,
+      "interval": [
+        -0.002665675895311533,
+        0.009363343532313663
+      ],
+      "counts": []
+    }
+  },
+  "comparison": {
+    "previous": 0.3690931347587189,
+    "greedy": 0.7933524143160211,
+    "deployed": 0.8353501440964197,
+    "gap_total": 0.4662570093377008,
+    "gap_pre_decode": 0.4242592795573022,
+    "gap_decode": 0.04199772978039862
+  }
+}

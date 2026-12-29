@@ -1,0 +1,89 @@
+{
+  "command": [
+    "/root/autodl-tmp/FoodLens/foodlens_engineering/scripts/supp_rgb_bench.py",
+    "--out",
+    "artifacts/supplement-20261228-120919/fresh_rgb",
+    "--references",
+    "artifacts/supplement-20261228-120919/fusion/predictions",
+    "--n",
+    "414",
+    "--repeats",
+    "1"
+  ],
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.35",
+  "torch": "2.8.0+cu128",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4080 SUPER",
+  "cuda": "12.8",
+  "threads": 2,
+  "manifest_sha256": "0ff20634dda9a31e20942845fa798b2e109e645bde2eee6abe0f7711221930d9",
+  "order": "first n for timing, final batch for warm-up",
+  "scope": "synchronized RGB file reads, decoding, four views, encoders, heads, CPU selection, in-memory JSON serialization. Excludes model loading, warm-up, output file writes and reference comparisons.",
+  "systems": [
+    {
+      "system": "S3",
+      "samples": 414,
+      "batch": 8,
+      "warmup_batches": 1,
+      "seconds": [
+        40.677198253019014
+      ],
+      "median_seconds": 40.677198253019014,
+      "median_ms_per_image": 98.2541020604324,
+      "images_per_second": 10.177692116965638,
+      "allocated_before_bytes": 2974696448,
+      "peak_allocated_bytes": 4031267840,
+      "peak_reserved_bytes": 4490002432,
+      "encoder_dtype": "torch.bfloat16",
+      "head_dtype": "torch.float32",
+      "weight_sha256": {
+        "meal-extra/42": "7ba801403e2ab9ec48226d2358e79cc19329191ea8abc9b2e69afc6c40227185",
+        "meal-extra/777": "49e29ad5a4cfd5ebf36ddf08cc6db4bb11b5166c213c86185d8ff148f513e13e",
+        "meal-extra/123": "ec1ae5fcab0dc1a3929fdcba3051b617097e3e7b987db748678e26bf94287d94",
+        "quant-difference/2026": "af267e78136e3c0c6e6f5fca2ffa5b8a0861299d331e59fdc2f5bb711ec3710e",
+        "quant-difference/777": "8f653e6de60501b6549ef19495dc9cfeb4fcd0d954bc24d5095b7ef4cf61def8",
+        "quant-difference/123": "515bda88590642655e144f44f52dcf7fae505881ca21d1e83289ac580981fb4e",
+        "dinov2": "399fba97a95f22c36834418bc69373364a99af3a1153da1c0fb31db567c92e23",
+        "siglip2": "9f4f4a49f908ef0c979bce8ff5a5c0e88882dc6c5dc4304387cbbd152558e2c2"
+      },
+      "selection": {
+        "threshold": 0.18,
+        "minimum": 0.75,
+        "shrink": 0.45,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "prediction_sha256": "d96c8302851da901209c3a40e6142f9391493c6babfddd9e31ae268aa982ec0d"
+    },
+    {
+      "system": "S4_123",
+      "samples": 414,
+      "batch": 8,
+      "warmup_batches": 1,
+      "seconds": [
+        23.002781505987514
+      ],
+      "median_seconds": 23.002781505987514,
+      "median_ms_per_image": 55.56227416905197,
+      "images_per_second": 17.997823432450453,
+      "allocated_before_bytes": 2319119872,
+      "peak_allocated_bytes": 3024811520,
+      "peak_reserved_bytes": 3275751424,
+      "encoder_dtype": "torch.bfloat16",
+      "head_dtype": "torch.float32",
+      "weight_sha256": {
+        "meal-extra/123": "ec1ae5fcab0dc1a3929fdcba3051b617097e3e7b987db748678e26bf94287d94",
+        "quant-difference/123": "515bda88590642655e144f44f52dcf7fae505881ca21d1e83289ac580981fb4e",
+        "siglip2": "9f4f4a49f908ef0c979bce8ff5a5c0e88882dc6c5dc4304387cbbd152558e2c2"
+      },
+      "selection": {
+        "threshold": 0.18,
+        "minimum": 0.75,
+        "shrink": 0.45,
+        "vote": 0.0,
+        "portion": 0.0
+      },
+      "prediction_sha256": "a4ead1c09bb9ebc7330170bd7e633ea364f5fa206c61d277a78c6e757805bc4d"
+    }
+  ]
+}

@@ -78,7 +78,14 @@ def fit(args, cfg, dims, y, grid_data, stats, seed, kinds, pairs):
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=args.device == "cuda"):
                 score, raw = model(x, patch)
             labels = y[i]
-            cls = F.binary_cross_entropy_with_logits(score, labels, reduction="none").sum(1).mean()
+            per_image = F.binary_cross_entropy_with_logits(score, labels, reduction="none").sum(1)
+            weight = cfg.get("complex_weight", 1.)
+            if weight != 1.:
+                # Class membership from Train only. Normalize to preserve total batch weight.
+                factors = 1 + (weight - 1) * (labels.sum(1) >= 5).float()
+                cls = (per_image * factors).sum() / factors.sum()
+            else:
+                cls = per_image.mean()
             loss = cls
             if args.local:
                 loss = loss + cfg["patch_weight"] * local_loss(

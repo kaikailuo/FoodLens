@@ -1,0 +1,3 @@
+# Optional rendering tools used by scripts/supp_figures.py and scripts/supp_tables.py
+matplotlib==3.10.5
+Markdown==3.8.2

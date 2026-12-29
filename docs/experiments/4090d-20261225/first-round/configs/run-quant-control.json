@@ -1,0 +1,30 @@
+{
+  "config": {
+    "width": 320,
+    "lr": 0.001,
+    "epochs": 46,
+    "batch": 96,
+    "dropout": 0.3,
+    "seeds": [
+      2026,
+      123,
+      777
+    ],
+    "pair_weight": 0.0,
+    "pair_batch": 16
+  },
+  "features": {
+    "0/dinov2-nutrition-train.pt": "e64f1c39f44555eba9605e25f921b6283e985d7a7fa0e6d70fba5cd8b3c27cfc",
+    "0/siglip2-nutrition-train.pt": "4726748092f04785d782f70d0682d1bfd83b90f09ee2063bb3e377e8f3dcee0b",
+    "0/dinov2-nutrition-val.pt": "edd53cef7b3f2569958b22ce3dd87503da08bac5966d5fe2996d91a363d9efbb",
+    "0/siglip2-nutrition-val.pt": "e58cbccb2307a15773b67fab8900c22d8bc289c62f419d79b1dc08d2e878276c"
+  },
+  "train": 2338,
+  "validation": 414,
+  "pairs": 1159,
+  "checkpoints": {
+    "seed-2026.pt": "8fedea4a6519f13e1fb23b37b4e89d267d8afef869d01cda31eccc5bdd300a28",
+    "seed-777.pt": "fe9a4165db77c71889d82b21d59a767f5d6f1fca1064c1986c1306fd507db9dc",
+    "seed-123.pt": "d0980868fad1a60294beed9019ae0f9682887aa39a2b179ba12dc9f70452b637"
+  }
+}

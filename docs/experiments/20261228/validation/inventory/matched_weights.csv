@@ -1,0 +1,7 @@
+﻿arm,seed,bytes,path,sha256,parameters,trainable,seconds_train,peak_allocated_bytes
+dual,42,13414135,/root/autodl-tmp/FoodLens/foodlens_engineering/artifacts/supplement-20261228-120919/fusion/encoder_match/dual/seed-42.pt,c4457e225e07a7c916e80434d2057cb792b80a6ce27b41f33b5f041a920c1626,3336034,3336034,19.83,3467563008
+dual,123,13414135,/root/autodl-tmp/FoodLens/foodlens_engineering/artifacts/supplement-20261228-120919/fusion/encoder_match/dual/seed-123.pt,4b9253d2c7cb9153057d993aa62454969bb1be1b131214af99a9f0af9c8d0e47,3336034,3336034,19.42,3468742656
+dual,777,13414135,/root/autodl-tmp/FoodLens/foodlens_engineering/artifacts/supplement-20261228-120919/fusion/encoder_match/dual/seed-777.pt,75a2a0a2344e1cf2b2ca225fd52985a1bd02e666e894d393f79ad630708a979c,3336034,3336034,19.56,3468742656
+sig,42,13414135,/root/autodl-tmp/FoodLens/foodlens_engineering/artifacts/supplement-20261228-120919/fusion/encoder_match/sig/seed-42.pt,7571b8fa67f0fee8637077391ff9e671eec4d017201868814b615c41e8d243db,3336034,3336034,19.74,3468742656
+sig,123,13414135,/root/autodl-tmp/FoodLens/foodlens_engineering/artifacts/supplement-20261228-120919/fusion/encoder_match/sig/seed-123.pt,eaf7ef320635f87ba6db981bcd8f3e6f691b5aeb855b18ded133cb0bd9746afc,3336034,3336034,19.23,3468742656
+sig,777,13414135,/root/autodl-tmp/FoodLens/foodlens_engineering/artifacts/supplement-20261228-120919/fusion/encoder_match/sig/seed-777.pt,e79c249931af65531ba46b722b421c9e78bc95598c25b29569324a9feec1b62d,3336034,3336034,19.69,3468742656

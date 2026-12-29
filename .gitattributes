@@ -31,3 +31,11 @@ foodlens_engineering/scripts/food500_source_lock.json -text !eol whitespace=trai
 
 # Curated evidence hashes refer to the exact committed bytes.
 docs/experiments/midterm-20261202/evidence/** -text !eol
+
+# Keep supplemental tables stable across platforms.
+docs/experiments/20261228/**/*.csv text eol=lf
+*.xlsx binary
+
+# S3 pins these text dependencies by SHA-256 of their Linux bytes.
+foodlens_engineering/requirements-*.txt text eol=lf
+foodlens_engineering/foodlens/third_party/CIDEr-LICENSE.txt text eol=lf

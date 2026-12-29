@@ -1,0 +1,19 @@
+{
+  "base": "configs/train_hybrid.json",
+  "caption_sha256": "a951c78445a2b0afea5519439d29a65890c46f61ba44acde313e2f1fdfa08481",
+  "seeds": [
+    42,
+    2027,
+    3407
+  ],
+  "arms": {
+    "T6": {
+      "cnn": "B",
+      "architecture": "hybrid_b_v1",
+      "encoder": true,
+      "decoder": true,
+      "inherited_lr": 3e-05
+    }
+  },
+  "generation_batch": 128
+}

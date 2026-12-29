@@ -1,0 +1,68 @@
+{
+  "created": "2026-12-28T14:46:59.376583+00:00",
+  "replication": "same three starting seeds as the existing S3 quantity branch, new GPU; not three new random seeds",
+  "targets": [
+    "total_weight_g",
+    "total_calories_kcal",
+    "protein_g",
+    "fat_g",
+    "carbohydrate_g"
+  ],
+  "primary": [
+    "kcal MSE, 414 images",
+    "kcal increment MAE, 239 pairs"
+  ],
+  "comparisons": [
+    "D-B: loss given identical exposure",
+    "D-C: real versus shuffled pairing",
+    "B-A: extra images and sampling",
+    "D-A: overall"
+  ],
+  "ci": "paired bootstrap 5000 draws seed 42, length 10 circular image blocks or whole pair chains",
+  "arms": {
+    "A": "plain single images",
+    "B": "same extra examples, zero weight",
+    "C": "random reassignment of second endpoint, weight 0.6",
+    "D": "real training pairs, weight 0.6"
+  },
+  "config": {
+    "width": 320,
+    "lr": 0.001,
+    "epochs": 46,
+    "batch": 96,
+    "dropout": 0.3,
+    "seeds": [
+      2026,
+      123,
+      777
+    ],
+    "pair_weight": 0.6,
+    "pair_batch": 16
+  },
+  "features": {
+    "0/dinov2-nutrition-train.pt": "e64f1c39f44555eba9605e25f921b6283e985d7a7fa0e6d70fba5cd8b3c27cfc",
+    "0/siglip2-nutrition-train.pt": "4726748092f04785d782f70d0682d1bfd83b90f09ee2063bb3e377e8f3dcee0b",
+    "0/dinov2-nutrition-val.pt": "edd53cef7b3f2569958b22ce3dd87503da08bac5966d5fe2996d91a363d9efbb",
+    "0/siglip2-nutrition-val.pt": "e58cbccb2307a15773b67fab8900c22d8bc289c62f419d79b1dc08d2e878276c"
+  },
+  "files": {
+    "/root/autodl-tmp/FoodLens/data/annotations/train.jsonl": "29a3742405361c00f8f8908bec7c5944a762b3e5529e5fd9e84d6bc95265c856",
+    "/root/autodl-tmp/FoodLens/data/annotations/val.jsonl": "d0ea314b21c6d97dd3a592f444ac9143024cc91a131facc9343bf42bea086ccc",
+    "configs/loop/quantity.json": "236f02b06a337358a8b40f043e217537203eb91fc727b8b1a0e7c5ac0688d768",
+    "configs/loop/quantity-control.json": "69ae3abff365fc34e2f56755a371e3c2d3134b4cee2eb60e2e2b3b2c047201a4",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/rgb-20261223/locked-rgb/nutrition-train.jsonl": "7d229deb96077f2f5934b20db055910882bf1fdff5e5131d2309708a9e91f559",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/rgb-20261223/locked-rgb/nutrition-val.jsonl": "0ff20634dda9a31e20942845fa798b2e109e645bde2eee6abe0f7711221930d9",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/judge-final-20261228-2244/run_delta.py": "49c06ce90a9e7c791fc7205984edf68faeee1bd17ad83dd16309ea0d90979540",
+    "scripts/loop_quantity.py": "e66b1661ea0c92247d83aff0c4e07137cdd5471c35a9d3d752dda7cef1b9ed11",
+    "scripts/loop_meal.py": "ad071e29fc7a89a5acafe3aa400d50e5001a3b9f5536024a553906461447cc98",
+    "scripts/night_shuffle.py": "9c02f6cd57c0b57b75717d42b9034257d5698d42f804be1d6520c0fccb970f23",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/loop-20261223/quant-difference/protocol.json": "fb5fe76a8daec57d7e4f663d28f9c9428dbc1b5742090216c79f862190e9e208"
+  },
+  "git": "aef6c1b0d1edcad27297b82c9e960e3ca880e2d3",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "pytorch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "train": 2338,
+  "train_pairs": 1159,
+  "validation": 414
+}

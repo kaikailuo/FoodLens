@@ -1,0 +1,76 @@
+﻿split,n,group,seed,arm,vs,metric,unit,value,baseline,delta,lo95,hi95,status
+Val,60,mean,42,ce,,semantic_correctness,1–5,3.6333333333333333,,,,,archive replay
+Val,60,CIDEr-D,42,ce,,semantic_correctness,Spearman rho,0.112450479564191,,,-0.15792075044346524,0.37841431978868756,archive replay
+Val,60,mean,42,ce,,detail_coverage,1–5,2.8833333333333333,,,,,archive replay
+Val,60,CIDEr-D,42,ce,,detail_coverage,Spearman rho,0.13834262265924005,,,-0.12978427621040323,0.3900237768406841,archive replay
+Val,60,mean,42,ce,,factual_reliability,1–5,4.316666666666666,,,,,archive replay
+Val,60,CIDEr-D,42,ce,,factual_reliability,Spearman rho,0.13122086615155265,,,-0.13920576117583558,0.397380674317005,archive replay
+Val,60,mean,42,ce,,language_fluency,1–5,4.2,,,,,archive replay
+Val,60,CIDEr-D,42,ce,,language_fluency,Spearman rho,0.06169892726396045,,,-0.1980173432698849,0.3112075108475721,archive replay
+Val,60,mean,42,scst,ce,semantic_correctness,1–5,3.8,3.6333333333333333,0.16666666666666652,-0.016666666666666666,0.35,archive replay
+Val,60,lower,42,scst,ce,semantic_correctness,count,6,,,,,archive replay
+Val,60,same,42,scst,ce,semantic_correctness,count,40,,,,,archive replay
+Val,60,higher,42,scst,ce,semantic_correctness,count,14,,,,,archive replay
+Val,60,CIDEr-D,42,scst,,semantic_correctness,Spearman rho,0.16972461924872567,,,-0.08530455429427107,0.4107622858981284,archive replay
+Val,60,mean,42,scst,ce,detail_coverage,1–5,3.066666666666667,2.8833333333333333,0.18333333333333357,0.03333333333333333,0.35,archive replay
+Val,60,lower,42,scst,ce,detail_coverage,count,6,,,,,archive replay
+Val,60,same,42,scst,ce,detail_coverage,count,39,,,,,archive replay
+Val,60,higher,42,scst,ce,detail_coverage,count,15,,,,,archive replay
+Val,60,CIDEr-D,42,scst,,detail_coverage,Spearman rho,0.10528804588882922,,,-0.14611987761702971,0.3491476421743131,archive replay
+Val,60,mean,42,scst,ce,factual_reliability,1–5,4.616666666666666,4.316666666666666,0.2999999999999998,0.03333333333333333,0.5833333333333334,archive replay
+Val,60,lower,42,scst,ce,factual_reliability,count,4,,,,,archive replay
+Val,60,same,42,scst,ce,factual_reliability,count,46,,,,,archive replay
+Val,60,higher,42,scst,ce,factual_reliability,count,10,,,,,archive replay
+Val,60,CIDEr-D,42,scst,,factual_reliability,Spearman rho,-0.04130420635793408,,,-0.2947389613481487,0.22954719696461137,archive replay
+Val,60,mean,42,scst,ce,language_fluency,1–5,4.316666666666666,4.2,0.11666666666666625,-0.03333333333333333,0.2833333333333333,archive replay
+Val,60,lower,42,scst,ce,language_fluency,count,7,,,,,archive replay
+Val,60,same,42,scst,ce,language_fluency,count,40,,,,,archive replay
+Val,60,higher,42,scst,ce,language_fluency,count,13,,,,,archive replay
+Val,60,CIDEr-D,42,scst,,language_fluency,Spearman rho,0.12095298759886555,,,-0.14280988944142473,0.36995116420635066,archive replay
+Val,60,mean,42,combined,,semantic_correctness,1–5,3.75,,,,,archive replay
+Val,60,CIDEr-D,42,combined,,semantic_correctness,Spearman rho,-0.01686920963032126,,,-0.26387503172821825,0.23071689929652084,archive replay
+Val,60,mean,42,combined,,detail_coverage,1–5,3.0,,,,,archive replay
+Val,60,CIDEr-D,42,combined,,detail_coverage,Spearman rho,0.014530924978500783,,,-0.21122138056478382,0.25099264367450286,archive replay
+Val,60,mean,42,combined,,factual_reliability,1–5,4.416666666666667,,,,,archive replay
+Val,60,CIDEr-D,42,combined,,factual_reliability,Spearman rho,-0.18965538062639015,,,-0.4108559844734314,0.056425226380304394,archive replay
+Val,60,mean,42,combined,,language_fluency,1–5,4.416666666666667,,,,,archive replay
+Val,60,CIDEr-D,42,combined,,language_fluency,Spearman rho,0.0919438219867372,,,-0.16280591197879704,0.3436629045007321,archive replay
+Val,60,mean,42,shuffled,combined,semantic_correctness,1–5,1.0,3.75,-2.75,-3.0166666666666666,-2.466666666666667,archive replay
+Val,60,lower,42,shuffled,combined,semantic_correctness,count,58,,,,,archive replay
+Val,60,same,42,shuffled,combined,semantic_correctness,count,2,,,,,archive replay
+Val,60,higher,42,shuffled,combined,semantic_correctness,count,0,,,,,archive replay
+Val,60,CIDEr-D,42,shuffled,,semantic_correctness,Spearman rho,,,,,,constant scores
+Val,60,mean,42,shuffled,combined,detail_coverage,1–5,1.0,3.0,-2.0,-2.2,-1.8,archive replay
+Val,60,lower,42,shuffled,combined,detail_coverage,count,60,,,,,archive replay
+Val,60,same,42,shuffled,combined,detail_coverage,count,0,,,,,archive replay
+Val,60,higher,42,shuffled,combined,detail_coverage,count,0,,,,,archive replay
+Val,60,CIDEr-D,42,shuffled,,detail_coverage,Spearman rho,,,,,,constant scores
+Val,60,mean,42,shuffled,combined,factual_reliability,1–5,1.0,4.416666666666667,-3.416666666666667,-3.7,-3.1,archive replay
+Val,60,lower,42,shuffled,combined,factual_reliability,count,58,,,,,archive replay
+Val,60,same,42,shuffled,combined,factual_reliability,count,2,,,,,archive replay
+Val,60,higher,42,shuffled,combined,factual_reliability,count,0,,,,,archive replay
+Val,60,CIDEr-D,42,shuffled,,factual_reliability,Spearman rho,,,,,,constant scores
+Val,60,mean,42,shuffled,combined,language_fluency,1–5,2.816666666666667,4.416666666666667,-1.6,-1.8666666666666667,-1.3166666666666667,archive replay
+Val,60,lower,42,shuffled,combined,language_fluency,count,50,,,,,archive replay
+Val,60,same,42,shuffled,combined,language_fluency,count,7,,,,,archive replay
+Val,60,higher,42,shuffled,combined,language_fluency,count,3,,,,,archive replay
+Val,60,CIDEr-D,42,shuffled,,language_fluency,Spearman rho,0.2566518169684274,,,-0.0028400875506673488,0.4823610596194554,archive replay
+Val,60,mean,42,same_text_wrong_image,combined,semantic_correctness,1–5,1.0,3.75,-2.75,-3.0166666666666666,-2.466666666666667,archive replay
+Val,60,lower,42,same_text_wrong_image,combined,semantic_correctness,count,58,,,,,archive replay
+Val,60,same,42,same_text_wrong_image,combined,semantic_correctness,count,2,,,,,archive replay
+Val,60,higher,42,same_text_wrong_image,combined,semantic_correctness,count,0,,,,,archive replay
+Val,60,mean,42,same_text_wrong_image,combined,detail_coverage,1–5,1.0,3.0,-2.0,-2.2,-1.8,archive replay
+Val,60,lower,42,same_text_wrong_image,combined,detail_coverage,count,60,,,,,archive replay
+Val,60,same,42,same_text_wrong_image,combined,detail_coverage,count,0,,,,,archive replay
+Val,60,higher,42,same_text_wrong_image,combined,detail_coverage,count,0,,,,,archive replay
+Val,60,mean,42,same_text_wrong_image,combined,factual_reliability,1–5,1.0,4.416666666666667,-3.416666666666667,-3.7,-3.1,archive replay
+Val,60,lower,42,same_text_wrong_image,combined,factual_reliability,count,58,,,,,archive replay
+Val,60,same,42,same_text_wrong_image,combined,factual_reliability,count,2,,,,,archive replay
+Val,60,higher,42,same_text_wrong_image,combined,factual_reliability,count,0,,,,,archive replay
+Val,60,mean,42,same_text_wrong_image,combined,language_fluency,1–5,2.816666666666667,4.416666666666667,-1.6,-1.8,-1.3833333333333333,archive replay
+Val,60,lower,42,same_text_wrong_image,combined,language_fluency,count,53,,,,,archive replay
+Val,60,same,42,same_text_wrong_image,combined,language_fluency,count,7,,,,,archive replay
+Val,60,higher,42,same_text_wrong_image,combined,language_fluency,count,0,,,,,archive replay
+Val,60,valid,42,original,,language_fluency,rate,1.0,,,,,4090D
+Val,60,valid,42,word_shuffle,,language_fluency,rate,1.0,,,,,4090D
+Val,60,text_only,42,word_shuffle,original,language_fluency,1–5,2.55,4.2,-1.6500000000000004,-1.8333333333333333,-1.4666666666666666,4090D

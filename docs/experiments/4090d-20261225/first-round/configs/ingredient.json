@@ -1,0 +1,1 @@
+{"width":384,"dropout":0.36,"lr":0.00115,"epochs":38,"batch":96,"pairs":16,"seeds":[42,123,777],"patch_weight":0.30}

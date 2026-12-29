@@ -1,0 +1,3333 @@
+[
+  {
+    "arm": "T0",
+    "seed": "2027",
+    "n": 8,
+    "restore_exact": 128,
+    "tokens_equal": 8,
+    "same_batch_equal": 8,
+    "record_equal": 5,
+    "max_diff_by_total": [
+      0.0,
+      0.09999999999999432,
+      0.0,
+      0.0,
+      0.10000000000000142
+    ],
+    "max_ingredient_diff": 0.09999999999999787,
+    "differences": [
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.10000000000000142
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.09999999999999787
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.09999999999999787
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "T0",
+    "seed": "3407",
+    "n": 8,
+    "restore_exact": 128,
+    "tokens_equal": 8,
+    "same_batch_equal": 8,
+    "record_equal": 3,
+    "max_diff_by_total": [
+      0.0,
+      0.10000000000002274,
+      0.0,
+      0.09999999999999787,
+      0.0
+    ],
+    "max_ingredient_diff": 0.10000000000000853,
+    "differences": [
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.10000000000000142,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.10000000000002274,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.10000000000000142,
+          0.10000000000000853,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.09999999999999787,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "T0",
+    "seed": "42",
+    "n": 8,
+    "restore_exact": 128,
+    "tokens_equal": 8,
+    "same_batch_equal": 8,
+    "record_equal": 4,
+    "max_diff_by_total": [
+      0.0,
+      0.10000000000002274,
+      0.0,
+      0.0,
+      0.09999999999999787
+    ],
+    "max_ingredient_diff": 0.10000000000000142,
+    "differences": [
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.10000000000002274,
+          0.0,
+          0.0,
+          0.09999999999999787
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.10000000000000142,
+          0.09999999999999432,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "T1",
+    "seed": "2027",
+    "n": 8,
+    "restore_exact": 128,
+    "tokens_equal": 8,
+    "same_batch_equal": 8,
+    "record_equal": 2,
+    "max_diff_by_total": [
+      0.09999999999999432,
+      0.0,
+      0.10000000000000142,
+      0.10000000000000142,
+      0.0
+    ],
+    "max_ingredient_diff": 0.10000000000000853,
+    "differences": [
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.09999999999999432
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.10000000000000142,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.10000000000000142,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.10000000000000853,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.10000000000000142,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "T1",
+    "seed": "3407",
+    "n": 8,
+    "restore_exact": 128,
+    "tokens_equal": 8,
+    "same_batch_equal": 8,
+    "record_equal": 3,
+    "max_diff_by_total": [
+      0.0999999999999659,
+      0.10000000000000142,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_ingredient_diff": 0.09999999999999787,
+    "differences": [
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.10000000000000142,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.09999999999999432,
+          0.0,
+          0.09999999999999432,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.09999999999999432,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0999999999999659,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.09999999999999787,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "T1",
+    "seed": "42",
+    "n": 8,
+    "restore_exact": 128,
+    "tokens_equal": 8,
+    "same_batch_equal": 8,
+    "record_equal": 2,
+    "max_diff_by_total": [
+      0.09999999999999432,
+      0.10000000000000142,
+      0.09999999999999964,
+      0.0,
+      0.0
+    ],
+    "max_ingredient_diff": 0.10000000000000853,
+    "differences": [
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.10000000000000142,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.10000000000000853,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.09999999999999964,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0999999999999659,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "T2",
+    "seed": "2027",
+    "n": 8,
+    "restore_exact": 128,
+    "tokens_equal": 8,
+    "same_batch_equal": 8,
+    "record_equal": 3,
+    "max_diff_by_total": [
+      0.10000000000002274,
+      0.0,
+      0.0,
+      0.0,
+      0.09999999999999787
+    ],
+    "max_ingredient_diff": 0.10000000000000853,
+    "differences": [
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.10000000000002274,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.09999999999999787
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.10000000000000142,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.10000000000000142,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.10000000000000853,
+          0.0,
+          0.10000000000000142
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "T2",
+    "seed": "3407",
+    "n": 8,
+    "restore_exact": 128,
+    "tokens_equal": 8,
+    "same_batch_equal": 8,
+    "record_equal": 5,
+    "max_diff_by_total": [
+      0.0,
+      0.10000000000002274,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_ingredient_diff": 0.10000000000000142,
+    "differences": [
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.09999999999999964
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.10000000000002274,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.10000000000000142,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "T2",
+    "seed": "42",
+    "n": 8,
+    "restore_exact": 128,
+    "tokens_equal": 8,
+    "same_batch_equal": 8,
+    "record_equal": 6,
+    "max_diff_by_total": [
+      0.0,
+      0.0999999999999659,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_ingredient_diff": 0.10000000000000142,
+    "differences": [
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.10000000000000142,
+          0.0,
+          0.0,
+          0.0,
+          0.09999999999999787
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0999999999999659,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "T3",
+    "seed": "2027",
+    "n": 8,
+    "restore_exact": 128,
+    "tokens_equal": 8,
+    "same_batch_equal": 8,
+    "record_equal": 2,
+    "max_diff_by_total": [
+      0.0999999999999659,
+      0.10000000000000142,
+      0.0,
+      0.0,
+      0.09999999999999787
+    ],
+    "max_ingredient_diff": 0.10000000000000853,
+    "differences": [
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.10000000000000142,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.09999999999999432
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0999999999999659,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.10000000000000853,
+          0.0,
+          0.09999999999999964
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0999999999999659,
+          0.0999999999999659,
+          0.0,
+          0.0,
+          0.09999999999999787
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "T3",
+    "seed": "3407",
+    "n": 8,
+    "restore_exact": 128,
+    "tokens_equal": 8,
+    "same_batch_equal": 8,
+    "record_equal": 4,
+    "max_diff_by_total": [
+      0.0,
+      0.09999999999999432,
+      0.10000000000000142,
+      0.0,
+      0.0
+    ],
+    "max_ingredient_diff": 0.10000000000000142,
+    "differences": [
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.09999999999999432
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.10000000000000142,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.10000000000000142
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "T3",
+    "seed": "42",
+    "n": 8,
+    "restore_exact": 128,
+    "tokens_equal": 8,
+    "same_batch_equal": 8,
+    "record_equal": 6,
+    "max_diff_by_total": [
+      0.09999999999999432,
+      0.0,
+      0.0,
+      0.10000000000000009,
+      0.10000000000000142
+    ],
+    "max_ingredient_diff": 0.0,
+    "differences": [
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.10000000000000009,
+          0.10000000000000142
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "T4",
+    "seed": "2027",
+    "n": 8,
+    "restore_exact": 128,
+    "tokens_equal": 8,
+    "same_batch_equal": 8,
+    "record_equal": 5,
+    "max_diff_by_total": [
+      0.09999999999999432,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_ingredient_diff": 0.0,
+    "differences": [
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0999999999999659,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0999999999999659,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "T4",
+    "seed": "3407",
+    "n": 8,
+    "restore_exact": 128,
+    "tokens_equal": 8,
+    "same_batch_equal": 8,
+    "record_equal": 6,
+    "max_diff_by_total": [
+      0.0,
+      0.10000000000002274,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_ingredient_diff": 0.10000000000000142,
+    "differences": [
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.10000000000002274,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.10000000000000142,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "T4",
+    "seed": "42",
+    "n": 8,
+    "restore_exact": 128,
+    "tokens_equal": 8,
+    "same_batch_equal": 7,
+    "record_equal": 3,
+    "max_diff_by_total": [
+      0.09999999999999432,
+      0.10000000000000142,
+      0.0,
+      0.10000000000000142,
+      0.0
+    ],
+    "max_ingredient_diff": 0.10000000000000853,
+    "differences": [
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.09999999999999432,
+          0.10000000000000142,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": false,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.09999999999999964,
+          0.0,
+          0.10000000000000142,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.10000000000000853
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0999999999999659,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.10000000000000142,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "T5",
+    "seed": "2027",
+    "n": 8,
+    "restore_exact": 128,
+    "tokens_equal": 8,
+    "same_batch_equal": 8,
+    "record_equal": 3,
+    "max_diff_by_total": [
+      0.0,
+      0.10000000000002274,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_ingredient_diff": 0.10000000000000853,
+    "differences": [
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.10000000000000142,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.10000000000002274,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.10000000000002274,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.10000000000000853
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.09999999999999432,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "T5",
+    "seed": "3407",
+    "n": 8,
+    "restore_exact": 128,
+    "tokens_equal": 8,
+    "same_batch_equal": 8,
+    "record_equal": 4,
+    "max_diff_by_total": [
+      0.10000000000002274,
+      0.09999999999999432,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_ingredient_diff": 0.10000000000000142,
+    "differences": [
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.10000000000000142,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0999999999999659,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.10000000000002274,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "T5",
+    "seed": "42",
+    "n": 8,
+    "restore_exact": 128,
+    "tokens_equal": 8,
+    "same_batch_equal": 8,
+    "record_equal": 5,
+    "max_diff_by_total": [
+      0.10000000000002274,
+      0.10000000000002274,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_ingredient_diff": 0.10000000000000853,
+    "differences": [
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.10000000000002274,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.10000000000000853,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.10000000000002274,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "T6",
+    "seed": "2027",
+    "n": 8,
+    "restore_exact": 128,
+    "tokens_equal": 8,
+    "same_batch_equal": 8,
+    "record_equal": 3,
+    "max_diff_by_total": [
+      0.10000000000002274,
+      0.10000000000002274,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_ingredient_diff": 0.10000000000000853,
+    "differences": [
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.09999999999999432,
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.10000000000000142,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.10000000000002274,
+          0.10000000000002274,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.10000000000000853,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.10000000000002274,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "T6",
+    "seed": "3407",
+    "n": 8,
+    "restore_exact": 128,
+    "tokens_equal": 8,
+    "same_batch_equal": 8,
+    "record_equal": 3,
+    "max_diff_by_total": [
+      0.09999999999999432,
+      0.10000000000002274,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_ingredient_diff": 0.09999999999999964,
+    "differences": [
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.10000000000000142,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.10000000000002274,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.09999999999999432,
+          0.10000000000002274,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.09999999999999964
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.09999999999999432,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "T6",
+    "seed": "42",
+    "n": 8,
+    "restore_exact": 128,
+    "tokens_equal": 8,
+    "same_batch_equal": 8,
+    "record_equal": 4,
+    "max_diff_by_total": [
+      0.0,
+      0.09999999999999432,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_ingredient_diff": 0.09999999999999432,
+    "differences": [
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.09999999999999432,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0999999999999659,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.09999999999999432,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": false,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.09999999999999432,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "tokens": true,
+        "same_batch_equal": true,
+        "record": true,
+        "absolute_totals": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "absolute_item_grams": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" viewBox="0 0 1160 98" width="1160" height="98" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif">
+<title>在固定的十句中重新选择</title><desc>每句沿用原有重排分，增加 0.25 倍的视觉短语匹配分和 0.02 倍的候选共识分。候选共识是该句相对其余九句的 CIDEr-D 除以 10。两项都不用测试参考描述。最终选择总分最高的一句。</desc><defs>
+<marker id="end0" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="9.5" markerHeight="9.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#39546D"/></marker>
+<marker id="end1" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="9.5" markerHeight="9.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#174882"/></marker>
+<marker id="end2" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="9.5" markerHeight="9.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#00675F"/></marker>
+<marker id="end3" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="9.5" markerHeight="9.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#99400A"/></marker>
+<marker id="end4" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="9.5" markerHeight="9.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#D36A23"/></marker>
+<marker id="end5" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="9.5" markerHeight="9.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#41617A"/></marker>
+<marker id="end6" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="9.5" markerHeight="9.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#218B86"/></marker>
+<marker id="end7" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="9.5" markerHeight="9.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#5288C1"/></marker>
+<marker id="end8" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="9.5" markerHeight="9.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#7494AE"/></marker>
+<marker id="end9" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="9.5" markerHeight="9.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 L2 5 Z" fill="#102E4A"/></marker>
+</defs>
+<rect x="0" y="0" width="1160" height="98" fill="#F7FBFF" stroke="none" stroke-width="0" rx="0" />
+<g id="score-each-candidate">
+<rect x="40" y="19.5" width="46" height="49" fill="#E2F0FF" stroke="#5288C1" stroke-width="1.7" rx="2" />
+<rect x="35" y="24.5" width="46" height="49" fill="#E2F0FF" stroke="#5288C1" stroke-width="1.7" rx="2" />
+<rect x="30" y="29.5" width="46" height="49" fill="#FFFFFF" stroke="#5288C1" stroke-width="1.7" rx="2" />
+<path d="M40 41.5 L66 41.5" stroke="#174882" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M40 49.833333333333336 L66 49.833333333333336" stroke="#5288C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M40 58.16666666666667 L66 58.16666666666667" stroke="#5288C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M40 66.5 L53.58 66.5" stroke="#5288C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<text x="164" y="42.48" font-size="21" fill="#174882" font-weight="700" text-anchor="middle" >原重排分</text>
+<text x="164" y="69.23" font-size="17.5" fill="#41617A" font-weight="500" text-anchor="middle" >对每句计分</text>
+<circle cx="266" cy="49" r="14" fill="#FFFFFF" stroke="#39546D" stroke-width="1.9"/>
+<text x="266" y="57.08" font-size="25" fill="#39546D" font-weight="500" text-anchor="middle" >+</text>
+<text x="426" y="42.30" font-size="20.5" fill="#00675F" font-weight="700" text-anchor="middle" >0.25 × 视觉短语匹配</text>
+<text x="426" y="69.23" font-size="17.5" fill="#41617A" font-weight="500" text-anchor="middle" >图片能否支持这些词组</text>
+<circle cx="589" cy="49" r="14" fill="#FFFFFF" stroke="#39546D" stroke-width="1.9"/>
+<text x="589" y="57.08" font-size="25" fill="#39546D" font-weight="500" text-anchor="middle" >+</text>
+<text x="745" y="42.30" font-size="20.5" fill="#00675F" font-weight="700" text-anchor="middle" >0.02 × 候选共识</text>
+<text x="745" y="69.05" font-size="17" fill="#41617A" font-weight="500" text-anchor="middle" >对其余九句的 CIDEr-D ÷ 10</text>
+<path d="M884 49 L948 49" stroke="#D36A23" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#end4)"/>
+<rect x="967.5" y="21.5" width="49" height="55" fill="#FFFFFF" stroke="#D36A23" stroke-width="1.7" rx="2" />
+<path d="M977.5 33.5 L1006.5 33.5" stroke="#99400A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M977.5 43.833333333333336 L1006.5 43.833333333333336" stroke="#D36A23" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M977.5 54.16666666666667 L1006.5 54.16666666666667" stroke="#D36A23" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<path d="M977.5 64.5 L993.27 64.5" stroke="#D36A23" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<text x="1087" y="55.76" font-size="19" fill="#99400A" font-weight="700" text-anchor="middle" >按重排分选句</text>
+</g>
+</svg>

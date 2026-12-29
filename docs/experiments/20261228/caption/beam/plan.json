@@ -1,0 +1,83 @@
+{
+  "time": "2026-12-28T14:37:22.298074+00:00",
+  "git": "aef6c1b0d1edcad27297b82c9e960e3ca880e2d3",
+  "cwd": "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering",
+  "command": "bash /root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/caption-beam-ablation-20261228-2236/run.sh",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "code": {
+    "foodlens/data.py": "1939ad6fb8da0b4140b01a95268dcdba060094e42865d27aedee0d73baaaecaf",
+    "foodlens/training.py": "7ce513b3d7af82964db5002669c703080915a6e4d37e5c0834b464aa92430e80",
+    "foodlens/runtime.py": "a7fa01e91b427ebc2ed034fbad416392fec0998cabfa2b7d02095a044d7595be",
+    "foodlens/decode.py": "de65d361ccfc0b4ce723b82b7b98b25b2b253c94876b88809aae5c9930dd6093",
+    "foodlens/caption_metrics.py": "48bfb4b2c10148289de7bd3f63e9a7492505ff6a9e680b1439b85b92377970c2",
+    "foodlens/commands.py": "c1417819a08fb1c92d7edc3931e80e7a9e319251401a585ab987a3fe32beb635",
+    "foodlens/vit_caption.py": "e27a23259396ed288711310b6ee4edee181df7fa420be2f36273bf03fe697f55",
+    "foodlens/models.py": "7214ba0272d176be41c35be573794293eb939a6638373ab2ee17d86d7cca80ec",
+    "scripts/vit_caption.py": "4e264b46e88ebe99f54d13c40e0f73e58dd22cd593e214411de32c933b287b21",
+    "scripts/rgb_text.py": "ca04599f8d2f0bd3ae44a8cb59a885551c362bd1291878684c2dd8fd3e79722e"
+  },
+  "prior_plan": "987c989092ccf813d8a1df8ff4514bcb9e4dc622559bb00d7ca16ed3efe43dbf",
+  "files": {
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/formal-5f4f319-20261223/test/rgb/caption-test.jsonl": "f6b1b7d3750088d40dee876f0a31b41e4acb2050b15205cf6b01f90e9524d977",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/loop-20261223/paired-ce/final.pt": "20a3b421f314a656e612559140a6cfd816a5ecb823fc129a3f719f3d1a7232d5",
+    "/root/autodl-tmp/FoodLens/data/caption_manifest.jsonl": "9d85e824a84a87e3c790dec34e8df8064586d1d368b3dc6d8a0ffc7d8d417485",
+    "/tmp/foodlens-test-5f4f319-20261223/grid/dinov2-caption-test.pt": "f5bf0e320e0b94c33ebd40eae56164b69599e30f3f85cbd9b1e8ce4a61ef4520",
+    "/tmp/foodlens-test-5f4f319-20261223/grid/siglip2-caption-test.pt": "89bca07e4e907bf82919ffa025d8d2eb66913ee7fdeb3563c80d70acf4de48e5",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/caption-test-p14-20261228-2212/node-04/empty-hints.jsonl": "bbb24f5e2a59c5e4a6362eeb363a295c2921c4e6d3232f24581e16a8a49a3519",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/caption-test-p14-20261228-2212/node-04/prediction.jsonl": "61b0d38f1a64ecc423af86e90f5f062a0be1e3fe0b1f57e5cf3ef0f5cde46274",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/caption-beam-ablation-20261228-2236/run.sh": "b5e4f266c4830475868fa16355a9926a6880514cc5ababa5b6acc308ecf4a7e7",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/caption-beam-ablation-20261228-2236/ablate.py": "1ddab7302d61f91584b1ecb357031e018ab915c9269459b567a5bf2e1450541f",
+    "/root/autodl-tmp/FoodLens-boost-20261223/foodlens_engineering/artifacts/caption-beam-ablation-20261228-2236/unblocked.py": "f592eee147f02a1020dfdf9198ca46380d8c37666b489a4e0152b01a5940949a"
+  },
+  "protocol": {
+    "samples": 4938,
+    "checkpoint": "20a3b421f314a656e612559140a6cfd816a5ecb823fc129a3f719f3d1a7232d5",
+    "features": {
+      "dinov2-caption-test.pt": "f5bf0e320e0b94c33ebd40eae56164b69599e30f3f85cbd9b1e8ce4a61ef4520",
+      "siglip2-caption-test.pt": "89bca07e4e907bf82919ffa025d8d2eb66913ee7fdeb3563c80d70acf4de48e5"
+    },
+    "categories": "bbb24f5e2a59c5e4a6362eeb363a295c2921c4e6d3232f24581e16a8a49a3519",
+    "threshold": 0.3,
+    "beams": 5,
+    "also": []
+  },
+  "arms": {
+    "A": {
+      "width": 1,
+      "no_repeat_trigram": false
+    },
+    "B": {
+      "width": 1,
+      "no_repeat_trigram": true
+    },
+    "C": {
+      "width": 5,
+      "no_repeat_trigram": false
+    },
+    "D": {
+      "width": 5,
+      "no_repeat_trigram": true
+    }
+  },
+  "metrics": [
+    "BLEU-4",
+    "METEOR",
+    "ROUGE-L",
+    "CIDEr-D"
+  ],
+  "split": "test",
+  "n": 4938,
+  "category_hint": false,
+  "length_penalty": 0.85,
+  "scoring": "first beam, no reranking; width 1 is greedy; preserve all special-token masks; same bf16, batch size 64",
+  "preregistered_contrasts": [
+    "B-A",
+    "D-C",
+    "C-A",
+    "D-B",
+    "D-A",
+    "D-C-B+A"
+  ]
+}

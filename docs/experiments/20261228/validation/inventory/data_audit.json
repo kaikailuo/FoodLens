@@ -1,0 +1,32 @@
+{
+  "splits": [
+    {
+      "split": "test",
+      "records": 506,
+      "unique_ids": 506,
+      "sha256": "8e7f3ad1666c344b600fcd8799dc3f61a6cfb466affe9a82ea0e994b25f63b34",
+      "rgb_manifest_sha256": null
+    },
+    {
+      "split": "train",
+      "records": 2338,
+      "unique_ids": 2338,
+      "sha256": "29a3742405361c00f8f8908bec7c5944a762b3e5529e5fd9e84d6bc95265c856",
+      "rgb_manifest_sha256": "7d229deb96077f2f5934b20db055910882bf1fdff5e5131d2309708a9e91f559"
+    },
+    {
+      "split": "val",
+      "records": 414,
+      "unique_ids": 414,
+      "sha256": "d0ea314b21c6d97dd3a592f444ac9143024cc91a131facc9343bf42bea086ccc",
+      "rgb_manifest_sha256": "0ff20634dda9a31e20942845fa798b2e109e645bde2eee6abe0f7711221930d9"
+    }
+  ],
+  "images_decoded": 3258,
+  "unique_file_hashes": 3258,
+  "hashes_in_multiple_splits": 0,
+  "modes": {
+    "RGB": 3258
+  },
+  "test_use": "integrity only, no inference, scoring or selection"
+}

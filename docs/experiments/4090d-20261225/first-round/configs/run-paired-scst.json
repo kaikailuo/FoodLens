@@ -1,0 +1,18 @@
+{
+  "mode": "scst",
+  "config": {
+    "steps": 540,
+    "batch": 32,
+    "seed": 2027,
+    "lr": 2.4e-05,
+    "samples": 4,
+    "rollout_limit": 48,
+    "ce_mix": 0.15
+  },
+  "checkpoint": "4fa8d34044fcf5751b93594900601ce1f6a2686c2fa916d3399183e496d81661",
+  "df": "9e7474eb2a8a7d6f8238d5c350495c16735b0597f21a2d1609cea4a67e2a571d",
+  "features": {
+    "dinov2-caption-train.pt": "ea3c20be9e684c4ff2ceee68dbd0e4b5040c2b18528955f8e83a8c4e826f6035",
+    "siglip2-caption-train.pt": "09b30d3f0efdac86abb48c49da784c4974c0a2c60dc9bd65f3c9a12e51f1d997"
+  }
+}

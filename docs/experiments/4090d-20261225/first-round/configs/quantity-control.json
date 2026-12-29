@@ -1,0 +1,1 @@
+{"width": 320, "lr": 0.001, "epochs": 46, "batch": 96, "dropout": 0.30, "seeds": [2026, 123, 777], "pair_weight": 0.0, "pair_batch": 16}

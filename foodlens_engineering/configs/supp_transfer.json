@@ -1,0 +1,14 @@
+{
+  "base": "configs/train_hybrid.json",
+  "caption_sha256": "a951c78445a2b0afea5519439d29a65890c46f61ba44acde313e2f1fdfa08481",
+  "seeds": [42, 2027, 3407],
+  "arms": {
+    "T0": {"cnn":"B", "architecture":"hybrid_v2", "encoder":false, "decoder":false},
+    "T1": {"cnn":"B", "architecture":"hybrid_b_v1", "encoder":false, "decoder":false},
+    "T2": {"cnn":"B", "architecture":"hybrid_b_v1", "encoder":true, "decoder":false},
+    "T3": {"cnn":"B", "architecture":"hybrid_b_v1", "encoder":false, "decoder":true},
+    "T4": {"cnn":"B", "architecture":"hybrid_b_v1", "encoder":true, "decoder":true},
+    "T5": {"cnn":"ImageNet", "architecture":"hybrid_b_v1", "encoder":false, "decoder":false}
+  },
+  "generation_batch": 128
+}

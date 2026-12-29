@@ -1,0 +1,991 @@
+{
+  "protocol": "First 32 val images. Stored FP16 feature inputs, no encoder. CPU, batch 8, original weights. Compare all JSON fields against paired frozen replay.",
+  "S3": {
+    "exact_records": 32,
+    "same_ingredient_sets": 32,
+    "max_abs_union_item_g": 0.0,
+    "max_abs_totals": {
+      "total_weight_g": 0.0,
+      "total_calories_kcal": 0.0,
+      "protein_g": 0.0,
+      "fat_g": 0.0,
+      "carbohydrate_g": 0.0
+    },
+    "per_image": [
+      {
+        "id": "dish_1561567053",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561567086",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561574215",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561574600",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561574623",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561574974",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575033",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575068",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575170",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575192",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575274",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575300",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575327",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575347",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575410",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575445",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575474",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575506",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575613",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575661",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575688",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575908",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575951",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575977",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575996",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561576026",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561576051",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561576074",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561576212",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561576257",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561576295",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561576320",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      }
+    ]
+  },
+  "S4_123": {
+    "exact_records": 32,
+    "same_ingredient_sets": 32,
+    "max_abs_union_item_g": 0.0,
+    "max_abs_totals": {
+      "total_weight_g": 0.0,
+      "total_calories_kcal": 0.0,
+      "protein_g": 0.0,
+      "fat_g": 0.0,
+      "carbohydrate_g": 0.0
+    },
+    "per_image": [
+      {
+        "id": "dish_1561567053",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561567086",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561574215",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561574600",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561574623",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561574974",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575033",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575068",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575170",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575192",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575274",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575300",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575327",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575347",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575410",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575445",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575474",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575506",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575613",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575661",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575688",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575908",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575951",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575977",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561575996",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561576026",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561576051",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561576074",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561576212",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561576257",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561576295",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      },
+      {
+        "id": "dish_1561576320",
+        "exact": true,
+        "same_set": true,
+        "added": [],
+        "removed": [],
+        "max_abs_union_item_g": 0.0,
+        "abs_totals": {
+          "total_weight_g": 0.0,
+          "total_calories_kcal": 0.0,
+          "protein_g": 0.0,
+          "fat_g": 0.0,
+          "carbohydrate_g": 0.0
+        }
+      }
+    ]
+  }
+}

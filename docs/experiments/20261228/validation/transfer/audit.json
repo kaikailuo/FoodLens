@@ -1,0 +1,21 @@
+{
+  "arms": [
+    "T0",
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6"
+  ],
+  "runs": 21,
+  "epochs": 353,
+  "steps": 51891,
+  "checked_seed_epochs": 71,
+  "max_grad_difference": 0.0,
+  "sum_train_seconds": 136.43912166263908,
+  "sum_wall_seconds": 304.81300294192624,
+  "max_alloc_train_mib": 2031.8046875,
+  "max_alloc_eval_mib": 2797.33154296875,
+  "pilot_matches": true
+}

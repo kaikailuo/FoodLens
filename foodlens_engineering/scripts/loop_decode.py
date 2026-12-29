@@ -14,6 +14,15 @@ from scripts.ensemble import indexed, sha
 from scripts.vit_caption import features, normalize
 
 
+def category_hint(pred, margin=0.0):
+    conf = pred["confidence"]
+    if not 0 <= margin <= 1 or (margin and len(conf) < 2):
+        raise ValueError("need a valid margin and Top-2 confidences")
+    if conf[0] < .30 or (margin and conf[0] - conf[1] < margin):
+        return ""
+    return pred["categories"][0]
+
+
 class MixedWidth(DecoderEnsemble):
     def forward(self, ids, memory, *, last=False):
         widths = [m.cfg["width"] for m in self.models]
@@ -62,7 +71,7 @@ def main(args):
     for start in range(0, len(ids), 64):
         sl = slice(start, start + 64)
         batch = ids[sl]
-        cats = [preds[k]["categories"][0] if preds[k]["confidence"][0] >= 0.30 else "" for k in batch]
+        cats = [category_hint(preds[k], getattr(args, "margin", 0.)) for k in batch]
         labels = torch.tensor([first["lookup"].get(name, 0) for name in cats], device="cuda")
         context = torch.cat(
             [model.memory(x[sl].cuda(), y[sl].cuda(), labels) for model, x, y in members], -1
@@ -79,6 +88,7 @@ def main(args):
         dict(
             samples=len(ids),
             threshold=0.30,
+            **({"margin": args.margin} if getattr(args, "margin", 0.) else {}),
             beams=args.beams,
             checkpoint=sha(args.checkpoint),
             also=[sha(p) for p in args.also],
@@ -96,4 +106,5 @@ if __name__ == "__main__":
     parser.add_argument("--also", type=Path, nargs="+", default=[])
     parser.add_argument("--beams", type=int, default=5)
     parser.add_argument("--penalty", type=float, default=0.85)
+    parser.add_argument("--margin", type=float, default=0.)
     main(parser.parse_args())
