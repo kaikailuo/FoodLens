@@ -1,6 +1,6 @@
 # FoodLens 工程入口
 
-12 月 28 日任务二补充实验沿用服务器快照中的 [Hybrid B](foodlens/hybrid_b.py)、[迁移配置](configs/supp_transfer.json)和 [T6 低学习率配置](configs/supp_slow.json)。这些入口独立于原 Hybrid V2 默认训练。训练、融合、RGB 计时与复算分别由 `scripts/supp_train.sh`、`scripts/supp_fusion.sh`、`scripts/supp_rgb_bench.py` 和 `scripts/supp_metrics.py` 执行。训练需要 Linux GPU 和历史权重、特征缓存。绘图和渲染归档模板另需 [可选依赖](requirements-supp-report.txt) 和中文字体。
+[12 月 28 日补充实验](../docs/experiments/20261228/README.md)中的任务二沿用服务器快照中的 [Hybrid B](foodlens/hybrid_b.py)、[迁移配置](configs/supp_transfer.json)和 [T6 低学习率配置](configs/supp_slow.json)。这些入口独立于原 Hybrid V2 默认训练。训练、融合、RGB 计时与复算分别由 `scripts/supp_train.sh`、`scripts/supp_fusion.sh`、`scripts/supp_rgb_bench.py` 和 `scripts/supp_metrics.py` 执行。训练需要 Linux GPU 和历史权重、特征缓存。绘图和渲染归档模板另需 [可选依赖](requirements-supp-report.txt) 和中文字体。
 
 在本目录激活 CPU 测试环境后运行以下命令。第一组使用合成输入，第二组包含原始任务二数据检查。
 
